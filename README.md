@@ -108,7 +108,7 @@ pelecanus/
 
 ## 最近上新
 
-- 2026-11-30：新增通过 Antigravity 创作的三件作品：Gemini 4 Carbon（High）、Hydrogen（Extra High）和 Neon（Extra High），更新 AA 智能榜单快照。
+- 2026-11-30：新增 [Gemini 4 Carbon（High） · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Hydrogen（Extra High） · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html) 和 [Gemini 4 Neon（Extra High） · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html)，更新 [AA 智能榜单快照](img/Artificial%20Analysis%20Intelligence%20Index%20%2829%20Nov%20%2726%29.png)。
 - 2026-11-18：新增 [GPT-6.2-Sol（Ultra） · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html) 和 [GPT-6.2-Astra（Ultra） · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html)。
 - 2026-11-11：新增 [Claude Fable 5.2 · ClaudeCode](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2-ClaudeCode.html)。
 
