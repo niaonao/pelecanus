@@ -58,15 +58,15 @@ The final output is a complete HTML file that can run directly in modern browser
 
 | 作品来源 | 在线体验 |
 | --- | --- |
-| Claude Fable 5.2 | [打开作品](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2.html) |
+| Claude Fable 5.2 · ClaudeCode | [打开作品](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2-ClaudeCode.html) |
 | Claude Opus 5.5 | [打开作品](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5.html) |
 | Claude Sonnet 5 | [打开作品](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.html) |
 | DeepSeek V4.1 Flash 1017 | [打开作品](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1017.html) |
 | DeepSeek V4.1 Flash | [打开作品](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash.html) |
 | GLM 5.3 Flash | [打开作品](https://niaonao.github.io/pelecanus/html/GLM-5.3-Flash.html) |
 | GLM 5.3 | [打开作品](https://niaonao.github.io/pelecanus/html/GLM-5.3.html) |
-| GPT-6.2 Astra (Ultra) | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra.html) |
-| GPT-6.2 Sol (Ultra) | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra.html) |
+| GPT-6.2-Astra（Ultra） · Codex | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html) |
+| GPT-6.2-Sol（Ultra） · Codex | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html) |
 | GPT-6 Astra | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6-Astra.html) |
 | GPT-6.1 Sol | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-6.1-Sol.html) |
 | GPT-5.6 Luna | [打开作品](https://niaonao.github.io/pelecanus/html/GPT-5.6-Luna.html) |
@@ -74,6 +74,9 @@ The final output is a complete HTML file that can run directly in modern browser
 | Gemini 3.1 Pro Preview | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-3.1-Pro-Preview.html) |
 | Gemini 3.6 Flash | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-3.6-Flash.html) |
 | Gemini 3.8 Flash | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-3.8-Flash.html) |
+| Gemini 4 Carbon（High） · Antigravity | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html) |
+| Gemini 4 Hydrogen（Extra High） · Antigravity | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html) |
+| Gemini 4 Neon（Extra High） · Antigravity | [打开作品](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html) |
 | Hy4 Preview | [打开作品](https://niaonao.github.io/pelecanus/html/Hy4-Preview.html) |
 | Kimi K3.1 Pro | [打开作品](https://niaonao.github.io/pelecanus/html/Kimi-K3.1-Pro.html) |
 | Kimi K3 | [打开作品](https://niaonao.github.io/pelecanus/html/Kimi-K3.html) |
@@ -92,7 +95,7 @@ pelecanus/
 ├── img/
 │   ├── gif.gif
 │   ├── opus5.5.gif
-│   └── Artificial Analysis Intelligence Index (17 Nov '26).png
+│   └── Artificial Analysis Intelligence Index (29 Nov '26).png
 ├── README.md
 └── LICENSE
 ```
@@ -105,8 +108,9 @@ pelecanus/
 
 ## 最近上新
 
-- 2026-11-18：新增 [GPT-6.2 Sol (Ultra)](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra.html) 和 [GPT-6.2 Astra (Ultra)](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra.html)。
-- 2026-11-11：新增 [Claude Fable 5.2](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2.html)。
+- 2026-11-30：新增通过 Antigravity 创作的三件作品：Gemini 4 Carbon（High）、Hydrogen（Extra High）和 Neon（Extra High），更新 AA 智能榜单快照。
+- 2026-11-18：新增 [GPT-6.2-Sol（Ultra） · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html) 和 [GPT-6.2-Astra（Ultra） · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html)。
+- 2026-11-11：新增 [Claude Fable 5.2 · ClaudeCode](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2-ClaudeCode.html)。
 
 ## 参考与演示
 
@@ -114,11 +118,11 @@ pelecanus/
 - 视频演示：[Bilibili](https://www.bilibili.com/video/BV11GYv6oEJG/)
 
 <details>
-<summary>AA 智能榜单快照（2026-11-17）</summary>
+<summary>AA 智能榜单快照（2026-11-29）</summary>
 
-下图是 Artificial Analysis Intelligence Index 在 2026-11-17 的快照，供比较模型时参考。点击图片可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
+下图是 Artificial Analysis Intelligence Index 在 2026-11-29 的快照，供比较模型时参考。点击图片可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
 
-[![Artificial Analysis Intelligence Index（2026-11-17）](img/Artificial%20Analysis%20Intelligence%20Index%20%2817%20Nov%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
+[![Artificial Analysis Intelligence Index（2026-11-29）](img/Artificial%20Analysis%20Intelligence%20Index%20%2829%20Nov%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
 
 </details>
 

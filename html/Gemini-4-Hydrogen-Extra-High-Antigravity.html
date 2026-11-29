@@ -1,0 +1,4059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelican on a Bicycle — Procedural 3D Coastal Ride</title>
+<style>
+  :root {
+    --glass: rgba(8, 19, 30, 0.74);
+    --glass-hover: rgba(18, 38, 56, 0.86);
+    --border: rgba(190, 230, 255, 0.22);
+    --accent: #4ad7c4;
+    --accent-warm: #ffb35c;
+    --text: #f3f9fc;
+    --muted: rgba(226, 241, 249, 0.80);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a1824;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #scene-canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+  }
+  #scene-canvas.grabbing { cursor: grabbing; }
+  #scene-canvas.interactive { cursor: pointer; }
+
+  .hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+    z-index: 10;
+  }
+  .hud.hidden .hud-panel {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
+  .hud-panel {
+    pointer-events: auto;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  /* Top-left Header & Telemetry */
+  .top-left {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 245px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+    box-shadow: 0 0 10px rgba(74, 215, 196, 0.7);
+  }
+
+  .mode-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(74, 215, 196, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(74, 215, 196, 0.32);
+  }
+  .mode-badge.manual {
+    background: rgba(255, 179, 92, 0.18);
+    color: var(--accent-warm);
+    border-color: rgba(255, 179, 92, 0.38);
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .tele-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .tele-val {
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .tele-lbl {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Top-right Atmosphere & Sound */
+  .top-right {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .pill-group {
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .btn.active {
+    color: #071922;
+    background: var(--accent);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 10px rgba(74, 215, 196, 0.35);
+  }
+
+  .btn.warm.active {
+    background: var(--accent-warm);
+    box-shadow: 0 2px 10px rgba(255, 179, 92, 0.35);
+  }
+
+  .btn.action-btn {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.11);
+  }
+  .btn.action-btn:hover {
+    background: rgba(74, 215, 196, 0.22);
+    border-color: rgba(74, 215, 196, 0.45);
+  }
+  .btn.action-btn:active {
+    transform: scale(0.96);
+  }
+
+  .hud-toggle-always {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    pointer-events: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .hud.hidden .hud-toggle-always {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Bottom Dock */
+  .bottom-dock {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 9px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .hud.hidden .bottom-dock {
+    transform: translate(-50%, 10px);
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    margin: 0 2px;
+  }
+
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 72px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #091824;
+    box-shadow: 0 0 8px rgba(74, 215, 196, 0.65);
+  }
+
+  /* Hover / Toast Feedback */
+  .hover-tip {
+    position: fixed;
+    pointer-events: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(8, 19, 28, 0.88);
+    border: 1px solid rgba(74, 215, 196, 0.4);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    transform: translate(-50%, -140%);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 15;
+    white-space: nowrap;
+  }
+  .hover-tip.visible { opacity: 1; }
+
+  .hint-bar {
+    position: fixed;
+    top: 116px;
+    left: 18px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    max-width: 245px;
+  }
+  .hint-bar strong { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .hint-bar { display: none; }
+    .divider { display: none; }
+    .bottom-dock { width: calc(100vw - 20px); }
+  }
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="scene-canvas"></canvas>
+
+<div id="hover-tip" class="hover-tip"></div>
+
+<div id="hud" class="hud">
+  <div class="hud-panel top-left">
+    <div class="title-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Pelican Cruiser</span>
+      </div>
+      <span id="mode-badge" class="mode-badge">Auto Cruise</span>
+    </div>
+    <div class="telemetry-grid">
+      <div class="tele-item">
+        <span id="tele-speed" class="tele-val">14.8 km/h</span>
+        <span class="tele-lbl">Speed</span>
+      </div>
+      <div class="tele-item">
+        <span id="tele-cadence" class="tele-val">64 RPM</span>
+        <span class="tele-lbl">Cadence</span>
+      </div>
+      <div class="tele-item">
+        <span id="tele-lean" class="tele-val">0.0°</span>
+        <span class="tele-lbl">Lean</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <div class="hud-panel pill-group" id="time-pills">
+      <button class="btn" data-time="morning">Morning</button>
+      <button class="btn active" data-time="noon">Noon</button>
+      <button class="btn" data-time="sunset">Sunset</button>
+      <button class="btn" data-time="dusk">Dusk</button>
+    </div>
+    <div class="hud-panel pill-group">
+      <button id="btn-sound" class="btn">Sound Off</button>
+      <button id="btn-lamp" class="btn">Lamp Auto</button>
+      <button id="btn-hide-hud" class="btn" title="Shortcut: H">Hide UI</button>
+    </div>
+  </div>
+
+  <div class="hud-panel pill-group hud-toggle-always">
+    <button id="btn-show-hud" class="btn active">Show UI (H)</button>
+  </div>
+
+  <div class="hud-panel bottom-dock">
+    <div class="dock-row">
+      <button id="btn-ride-mode" class="btn active">Auto Cruise</button>
+      <button id="btn-pause" class="btn action-btn">Pause</button>
+      <button id="btn-coast" class="btn action-btn">Coast</button>
+      <div class="divider"></div>
+      <label class="slider-wrap">
+        <span>Pace</span>
+        <input id="slider-speed" type="range" min="0.2" max="2.1" step="0.05" value="1.0">
+      </label>
+      <label class="slider-wrap">
+        <span>Breeze</span>
+        <input id="slider-wind" type="range" min="0.1" max="2.0" step="0.05" value="0.8">
+      </label>
+      <div class="divider"></div>
+      <button id="btn-bell" class="btn action-btn">Ring Bell</button>
+      <button id="btn-flap" class="btn action-btn">Flap Wings</button>
+      <button id="btn-squawk" class="btn action-btn">Squawk</button>
+    </div>
+    <div class="dock-row" id="cam-pills">
+      <button class="btn active" data-cam="follow">1 · Follow</button>
+      <button class="btn" data-cam="side">2 · Mechanics</button>
+      <button class="btn" data-cam="pov">3 · Beak POV</button>
+      <button class="btn" data-cam="drivetrain">4 · Crank &amp; Feet</button>
+      <button class="btn" data-cam="scenic">5 · Harbor Drone</button>
+      <div class="divider"></div>
+      <button id="btn-reset-cam" class="btn action-btn">Reset View</button>
+    </div>
+  </div>
+
+  <div class="hud-panel hint-bar">
+    <strong>Interact:</strong> Click beak, bell, basket, or wheels.<br>
+    <strong>Drive:</strong> WASD / Arrows for Manual Ride.<br>
+    <strong>Actions:</strong> Space (Bell) · F (Flap) · B (Squawk) · H (UI)
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ============================================================================
+// 1. PURE PROCEDURAL NOISE & DATATEXTURE GENERATORS (ZERO 2D CANVAS / SVG)
+// ============================================================================
+function hash2(ix, iy) {
+  let n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+function valueNoise2D(x, y) {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  const ux = fx * fx * (3.0 - 2.0 * fx);
+  const uy = fy * fy * (3.0 - 2.0 * fy);
+  const a = hash2(ix, iy);
+  const b = hash2(ix + 1, iy);
+  const c = hash2(ix, iy + 1);
+  const d = hash2(ix + 1, iy + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+
+function fbm2D(x, y, octaves = 4) {
+  let val = 0;
+  let amp = 0.5;
+  let freq = 1.0;
+  for (let i = 0; i < octaves; i++) {
+    val += amp * valueNoise2D(x * freq, y * freq);
+    freq *= 2.03;
+    amp *= 0.5;
+  }
+  return val;
+}
+
+function makeDataTexture(size, generatorFn, repeatX = 1, repeatY = 1, isColor = true) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const idx = (y * size + x) * 4;
+      const u = x / size;
+      const v = y / size;
+      const [r, g, b, a] = generatorFn(u, v, x, y, size);
+      data[idx] = Math.max(0, Math.min(255, Math.round(r)));
+      data[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      data[idx + 2] = Math.max(0, Math.min(255, Math.round(b)));
+      data[idx + 3] = Math.max(0, Math.min(255, Math.round(a)));
+    }
+  }
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createProceduralTextures() {
+  // Coastal asphalt / bike path aggregate texture
+  const asphaltColor = makeDataTexture(256, (u, v) => {
+    const n = fbm2D(u * 24, v * 24, 4);
+    const grain = hash2(Math.floor(u * 256), Math.floor(v * 256));
+    // Warm sunlit coastal path asphalt with subtle center dashed stripe
+    const edgeDist = Math.abs(u - 0.5);
+    const stripe = (edgeDist < 0.022 && (v % 0.5) < 0.27) ? 1 : 0;
+    const border = (edgeDist > 0.44 && edgeDist < 0.465) ? 1 : 0;
+    let base = 58 + n * 24 + (grain - 0.5) * 20;
+    let r = base + 5;
+    let g = base + 7;
+    let b = base + 12;
+    if (stripe) {
+      r = 242 - grain * 18;
+      g = 228 - grain * 18;
+      b = 186 - grain * 18;
+    } else if (border) {
+      r = 225 - grain * 20;
+      g = 230 - grain * 20;
+      b = 228 - grain * 20;
+    }
+    return [r, g, b, 255];
+  }, 1, 28, true);
+
+  const asphaltBump = makeDataTexture(256, (u, v) => {
+    const g = hash2(Math.floor(u * 256), Math.floor(v * 256)) * 120 + fbm2D(u * 22, v * 22, 3) * 135;
+    return [g, g, g, 255];
+  }, 1, 28, false);
+
+  // Weathered timber plank boardwalk texture
+  const woodColor = makeDataTexture(256, (u, v) => {
+    const plankIdx = Math.floor(v * 8);
+    const plankV = (v * 8) - plankIdx;
+    const seam = (plankV < 0.06 || plankV > 0.94) ? 0.38 : 1.0;
+    const nail = ((Math.abs(u - 0.12) < 0.015 || Math.abs(u - 0.88) < 0.015) &&
+      (Math.abs(plankV - 0.25) < 0.06 || Math.abs(plankV - 0.75) < 0.06)) ? 0.45 : 1.0;
+    const warp = fbm2D(u * 6 + plankIdx * 3.1, v * 14, 3);
+    const ring = 0.5 + 0.5 * Math.sin((v * 48 + warp * 8.0 + plankIdx * 2.3) * Math.PI);
+    const tint = 0.85 + 0.25 * hash2(plankIdx, 7);
+    const r = (138 + ring * 34) * seam * nail * tint;
+    const g = (104 + ring * 26) * seam * nail * tint;
+    const b = (76 + ring * 18) * seam * nail * tint;
+    return [r, g, b, 255];
+  }, 1, 14, true);
+
+  const woodBump = makeDataTexture(256, (u, v) => {
+    const plankIdx = Math.floor(v * 8);
+    const plankV = (v * 8) - plankIdx;
+    const seam = (plankV < 0.06 || plankV > 0.94) ? 20 : 210;
+    const grain = Math.sin((v * 52 + fbm2D(u * 5, v * 12, 3) * 7) * Math.PI) * 28;
+    const val = seam + grain;
+    return [val, val, val, 255];
+  }, 1, 14, false);
+
+  // Woven wicker basket pattern
+  const wickerColor = makeDataTexture(128, (u, v) => {
+    const cx = Math.floor(u * 12);
+    const cy = Math.floor(v * 12);
+    const fx = (u * 12) - cx;
+    const fy = (v * 12) - cy;
+    const horiz = ((cx + cy) % 2 === 0);
+    const arch = horiz ? Math.sin(fx * Math.PI) : Math.sin(fy * Math.PI);
+    const rib = horiz ? Math.sin(fy * Math.PI) : Math.sin(fx * Math.PI);
+    const shade = 0.45 + 0.55 * arch * (0.65 + 0.35 * rib);
+    return [214 * shade, 162 * shade, 96 * shade, 255];
+  }, 3, 2, true);
+
+  const wickerBump = makeDataTexture(128, (u, v) => {
+    const cx = Math.floor(u * 12);
+    const cy = Math.floor(v * 12);
+    const fx = (u * 12) - cx;
+    const fy = (v * 12) - cy;
+    const horiz = ((cx + cy) % 2 === 0);
+    const h = horiz ? Math.sin(fx * Math.PI) * Math.sin(fy * Math.PI) : Math.sin(fy * Math.PI) * Math.sin(fx * Math.PI);
+    const val = 40 + h * 210;
+    return [val, val, val, 255];
+  }, 3, 2, false);
+
+  // Feather micro-barbule bump texture
+  const featherBump = makeDataTexture(128, (u, v) => {
+    const barb = 0.5 + 0.5 * Math.sin((u * 40 + Math.abs(v - 0.5) * 28) * Math.PI * 2);
+    const soft = fbm2D(u * 10, v * 10, 3);
+    const val = 110 + barb * 75 + soft * 60;
+    return [val, val, val, 255];
+  }, 2, 2, false);
+
+  // Wind-rippled sand texture
+  const sandColor = makeDataTexture(256, (u, v) => {
+    const w = fbm2D(u * 8, v * 8, 4);
+    const ripple = 0.5 + 0.5 * Math.sin((u * 16 + v * 6 + w * 2.5) * Math.PI * 2);
+    const speck = hash2(Math.floor(u * 256), Math.floor(v * 256)) * 12;
+    return [225 + ripple * 16 - speck, 203 + ripple * 14 - speck, 158 + ripple * 10 - speck, 255];
+  }, 16, 16, true);
+
+  const sandBump = makeDataTexture(256, (u, v) => {
+    const w = fbm2D(u * 8, v * 8, 4);
+    const ripple = 0.5 + 0.5 * Math.sin((u * 16 + v * 6 + w * 2.5) * Math.PI * 2);
+    const val = 85 + ripple * 145;
+    return [val, val, val, 255];
+  }, 16, 16, false);
+
+  return {
+    asphaltColor, asphaltBump,
+    woodColor, woodBump,
+    wickerColor, wickerBump,
+    featherBump,
+    sandColor, sandBump
+  };
+}
+
+// ============================================================================
+// 2. PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL AUDIO FILES)
+// ============================================================================
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.enabled = false;
+    this.oceanGain = null;
+    this.oceanFilter = null;
+    this.lastFreewheelClick = 0;
+  }
+
+  ensureCtx() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      this.ctx = new AC();
+      this.setupOceanAmbience();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+    return true;
+  }
+
+  setupOceanAmbience() {
+    const sr = this.ctx.sampleRate;
+    const len = sr * 3;
+    const buf = this.ctx.createBuffer(1, len, sr);
+    const ch = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.03 * white) / 1.03;
+      ch[i] = last * 2.8;
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    this.oceanFilter = this.ctx.createBiquadFilter();
+    this.oceanFilter.type = 'lowpass';
+    this.oceanFilter.frequency.value = 340;
+
+    this.oceanGain = this.ctx.createGain();
+    this.oceanGain.gain.value = 0.0;
+
+    src.connect(this.oceanFilter);
+    this.oceanFilter.connect(this.oceanGain);
+    this.oceanGain.connect(this.ctx.destination);
+    src.start();
+  }
+
+  setEnabled(on) {
+    this.enabled = on;
+    if (on) {
+      this.ensureCtx();
+      if (this.oceanGain) {
+        this.oceanGain.gain.setTargetAtTime(0.08, this.ctx.currentTime, 0.25);
+      }
+    } else if (this.oceanGain && this.ctx) {
+      this.oceanGain.gain.setTargetAtTime(0.0, this.ctx.currentTime, 0.15);
+    }
+  }
+
+  updateAmbience(time, windStrength) {
+    if (!this.enabled || !this.ctx || !this.oceanFilter || !this.oceanGain) return;
+    const wave = 0.5 + 0.5 * Math.sin(time * 0.45);
+    this.oceanFilter.frequency.setTargetAtTime(220 + wave * 320 + windStrength * 140, this.ctx.currentTime, 0.1);
+    this.oceanGain.gain.setTargetAtTime(0.045 + wave * 0.045 + windStrength * 0.025, this.ctx.currentTime, 0.1);
+  }
+
+  playBell() {
+    if (!this.enabled) return;
+    if (!this.ensureCtx()) return;
+    const t = this.ctx.currentTime;
+    // Double classic brass "ring-ring!" chime
+    [0, 0.13].forEach((offset) => {
+      const freqs = [1760, 2642, 3520, 4415];
+      freqs.forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t + offset);
+        const amp = 0.12 / (idx + 1);
+        g.gain.setValueAtTime(0.0001, t + offset);
+        g.gain.linearRampToValueAtTime(amp, t + offset + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.55 / (1 + idx * 0.3));
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(t + offset);
+        osc.stop(t + offset + 0.65);
+      });
+    });
+  }
+
+  playSquawk() {
+    if (!this.enabled) return;
+    if (!this.ensureCtx()) return;
+    const t = this.ctx.currentTime;
+    // Low comical resonant pelican grunt/squawk
+    const osc = this.ctx.createOscillator();
+    const osc2 = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
+    const g = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc2.type = 'triangle';
+    osc.frequency.setValueAtTime(195, t);
+    osc.frequency.exponentialRampToValueAtTime(135, t + 0.16);
+    osc.frequency.exponentialRampToValueAtTime(165, t + 0.34);
+    osc2.frequency.setValueAtTime(98, t);
+    osc2.frequency.exponentialRampToValueAtTime(76, t + 0.34);
+
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(620, t);
+    filter.frequency.exponentialRampToValueAtTime(380, t + 0.34);
+    filter.Q.value = 3.2;
+
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.14, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+
+    osc.connect(filter);
+    osc2.connect(filter);
+    filter.connect(g);
+    g.connect(this.ctx.destination);
+    osc.start(t);
+    osc2.start(t);
+    osc.stop(t + 0.4);
+    osc2.stop(t + 0.4);
+  }
+
+  playFlap() {
+    if (!this.enabled) return;
+    if (!this.ensureCtx()) return;
+    const t = this.ctx.currentTime;
+    const sr = this.ctx.sampleRate;
+    const buf = this.ctx.createBuffer(1, Math.floor(sr * 0.25), sr);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) {
+      ch[i] = (Math.random() * 2 - 1) * Math.sin((i / ch.length) * Math.PI);
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(260, t);
+    bp.frequency.exponentialRampToValueAtTime(140, t + 0.22);
+    bp.Q.value = 1.4;
+    const g = this.ctx.createGain();
+    g.gain.value = 0.18;
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(this.ctx.destination);
+    src.start(t);
+  }
+
+  playFreewheelTick(nowMs, speed) {
+    if (!this.enabled || !this.ctx || speed < 1.2) return;
+    const interval = Math.max(42, 180 / Math.max(1, speed));
+    if (nowMs - this.lastFreewheelClick < interval) return;
+    this.lastFreewheelClick = nowMs;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1900, t);
+    osc.frequency.exponentialRampToValueAtTime(750, t + 0.015);
+    g.gain.setValueAtTime(0.018, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+    osc.connect(g);
+    g.connect(this.ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.02);
+  }
+}
+
+// ============================================================================
+// 3. RENDERER, SCENE, CAMERA & PROCEDURAL SKY / OCEAN SHADERS
+// ============================================================================
+const canvas = document.getElementById('scene-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x9bd2e8, 0.0042);
+
+const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.12, 480);
+camera.position.set(3.2, 2.0, 2.8);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.065;
+controls.maxPolarAngle = Math.PI * 0.485;
+controls.minDistance = 1.1;
+controls.maxDistance = 95;
+
+const textures = createProceduralTextures();
+const sound = new SoundEngine();
+
+// Lighting setup
+const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.8);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.near = 2;
+sunLight.shadow.camera.far = 90;
+const shadowExtent = 16;
+sunLight.shadow.camera.left = -shadowExtent;
+sunLight.shadow.camera.right = shadowExtent;
+sunLight.shadow.camera.top = shadowExtent;
+sunLight.shadow.camera.bottom = -shadowExtent;
+sunLight.shadow.bias = -0.00055;
+sunLight.shadow.normalBias = 0.018;
+scene.add(sunLight);
+scene.add(sunLight.target);
+
+const hemiLight = new THREE.HemisphereLight(0x9bdcff, 0xd8c39c, 0.88);
+scene.add(hemiLight);
+
+const rimLight = new THREE.DirectionalLight(0x7cc8ff, 0.45);
+rimLight.position.set(-20, 14, -22);
+scene.add(rimLight);
+
+// Procedural Sky Dome Shader
+const skyUniforms = {
+  uSunDir: { value: new THREE.Vector3(0.55, 0.65, 0.5).normalize() },
+  uZenithColor: { value: new THREE.Color(0x2d7bd6) },
+  uHorizonColor: { value: new THREE.Color(0xa6dcf2) },
+  uSunColor: { value: new THREE.Color(0xfff1c9) },
+  uCloudTint: { value: new THREE.Color(0xffffff) },
+  uStarVisibility: { value: 0.0 },
+  uTime: { value: 0.0 },
+  uWind: { value: 0.8 }
+};
+
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: skyUniforms,
+  vertexShader: /* glsl */`
+    varying vec3 vWorldDir;
+    void main() {
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldDir = position;
+      gl_Position = projectionMatrix * viewMatrix * worldPos;
+    }
+  `,
+  fragmentShader: /* glsl */`
+    uniform vec3 uSunDir;
+    uniform vec3 uZenithColor;
+    uniform vec3 uHorizonColor;
+    uniform vec3 uSunColor;
+    uniform vec3 uCloudTint;
+    uniform float uStarVisibility;
+    uniform float uTime;
+    uniform float uWind;
+    varying vec3 vWorldDir;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      for (int i = 0; i < 5; i++) {
+        v += a * noise(p);
+        p *= 2.04;
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    void main() {
+      vec3 dir = normalize(vWorldDir);
+      float elev = clamp(dir.y, 0.0, 1.0);
+      float horizonFactor = pow(1.0 - elev, 2.3);
+      vec3 col = mix(uZenithColor, uHorizonColor, horizonFactor);
+
+      // Mie solar halo + crisp sun disc
+      float sunCos = max(dot(dir, normalize(uSunDir)), 0.0);
+      col += uSunColor * pow(sunCos, 10.0) * 0.36;
+      col += uSunColor * pow(sunCos, 140.0) * 0.85;
+      float sunDisc = smoothstep(0.9985, 0.9994, sunCos);
+      col = mix(col, uSunColor * 1.45, sunDisc);
+
+      // Procedural drifting FBM cloud layer above horizon
+      if (dir.y > 0.025) {
+        vec2 uv = dir.xz / (dir.y + 0.18) * 1.35;
+        uv += vec2(uTime * 0.012 * (0.4 + uWind), uTime * 0.005 * uWind);
+        float n = fbm(uv);
+        float cMask = smoothstep(0.49, 0.78, n) * smoothstep(0.025, 0.22, dir.y);
+        float sunHighlight = pow(sunCos, 6.0) * 0.45 + 0.55;
+        vec3 cloudCol = uCloudTint * mix(0.84, 1.08, sunHighlight);
+        col = mix(col, cloudCol, cMask * 0.72);
+      }
+
+      // Subtle twilight stars
+      if (uStarVisibility > 0.01 && dir.y > 0.08) {
+        vec2 starUv = floor((dir.xz / (dir.y + 0.25)) * 180.0);
+        float st = hash(starUv);
+        if (st > 0.993) {
+          float twinkle = 0.65 + 0.35 * sin(uTime * 2.6 + st * 90.0);
+          col += vec3(0.95, 0.97, 1.0) * uStarVisibility * twinkle * smoothstep(0.08, 0.35, dir.y);
+        }
+      }
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+
+const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(260, 40, 24), skyMat);
+scene.add(skyMesh);
+
+// Procedural Environment Map via PMREMGenerator for crisp PBR reflections
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envDome = new THREE.Mesh(
+  new THREE.SphereGeometry(20, 24, 16),
+  new THREE.MeshBasicMaterial({ color: 0x9cd8f5, side: THREE.BackSide })
+);
+envScene.add(envDome);
+const envSea = new THREE.Mesh(
+  new THREE.CircleGeometry(20, 24),
+  new THREE.MeshBasicMaterial({ color: 0x1e6b87 })
+);
+envSea.rotation.x = -Math.PI / 2;
+envSea.position.y = -1;
+envScene.add(envSea);
+const envSunDisc = new THREE.Mesh(
+  new THREE.SphereGeometry(2.2, 12, 12),
+  new THREE.MeshBasicMaterial({ color: 0xfff3d1 })
+);
+envScene.add(envSunDisc);
+let currentEnvRT = null;
+
+function refreshEnvMap(zenithHex, seaHex, sunPos) {
+  envDome.material.color.set(zenithHex);
+  envSea.material.color.set(seaHex);
+  envSunDisc.position.copy(sunPos).normalize().multiplyScalar(14);
+  const nextRT = pmremGenerator.fromScene(envScene, 0.04);
+  scene.environment = nextRT.texture;
+  if (currentEnvRT) currentEnvRT.dispose();
+  currentEnvRT = nextRT;
+}
+
+// ============================================================================
+// 4. COASTAL TRACK SPLINE, TERRAIN HEIGHTFIELD & OCEAN SHADER
+// ============================================================================
+// Closed scenic coastal promenade + boardwalk bridge loop (~145m perimeter)
+const trackControlPoints = [
+  new THREE.Vector3(  0.0, 0.0,  22.0), // South promenade start
+  new THREE.Vector3( 15.0, 0.0,  20.5), // Eastward palm promenade
+  new THREE.Vector3( 24.5, 0.0,  10.0), // Boardwalk approach
+  new THREE.Vector3( 27.0, 0.95, -4.0), // Elevated wooden boardwalk crest over inlet
+  new THREE.Vector3( 22.0, 0.0, -18.0), // Lighthouse headland approach
+  new THREE.Vector3(  7.5, 0.0, -23.5), // Lighthouse Point curve
+  new THREE.Vector3(-11.0, 0.0, -20.5), // North-west cove
+  new THREE.Vector3(-23.0, 0.0, -10.5), // Harbor curve
+  new THREE.Vector3(-24.5, 0.0,   5.5), // Sailboat dock promenade
+  new THREE.Vector3(-15.5, 0.0,  18.5), // Return south-west sweep
+];
+const trackCurve = new THREE.CatmullRomCurve3(trackControlPoints, true, 'catmullrom', 0.45);
+const TRACK_SAMPLES = 360;
+const trackSamples = [];
+for (let i = 0; i < TRACK_SAMPLES; i++) {
+  const u = i / TRACK_SAMPLES;
+  const pt = trackCurve.getPointAt(u);
+  const tan = trackCurve.getTangentAt(u).normalize();
+  trackSamples.push({ u, pt, tan });
+}
+const TRACK_LENGTH = trackCurve.getLength();
+
+// Check if a spline parameter u falls on the raised boardwalk bridge (east inlet)
+function isBoardwalkU(u) {
+  return u >= 0.228 && u <= 0.398;
+}
+
+// Nearest point on closed loop for terrain blending & manual ride boundary
+function findNearestTrackInfo(x, z) {
+  let bestDistSq = Infinity;
+  let bestIdx = 0;
+  for (let i = 0; i < TRACK_SAMPLES; i++) {
+    const p = trackSamples[i].pt;
+    const dx = x - p.x;
+    const dz = z - p.z;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < bestDistSq) {
+      bestDistSq = d2;
+      bestIdx = i;
+    }
+  }
+  const curr = trackSamples[bestIdx];
+  let bestU = curr.u;
+  let bestPt = curr.pt.clone();
+  let bestTan = curr.tan.clone();
+  let minD2 = bestDistSq;
+  for (let s = -4; s <= 4; s++) {
+    const uTest = (curr.u + s / (TRACK_SAMPLES * 4) + 1) % 1;
+    const pt = trackCurve.getPointAt(uTest);
+    const dx = x - pt.x;
+    const dz = z - pt.z;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < minD2) {
+      minD2 = d2;
+      bestU = uTest;
+      bestPt = pt;
+      bestTan = trackCurve.getTangentAt(uTest).normalize();
+    }
+  }
+  return { u: bestU, dist: Math.sqrt(minD2), pt: bestPt, tan: bestTan };
+}
+
+// Natural island landmass height (negative = ocean seabed, positive = dry sand/meadow)
+function getIslandRawHeight(x, z) {
+  // Elliptical coastal island with carved eastern tidal inlet under the boardwalk bridge!
+  const nx = x / 32.0;
+  const nz = z / 28.0;
+  let r = Math.sqrt(nx * nx + nz * nz);
+  const angle = Math.atan2(z, x);
+  r += 0.08 * Math.sin(angle * 3.0 + 0.6) + 0.05 * Math.cos(angle * 5.0 - 0.8);
+  let h = (1.0 - r) * 3.2;
+
+  // Carve wide tidal inlet channel under the east boardwalk (centered at x=26, z=-3.5)
+  const inletDist = Math.hypot((x - 26.0) / 10.5, (z + 3.5) / 11.5);
+  if (inletDist < 1.35) {
+    const carve = Math.pow(Math.max(0, 1.0 - inletDist / 1.35), 1.45) * 4.2;
+    h -= carve;
+  }
+  // Gentle central coastal dune hill
+  const centerDune = Math.exp(-(x * x + z * z) / 210) * 1.45;
+  h += centerDune;
+  // Soft lighthouse rocky knoll at north-east headland (well clear of track)
+  const knoll = Math.exp(-((x - 10.5) ** 2 + (z + 30.5) ** 2) / 36) * 1.7;
+  h += knoll;
+  return h;
+}
+
+// Final rideable surface height at (x, z)
+function getSurfaceHeight(x, z) {
+  const info = findNearestTrackInfo(x, z);
+  const pathHalfW = 1.95;
+  const surfOffset = isBoardwalkU(info.u) ? 0.035 : 0.025;
+  if (info.dist <= pathHalfW) {
+    return info.pt.y + surfOffset;
+  }
+  const raw = getIslandRawHeight(x, z);
+  const roadEdge = Math.min(1.0, Math.max(0.0, (info.dist - pathHalfW) / 2.8));
+  if (isBoardwalkU(info.u)) {
+    return info.dist < pathHalfW + 0.35 ? info.pt.y + surfOffset : raw;
+  }
+  return THREE.MathUtils.lerp(info.pt.y + surfOffset, Math.max(-0.1, raw), roadEdge);
+}
+
+// ============================================================================
+// 5. BUILD COASTAL TERRAIN, OCEAN, ROAD, BOARDWALK, LIGHTHOUSE, BOAT & PALMS
+// ============================================================================
+function buildEnvironment() {
+  const envGroup = new THREE.Group();
+  scene.add(envGroup);
+
+  // 5A. Sandy Coastal Island Terrain Mesh (170x170 grid for crisp road/inlet margins)
+  const terrainGeo = new THREE.PlaneGeometry(110, 110, 170, 170);
+  terrainGeo.rotateX(-Math.PI / 2);
+  const posAttr = terrainGeo.attributes.position;
+  const colors = new Float32Array(posAttr.count * 3);
+  const tmpCol = new THREE.Color();
+
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const z = posAttr.getZ(i);
+    const info = findNearestTrackInfo(x, z);
+    let y = getIslandRawHeight(x, z);
+
+    // Depress terrain smoothly into water channel under mid-boardwalk; flatten roadbed everywhere else!
+    if (info.u >= 0.242 && info.u <= 0.382 && info.dist < 5.2) {
+      const chFactor = Math.pow(Math.max(0, 1.0 - info.dist / 5.2), 1.4);
+      y = Math.min(y, THREE.MathUtils.lerp(y, -0.95, chFactor));
+    } else if (info.dist < 4.9) {
+      const roadFlat = info.dist < 2.35 ? 1.0 : Math.pow(Math.max(0, 1.0 - (info.dist - 2.35) / 2.55), 1.35);
+      y = THREE.MathUtils.lerp(y, info.pt.y - 0.14, roadFlat);
+    }
+    posAttr.setY(i, y);
+
+    // Vertex color shading: wet dark sand near water -> warm golden sand -> coastal grass inland
+    if (y < -0.15) {
+      tmpCol.setRGB(0.55, 0.50, 0.38);
+    } else if (y < 0.25) {
+      tmpCol.setRGB(0.84, 0.74, 0.56);
+    } else if (y < 0.85) {
+      tmpCol.setRGB(0.95, 0.87, 0.69);
+    } else {
+      const grassMix = Math.min(1, (y - 0.85) / 1.1) * (0.45 + 0.55 * fbm2D(x * 0.14, z * 0.14, 3));
+      tmpCol.setRGB(0.94, 0.86, 0.68).lerp(new THREE.Color(0x639854), grassMix * 0.78);
+    }
+    colors[i * 3] = tmpCol.r;
+    colors[i * 3 + 1] = tmpCol.g;
+    colors[i * 3 + 2] = tmpCol.b;
+  }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  terrainGeo.computeVertexNormals();
+
+  const terrainMat = new THREE.MeshStandardMaterial({
+    map: textures.sandColor,
+    bumpMap: textures.sandBump,
+    bumpScale: 0.08,
+    vertexColors: true,
+    roughness: 0.92,
+    metalness: 0.02
+  });
+  const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+  terrainMesh.receiveShadow = true;
+  envGroup.add(terrainMesh);
+
+  // 5B. Animated Ocean Water Mesh (ShaderMaterial with Gerstner waves & shore foam)
+  const waterGeo = new THREE.PlaneGeometry(360, 360, 160, 160);
+  waterGeo.rotateX(-Math.PI / 2);
+  // Precompute approximate shoreline distance attribute for crisp turquoise shallows & shore foam
+  const wPos = waterGeo.attributes.position;
+  const shoreDist = new Float32Array(wPos.count);
+  for (let i = 0; i < wPos.count; i++) {
+    const wx = wPos.getX(i);
+    const wz = wPos.getZ(i);
+    // Negative shoreDist = underwater depth proxy
+    shoreDist[i] = -getIslandRawHeight(wx, wz);
+  }
+  waterGeo.setAttribute('aDepth', new THREE.BufferAttribute(shoreDist, 1));
+
+  const waterUniforms = {
+    uTime: { value: 0 },
+    uWind: { value: 0.8 },
+    uSunDir: { value: skyUniforms.uSunDir.value },
+    uSunColor: { value: skyUniforms.uSunColor.value },
+    uSkyHorizon: { value: skyUniforms.uHorizonColor.value },
+    uSkyZenith: { value: skyUniforms.uZenithColor.value },
+    uDeepColor: { value: new THREE.Color(0x0b4c6f) },
+    uShallowColor: { value: new THREE.Color(0x28a7b3) }
+  };
+
+  const waterMat = new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: waterUniforms,
+    vertexShader: /* glsl */`
+      attribute float aDepth;
+      uniform float uTime;
+      uniform float uWind;
+      varying vec3 vWorldPos;
+      varying vec3 vNormalW;
+      varying float vDepth;
+
+      void main() {
+        vec3 p = position;
+        vDepth = aDepth;
+        float t = uTime * (0.9 + uWind * 0.45);
+        float ampScale = (0.65 + uWind * 0.55) * smoothstep(-0.3, 1.4, aDepth);
+
+        float w1 = sin(p.x * 0.24 + p.z * 0.14 + t * 1.4) * 0.11 * ampScale;
+        float w2 = cos(p.x * -0.17 + p.z * 0.28 + t * 1.85) * 0.08 * ampScale;
+        float w3 = sin(p.x * 0.48 + p.z * -0.36 + t * 2.5) * 0.04 * ampScale;
+        p.y += -0.22 + w1 + w2 + w3;
+
+        float dx = (0.24 * cos(p.x * 0.24 + p.z * 0.14 + t * 1.4) * 0.11
+                  + 0.17 * sin(p.x * -0.17 + p.z * 0.28 + t * 1.85) * 0.08
+                  + 0.48 * cos(p.x * 0.48 + p.z * -0.36 + t * 2.5) * 0.04) * ampScale;
+        float dz = (0.14 * cos(p.x * 0.24 + p.z * 0.14 + t * 1.4) * 0.11
+                  - 0.28 * sin(p.x * -0.17 + p.z * 0.28 + t * 1.85) * 0.08
+                  - 0.36 * cos(p.x * 0.48 + p.z * -0.36 + t * 2.5) * 0.04) * ampScale;
+
+        vNormalW = normalize(vec3(-dx, 1.0, -dz));
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vWorldPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: /* glsl */`
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uSkyZenith;
+      uniform vec3 uDeepColor;
+      uniform vec3 uShallowColor;
+      varying vec3 vWorldPos;
+      varying vec3 vNormalW;
+      varying float vDepth;
+
+      void main() {
+        vec3 N = normalize(vNormalW);
+        // Micro-ripple perturbation
+        float r1 = sin(vWorldPos.x * 1.8 + uTime * 2.3) * cos(vWorldPos.z * 1.6 - uTime * 1.9);
+        float r2 = cos(vWorldPos.x * 3.1 - vWorldPos.z * 2.5 + uTime * 3.1);
+        N = normalize(N + vec3(r1 * 0.045, 0.0, r2 * 0.045));
+
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        vec3 L = normalize(uSunDir);
+        vec3 R = reflect(-V, N);
+
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
+        fresnel = clamp(0.06 + 0.92 * fresnel, 0.0, 1.0);
+
+        float shallowFactor = 1.0 - smoothstep(-0.15, 2.2, vDepth);
+        vec3 waterCol = mix(uDeepColor, uShallowColor, shallowFactor);
+
+        vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, clamp(R.y * 1.4, 0.0, 1.0));
+        vec3 col = mix(waterCol, skyRefl, fresnel * 0.78);
+
+        // Sparkling sun specular glints
+        vec3 H = normalize(L + V);
+        float spec = pow(max(dot(N, H), 0.0), 190.0);
+        float broadSpec = pow(max(dot(N, H), 0.0), 22.0);
+        col += uSunColor * (spec * 1.85 + broadSpec * 0.14);
+
+        // Animated shoreline lap foam where water meets beach
+        float foamWave = sin(vDepth * 14.0 - uTime * 2.4 + sin(vWorldPos.x * 0.4 + vWorldPos.z * 0.4) * 2.0);
+        float shoreBand = smoothstep(0.55, -0.05, vDepth) * smoothstep(-0.32, 0.08, vDepth);
+        float foam = smoothstep(0.25, 0.85, foamWave) * shoreBand;
+        col = mix(col, vec3(0.96, 0.99, 1.0), foam * 0.82);
+
+        // Distance fade into horizon fog
+        float dist = length(cameraPosition - vWorldPos);
+        float fogFactor = 1.0 - exp(-pow(dist * 0.0042, 2.0));
+        col = mix(col, uSkyHorizon, clamp(fogFactor, 0.0, 1.0));
+
+        float alpha = clamp(0.68 + smoothstep(-0.15, 0.45, vDepth) * 0.30 + foam * 0.25, 0.0, 0.98);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `
+  });
+  const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+  envGroup.add(waterMesh);
+
+  // 5C. Road Ribbon (with curb skirts) & Elevated Wooden Boardwalk Bridge
+  function buildTrackRibbon(startU, endU, segs, halfW, yOffset, mat, withThickness = false, skirtDrop = 0.16) {
+    const positions = [];
+    const normals = [];
+    const uvs = [];
+    const indices = [];
+    const up = new THREE.Vector3(0, 1, 0);
+
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const u = (startU + (endU - startU) * t) % 1;
+      const p = trackCurve.getPointAt(u);
+      const tan = trackCurve.getTangentAt(u).normalize();
+      const side = new THREE.Vector3().crossVectors(up, tan).normalize();
+      const left = p.clone().addScaledVector(side, halfW);
+      const right = p.clone().addScaledVector(side, -halfW);
+      const leftDrop = p.clone().addScaledVector(side, halfW + 0.12);
+      const rightDrop = p.clone().addScaledVector(side, -(halfW + 0.12));
+
+      // 4 vertices per cross-section: [leftSkirt, leftEdge, rightEdge, rightSkirt]
+      positions.push(leftDrop.x, left.y + yOffset - skirtDrop, leftDrop.z);
+      positions.push(left.x, left.y + yOffset, left.z);
+      positions.push(right.x, right.y + yOffset, right.z);
+      positions.push(rightDrop.x, right.y + yOffset - skirtDrop, rightDrop.z);
+
+      normals.push(-side.x, 0.3, -side.z, 0, 1, 0, 0, 1, 0, side.x, 0.3, side.z);
+      uvs.push(0, t, 0, t, 1, t, 1, t);
+
+      if (i < segs) {
+        const idx = i * 4;
+        // Left curb face
+        indices.push(idx, idx + 1, idx + 4, idx + 1, idx + 5, idx + 4);
+        // Top surface
+        indices.push(idx + 1, idx + 2, idx + 5, idx + 2, idx + 6, idx + 5);
+        // Right curb face
+        indices.push(idx + 2, idx + 3, idx + 6, idx + 3, idx + 7, idx + 6);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.receiveShadow = true;
+    if (withThickness) mesh.castShadow = true;
+    envGroup.add(mesh);
+    return mesh;
+  }
+
+  const asphaltMat = new THREE.MeshStandardMaterial({
+    map: textures.asphaltColor,
+    bumpMap: textures.asphaltBump,
+    bumpScale: 0.015,
+    roughness: 0.85,
+    metalness: 0.04
+  });
+
+  const boardwalkMat = new THREE.MeshStandardMaterial({
+    map: textures.woodColor,
+    bumpMap: textures.woodBump,
+    bumpScale: 0.025,
+    roughness: 0.78,
+    metalness: 0.03
+  });
+
+  // Paved loop segments (wrap from 0.396 to 1.230)
+  buildTrackRibbon(0.396, 1.230, 220, 1.9, 0.025, asphaltMat, false, 0.18);
+  // Boardwalk deck segment (0.228 to 0.398)
+  buildTrackRibbon(0.228, 0.398, 72, 2.05, 0.035, boardwalkMat, true, 0.14);
+
+  // Boardwalk side deck beams, pilings & rope railings
+  const timberDarkMat = new THREE.MeshStandardMaterial({ color: 0x5c422c, roughness: 0.88 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: 0xd9c293, roughness: 0.92 });
+  const upVec = new THREE.Vector3(0, 1, 0);
+  const ropePtsLeft = [];
+  const ropePtsRight = [];
+  const stringerPtsLeft = [];
+  const stringerPtsRight = [];
+
+  for (let i = 0; i <= 14; i++) {
+    const u = 0.232 + (0.394 - 0.232) * (i / 14);
+    const p = trackCurve.getPointAt(u);
+    const tan = trackCurve.getTangentAt(u).normalize();
+    const side = new THREE.Vector3().crossVectors(upVec, tan).normalize();
+
+    [-1, 1].forEach((sgn) => {
+      const edgePt = p.clone().addScaledVector(side, sgn * 1.98);
+      // Support piling down into seabed
+      const pileH = edgePt.y + 1.85;
+      const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, pileH, 8), timberDarkMat);
+      pile.position.set(edgePt.x, edgePt.y - pileH / 2 + 0.03, edgePt.z);
+      pile.castShadow = true;
+      pile.receiveShadow = true;
+      envGroup.add(pile);
+
+      // Railing post cleanly atop deck
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.82, 0.11), timberDarkMat);
+      post.position.set(edgePt.x, edgePt.y + 0.43, edgePt.z);
+      post.castShadow = true;
+      envGroup.add(post);
+
+      const ropePt = new THREE.Vector3(edgePt.x, edgePt.y + 0.74, edgePt.z);
+      const strPt = new THREE.Vector3(edgePt.x, edgePt.y - 0.03, edgePt.z);
+      if (sgn > 0) {
+        ropePtsLeft.push(ropePt);
+        stringerPtsLeft.push(strPt);
+      } else {
+        ropePtsRight.push(ropePt);
+        stringerPtsRight.push(strPt);
+      }
+    });
+  }
+
+  [ropePtsLeft, ropePtsRight].forEach((pts) => {
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const ropeMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.026, 6, false), ropeMat);
+    ropeMesh.castShadow = true;
+    envGroup.add(ropeMesh);
+  });
+  [stringerPtsLeft, stringerPtsRight].forEach((pts) => {
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const beamMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.075, 6, false), timberDarkMat);
+    beamMesh.castShadow = true;
+    envGroup.add(beamMesh);
+  });
+
+  // 5D. Coastal Lighthouse at North-East Headland
+  const lhGroup = new THREE.Group();
+  lhGroup.position.set(10.5, getIslandRawHeight(10.5, -30.5) - 0.15, -30.5);
+  envGroup.add(lhGroup);
+
+  const stoneBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.35, 2.75, 1.5, 16),
+    new THREE.MeshStandardMaterial({ color: 0x8d887e, roughness: 0.9 })
+  );
+  stoneBase.position.y = 0.75;
+  stoneBase.castShadow = true;
+  stoneBase.receiveShadow = true;
+  lhGroup.add(stoneBase);
+
+  const stripeColors = [0xf7f5ef, 0xd14232, 0xf7f5ef, 0xd14232, 0xf7f5ef];
+  for (let s = 0; s < 5; s++) {
+    const rBot = 2.0 - s * 0.14;
+    const rTop = 2.0 - (s + 1) * 0.14;
+    const seg = new THREE.Mesh(
+      new THREE.CylinderGeometry(rTop, rBot, 2.1, 20),
+      new THREE.MeshStandardMaterial({ color: stripeColors[s], roughness: 0.65 })
+    );
+    seg.position.y = 1.5 + 1.05 + s * 2.1;
+    seg.castShadow = true;
+    seg.receiveShadow = true;
+    lhGroup.add(seg);
+  }
+  const gallery = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.58, 1.38, 0.35, 20),
+    new THREE.MeshStandardMaterial({ color: 0x263440, metalness: 0.6, roughness: 0.35 })
+  );
+  gallery.position.y = 12.15;
+  lhGroup.add(gallery);
+
+  const lanternGlass = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.05, 1.05, 1.35, 16),
+    new THREE.MeshStandardMaterial({
+      color: 0xfff0b3,
+      emissive: 0xffd066,
+      emissiveIntensity: 0.7,
+      roughness: 0.15,
+      transparent: true,
+      opacity: 0.85
+    })
+  );
+  lanternGlass.position.y = 13.0;
+  lhGroup.add(lanternGlass);
+
+  const lhRoof = new THREE.Mesh(
+    new THREE.ConeGeometry(1.28, 1.15, 20),
+    new THREE.MeshStandardMaterial({ color: 0xd14232, metalness: 0.35, roughness: 0.4 })
+  );
+  lhRoof.position.y = 14.22;
+  lhRoof.castShadow = true;
+  lhGroup.add(lhRoof);
+
+  // Rotating Lighthouse Beacon Cone + Light
+  const beaconPivot = new THREE.Group();
+  beaconPivot.position.y = 13.0;
+  lhGroup.add(beaconPivot);
+  const beamGeo = new THREE.ConeGeometry(3.2, 22, 18, 1, true);
+  beamGeo.translate(0, -11, 0);
+  beamGeo.rotateX(-Math.PI / 2);
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0xffe49e,
+    transparent: true,
+    opacity: 0.06,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const beamMesh = new THREE.Mesh(beamGeo, beamMat);
+  beaconPivot.add(beamMesh);
+  const beamMesh2 = beamMesh.clone();
+  beamMesh2.rotation.y = Math.PI;
+  beaconPivot.add(beamMesh2);
+
+  // 5E. Harbor Dock & Bobbing Wooden Sailboat
+  const dockGroup = new THREE.Group();
+  dockGroup.position.set(-29.5, 0.35, -3.5);
+  dockGroup.rotation.y = -0.22;
+  envGroup.add(dockGroup);
+
+  const dockDeck = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.18, 2.3), boardwalkMat);
+  dockDeck.position.set(-3.2, 0, 0);
+  dockDeck.castShadow = true;
+  dockDeck.receiveShadow = true;
+  dockGroup.add(dockDeck);
+
+  [-6.2, -3.2, -0.4].forEach((px) => {
+    [-0.95, 0.95].forEach((pz) => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 2.2, 8), timberDarkMat);
+      p.position.set(px, -0.6, pz);
+      dockGroup.add(p);
+    });
+  });
+
+  // Sailboat moored beside dock
+  const sailboat = new THREE.Group();
+  sailboat.position.set(-34.8, -0.1, 0.4);
+  sailboat.rotation.y = 0.52;
+  envGroup.add(sailboat);
+
+  const hullPoints = [
+    new THREE.Vector2(0.01, -2.5),
+    new THREE.Vector2(0.55, -1.6),
+    new THREE.Vector2(0.88, 0.0),
+    new THREE.Vector2(0.76, 1.5),
+    new THREE.Vector2(0.01, 2.6)
+  ];
+  const hullGeo = new THREE.LatheGeometry(hullPoints, 16);
+  hullGeo.rotateX(Math.PI / 2);
+  hullGeo.scale(1.0, 0.55, 1.0);
+  const hullMesh = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ color: 0xf4f1e6, roughness: 0.45 }));
+  hullMesh.position.y = 0.35;
+  hullMesh.castShadow = true;
+  sailboat.add(hullMesh);
+
+  const gunwale = new THREE.Mesh(
+    new THREE.TorusGeometry(1.15, 0.07, 8, 24),
+    new THREE.MeshStandardMaterial({ color: 0x26758c, roughness: 0.5 })
+  );
+  gunwale.rotation.x = Math.PI / 2;
+  gunwale.scale.set(0.68, 2.05, 1);
+  gunwale.position.y = 0.45;
+  sailboat.add(gunwale);
+
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 4.6, 8), timberDarkMat);
+  mast.position.set(0, 2.55, 0.25);
+  mast.castShadow = true;
+  sailboat.add(mast);
+
+  const sailShape = new THREE.Shape();
+  sailShape.moveTo(0, 0);
+  sailShape.lineTo(0, 3.5);
+  sailShape.quadraticCurveTo(0.95, 1.7, 1.75, 0.15);
+  sailShape.closePath();
+  const sailGeo = new THREE.ShapeGeometry(sailShape, 12);
+  // Add gentle wind belly to sail vertices
+  const sPos = sailGeo.attributes.position;
+  for (let i = 0; i < sPos.count; i++) {
+    const sx = sPos.getX(i);
+    const sy = sPos.getY(i);
+    const belly = Math.sin((sy / 3.5) * Math.PI) * Math.sin(Math.min(1, sx / 1.7) * Math.PI) * 0.28;
+    sPos.setZ(i, belly);
+  }
+  sailGeo.computeVertexNormals();
+  const sailMesh = new THREE.Mesh(
+    sailGeo,
+    new THREE.MeshStandardMaterial({ color: 0xfff8eb, side: THREE.DoubleSide, roughness: 0.72 })
+  );
+  sailMesh.rotation.y = Math.PI / 2;
+  sailMesh.position.set(0, 1.05, 0.2);
+  sailMesh.castShadow = true;
+  sailboat.add(sailMesh);
+
+  // 5F. Palm Trees with Lush 3D Pinnate Fronds & Coconuts
+  const palmFrondGroups = [];
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7a5c3e, roughness: 0.92 });
+  const frondMat = new THREE.MeshStandardMaterial({ color: 0x3b8f44, side: THREE.DoubleSide, roughness: 0.68 });
+  const frondLightMat = new THREE.MeshStandardMaterial({ color: 0x4ca44d, side: THREE.DoubleSide, roughness: 0.66 });
+  const coconutMat = new THREE.MeshStandardMaterial({ color: 0x52361c, roughness: 0.85 });
+
+  // Build reusable lush 3D arched palm frond mesh geometry with V-folded pinnate leaflets
+  const frondLeafGeo = (() => {
+    const positions = [];
+    const indices = [];
+    const segs = 12;
+    const leaflets = 14;
+    // Central arched midrib spine
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const r = t * 2.25;
+      const y = Math.sin(t * Math.PI * 0.82) * 0.42 - t * t * 0.72;
+      const w = Math.sin(Math.pow(t, 0.72) * Math.PI) * 0.42 + 0.02;
+      positions.push(r, y, 0);                 // 0: spine
+      positions.push(r, y - 0.10 * w, -w);     // 1: left droop
+      positions.push(r, y - 0.10 * w,  w);     // 2: right droop
+      if (i < segs) {
+        const b = i * 3;
+        indices.push(b, b + 1, b + 3, b + 1, b + 4, b + 3);
+        indices.push(b, b + 3, b + 2, b + 2, b + 3, b + 5);
+      }
+    }
+    // Add protruding diagonal leaflet blades along the frond for lush feathery silhouette!
+    for (let k = 1; k < leaflets; k++) {
+      const t = k / leaflets;
+      const r = t * 2.15;
+      const y = Math.sin(t * Math.PI * 0.82) * 0.42 - t * t * 0.72;
+      const span = Math.sin(Math.pow(t, 0.7) * Math.PI) * 0.54 + 0.08;
+      [-1, 1].forEach((sgn) => {
+        const baseIdx = positions.length / 3;
+        positions.push(r - 0.04, y, 0);
+        positions.push(r + 0.05, y, 0);
+        positions.push(r + 0.16, y - 0.12 - span * 0.28, sgn * span);
+        indices.push(baseIdx, baseIdx + 1, baseIdx + 2);
+      });
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  })();
+
+  function addPalmTree(x, z, scale = 1.0, leanDir = 0) {
+    const yBase = getIslandRawHeight(x, z);
+    if (yBase < 0.05) return;
+    const palm = new THREE.Group();
+    palm.position.set(x, yBase - 0.14, z);
+    palm.scale.setScalar(scale);
+
+    const h = 4.6 + hash2(x, z) * 1.4;
+    const leanX = Math.cos(leanDir) * 0.75;
+    const leanZ = Math.sin(leanDir) * 0.75;
+    const trunkCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(leanX * 0.35, h * 0.45, leanZ * 0.35),
+      new THREE.Vector3(leanX, h, leanZ)
+    ]);
+    const trunkGeo = new THREE.TubeGeometry(trunkCurve, 14, 0.17, 9, false);
+    // Taper trunk smoothly from sturdy base to slender crown
+    const tPos = trunkGeo.attributes.position;
+    for (let i = 0; i < tPos.count; i++) {
+      const py = tPos.getY(i);
+      const frac = Math.max(0, Math.min(1, py / h));
+      const cPt = trunkCurve.getPoint(frac);
+      const taper = THREE.MathUtils.lerp(1.28, 0.62, frac);
+      tPos.setX(i, cPt.x + (tPos.getX(i) - cPt.x) * taper);
+      tPos.setZ(i, cPt.z + (tPos.getZ(i) - cPt.z) * taper);
+    }
+    trunkGeo.computeVertexNormals();
+    const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+    trunk.castShadow = true;
+    trunk.receiveShadow = true;
+    palm.add(trunk);
+
+    const crown = new THREE.Group();
+    crown.position.set(leanX, h, leanZ);
+    palm.add(crown);
+
+    // 3 coconuts tucked beneath the fronds
+    for (let c = 0; c < 3; c++) {
+      const ca = (c / 3) * Math.PI * 2 + 0.5;
+      const nut = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), coconutMat);
+      nut.position.set(Math.cos(ca) * 0.15, -0.06, Math.sin(ca) * 0.15);
+      crown.add(nut);
+    }
+
+    // 12 Lush arched fronds in two tiers (7 outer drooping, 5 inner upright)
+    for (let f = 0; f < 12; f++) {
+      const isUpper = f >= 7;
+      const tierIdx = isUpper ? f - 7 : f;
+      const tierCount = isUpper ? 5 : 7;
+      const fHolder = new THREE.Group();
+      fHolder.rotation.y = (tierIdx / tierCount) * Math.PI * 2 + (isUpper ? 0.4 : 0) + hash2(x + f, z) * 0.25;
+      fHolder.rotation.z = isUpper ? 0.38 : -0.06;
+      const blade = new THREE.Mesh(frondLeafGeo, isUpper ? frondLightMat : frondMat);
+      blade.scale.setScalar(isUpper ? 0.78 : 1.0);
+      blade.castShadow = true;
+      fHolder.add(blade);
+      crown.add(fHolder);
+    }
+    palmFrondGroups.push({ crown, phase: hash2(x, z) * Math.PI * 2 });
+    envGroup.add(palm);
+  }
+
+  const palmLocations = [
+    [-7.5, 12.0, 1.05, 0.6], [-2.5, 16.5, 0.92, 1.2], [6.5, 15.8, 1.12, -0.4],
+    [13.5, 12.2, 0.96, 0.2], [11.2, -13.5, 1.08, -1.1], [-3.5, -14.8, 0.95, 2.1],
+    [-14.2, -11.5, 1.15, 2.7], [-17.5, 3.0, 1.0, 3.3], [-11.5, 10.5, 0.88, 1.8],
+    [3.5, 3.2, 1.18, 0.9], [-2.0, -4.5, 1.02, -2.2], [19.5, 19.0, 0.95, 0.5]
+  ];
+  palmLocations.forEach(([px, pz, sc, ld]) => addPalmTree(px, pz, sc, ld));
+
+  // 5G. Promenade Vintage Lamps, Benches & Coastal Rocks
+  const lampHeadMaterials = [];
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x20323e, metalness: 0.72, roughness: 0.35 });
+  const woodBenchMat = new THREE.MeshStandardMaterial({ color: 0x9c6b43, roughness: 0.75 });
+
+  [0.02, 0.14, 0.50, 0.67, 0.84, 0.95].forEach((u) => {
+    const p = trackCurve.getPointAt(u);
+    const tan = trackCurve.getTangentAt(u).normalize();
+    const side = new THREE.Vector3().crossVectors(upVec, tan).normalize();
+    const lampPos = p.clone().addScaledVector(side, -2.55);
+
+    const lamp = new THREE.Group();
+    lamp.position.set(lampPos.x, lampPos.y, lampPos.z);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.09, 3.2, 10), ironMat);
+    post.position.y = 1.6;
+    post.castShadow = true;
+    lamp.add(post);
+
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.22, 8), ironMat);
+    cap.position.y = 3.55;
+    lamp.add(cap);
+
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: 0xfff0c4,
+      emissive: 0xffc663,
+      emissiveIntensity: 0.15,
+      roughness: 0.2
+    });
+    lampHeadMaterials.push(bulbMat);
+    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.36, 8), bulbMat);
+    lantern.position.y = 3.3;
+    lamp.add(lantern);
+    envGroup.add(lamp);
+
+    // Park bench nearby on inner side
+    const benchPos = p.clone().addScaledVector(side, 2.65);
+    const bench = new THREE.Group();
+    bench.position.set(benchPos.x, getIslandRawHeight(benchPos.x, benchPos.z), benchPos.z);
+    bench.lookAt(p.x, bench.position.y, p.z);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.07, 0.45), woodBenchMat);
+    seat.position.y = 0.44;
+    seat.castShadow = true;
+    bench.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.38, 0.06), woodBenchMat);
+    back.position.set(0, 0.72, -0.2);
+    back.rotation.x = -0.15;
+    back.castShadow = true;
+    bench.add(back);
+    [-0.58, 0.58].forEach((lx) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.44, 0.42), ironMat);
+      leg.position.set(lx, 0.22, 0);
+      bench.add(leg);
+    });
+    envGroup.add(bench);
+  });
+
+  // Instanced coastal boulders along shoreline & lighthouse headland
+  const rockGeo = new THREE.DodecahedronGeometry(0.65, 1);
+  const rPos = rockGeo.attributes.position;
+  for (let i = 0; i < rPos.count; i++) {
+    const vx = rPos.getX(i), vy = rPos.getY(i), vz = rPos.getZ(i);
+    const k = 0.75 + 0.35 * fbm2D(vx * 2.2 + 3.1, vz * 2.2 + vy * 1.4, 2);
+    rPos.setXYZ(i, vx * k, vy * k * 0.72, vz * k);
+  }
+  rockGeo.computeVertexNormals();
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x7a7770, roughness: 0.92, metalness: 0.04 });
+  const rockData = [
+    [13.8, -28.0, 1.3], [7.2, -31.0, 1.5], [15.5, -24.5, 1.0], [26.2, -16.5, 1.2],
+    [29.5, 5.5, 1.1], [-27.0, -14.5, 1.4], [-21.0, 21.0, 1.1], [20.5, 22.0, 0.9]
+  ];
+  const rockInst = new THREE.InstancedMesh(rockGeo, rockMat, rockData.length);
+  rockInst.castShadow = true;
+  rockInst.receiveShadow = true;
+  const dummy = new THREE.Object3D();
+  rockData.forEach(([rx, rz, rs], idx) => {
+    dummy.position.set(rx, Math.max(-0.2, getIslandRawHeight(rx, rz)) + 0.15, rz);
+    dummy.rotation.set(idx * 0.7, idx * 1.3, idx * 0.4);
+    dummy.scale.set(rs * 1.2, rs * 0.85, rs);
+    dummy.updateMatrix();
+    rockInst.setMatrixAt(idx, dummy.matrix);
+  });
+  envGroup.add(rockInst);
+
+  // Floating colorful harbor buoys
+  const buoys = [];
+  const buoyCoords = [[-40, -14, 0xe0523c], [-43, 10, 0xf2b738], [39, -6, 0xe0523c], [34, -26, 0x3da87e]];
+  buoyCoords.forEach(([bx, bz, col], idx) => {
+    const bGroup = new THREE.Group();
+    bGroup.position.set(bx, -0.1, bz);
+    const body = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.42, 0.85, 12),
+      new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 })
+    );
+    body.position.y = 0.25;
+    bGroup.add(body);
+    const topRing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.25, 0.25, 12),
+      new THREE.MeshStandardMaterial({ color: 0xf7f6f0, roughness: 0.5 })
+    );
+    topRing.position.y = 0.78;
+    bGroup.add(topRing);
+    envGroup.add(bGroup);
+    buoys.push({ group: bGroup, phase: idx * 1.4 });
+  });
+
+  // Distant circling seagulls gliding over the harbor
+  const seagulls = [];
+  const gullMat = new THREE.MeshStandardMaterial({ color: 0xf7f9fb, side: THREE.DoubleSide, roughness: 0.75 });
+  const gullWingGeo = new THREE.BufferGeometry();
+  gullWingGeo.setAttribute('position', new THREE.Float32BufferAttribute([
+    0, 0, 0.1,   0.45, 0.08, -0.05,   0.82, -0.02, -0.16,
+    0, 0, -0.1,  0.45, 0.08, -0.05,   0.82, -0.02, -0.16
+  ], 3));
+  gullWingGeo.computeVertexNormals();
+
+  for (let i = 0; i < 6; i++) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.42, 6), gullMat);
+    body.rotation.x = Math.PI / 2;
+    g.add(body);
+    const leftW = new THREE.Mesh(gullWingGeo, gullMat);
+    const rightW = new THREE.Mesh(gullWingGeo, gullMat);
+    rightW.scale.x = -1;
+    g.add(leftW, rightW);
+    envGroup.add(g);
+    seagulls.push({
+      group: g, leftW, rightW,
+      radius: 18 + i * 4.5,
+      height: 11 + (i % 3) * 2.8,
+      speed: 0.18 + i * 0.02,
+      phase: i * 1.15
+    });
+  }
+
+  return {
+    waterUniforms,
+    beaconPivot,
+    beamMat,
+    sailboat,
+    palmFrondGroups,
+    lampHeadMaterials,
+    buoys,
+    seagulls
+  };
+}
+
+// ============================================================================
+// 6. PROCEDURAL COASTAL BICYCLE BUILDER (EXACT DIMENSIONS & CROSSED SPOKES)
+// ============================================================================
+const BIKE = {
+  R_WHEEL: 0.33,
+  R_TIRE: 0.034,
+  R_RIM: 0.296,
+  REAR_Z: -0.58,
+  FRONT_Z: 0.58,
+  BB_Y: 0.285,
+  BB_Z: -0.07,
+  R_CRANK: 0.135,
+  PEDAL_X: 0.095,
+  HEAD_ANGLE: THREE.MathUtils.degToRad(20),
+  FORK_RAKE: 0.048,
+  FORK_LEN: 0.41,
+  GEAR_RATIO: 1.9,
+  CHAINRING_R: 0.092,
+  COG_R: 0.046
+};
+
+// Steering pivot coordinate along tilted axis
+BIKE.STEER_Y = BIKE.R_WHEEL + BIKE.FORK_LEN * Math.cos(BIKE.HEAD_ANGLE) - BIKE.FORK_RAKE * Math.sin(BIKE.HEAD_ANGLE);
+BIKE.STEER_Z = BIKE.FRONT_Z - BIKE.FORK_LEN * Math.sin(BIKE.HEAD_ANGLE) - BIKE.FORK_RAKE * Math.cos(BIKE.HEAD_ANGLE);
+
+function createBicycle() {
+  const bikeRoot = new THREE.Group();
+  const pitchRollGroup = new THREE.Group();
+  bikeRoot.add(pitchRollGroup);
+
+  const frameGroup = new THREE.Group();
+  pitchRollGroup.add(frameGroup);
+
+  // Materials
+  const enamelMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1d8f8a,
+    metalness: 0.42,
+    roughness: 0.22,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.12
+  });
+  const creamPaintMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf4ebd9,
+    metalness: 0.12,
+    roughness: 0.28,
+    clearcoat: 0.85
+  });
+  const chromeMat = new THREE.MeshStandardMaterial({
+    color: 0xe6edf2,
+    metalness: 0.94,
+    roughness: 0.13
+  });
+  const brassMat = new THREE.MeshStandardMaterial({
+    color: 0xe3b450,
+    metalness: 0.88,
+    roughness: 0.22
+  });
+  const leatherMat = new THREE.MeshStandardMaterial({
+    color: 0x733f22,
+    roughness: 0.65,
+    metalness: 0.05
+  });
+  const rubberMat = new THREE.MeshStandardMaterial({
+    color: 0x22262a,
+    roughness: 0.86,
+    metalness: 0.04
+  });
+  const whitewallMat = new THREE.MeshStandardMaterial({
+    color: 0xefe7d3,
+    roughness: 0.72
+  });
+  const steelDarkMat = new THREE.MeshStandardMaterial({
+    color: 0x3b4248,
+    metalness: 0.78,
+    roughness: 0.34
+  });
+
+  // Helper: tube between two 3D points or along curve
+  function makeTube(points, radius, mat, tubularSegs = 24, radialSegs = 12) {
+    const curve = new THREE.CatmullRomCurve3(points);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegs, radius, radialSegs, false), mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  function makeCylinderBetween(a, b, rA, rB, mat, segs = 12) {
+    const dir = new THREE.Vector3().subVectors(b, a);
+    const len = dir.length();
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rB, rA, len, segs), mat);
+    mesh.position.copy(a).addScaledVector(dir, 0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  // Head tube endpoints
+  const uSteer = new THREE.Vector3(0, Math.cos(BIKE.HEAD_ANGLE), -Math.sin(BIKE.HEAD_ANGLE));
+  const fSteer = new THREE.Vector3(0, Math.sin(BIKE.HEAD_ANGLE), Math.cos(BIKE.HEAD_ANGLE));
+  const pHeadBot = new THREE.Vector3(0, BIKE.STEER_Y, BIKE.STEER_Z);
+  const pHeadTop = pHeadBot.clone().addScaledVector(uSteer, 0.165);
+
+  frameGroup.add(makeCylinderBetween(pHeadBot, pHeadTop, 0.022, 0.022, enamelMat, 16));
+  // Chrome headset bearing cups
+  frameGroup.add(makeCylinderBetween(
+    pHeadBot.clone().addScaledVector(uSteer, -0.012),
+    pHeadBot.clone().addScaledVector(uSteer, 0.01), 0.025, 0.024, chromeMat, 16
+  ));
+  frameGroup.add(makeCylinderBetween(
+    pHeadTop.clone().addScaledVector(uSteer, -0.008),
+    pHeadTop.clone().addScaledVector(uSteer, 0.014), 0.024, 0.025, chromeMat, 16
+  ));
+  // Brass headbadge
+  const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 12), brassMat);
+  badge.rotation.x = Math.PI / 2 - BIKE.HEAD_ANGLE;
+  badge.position.copy(pHeadBot).addScaledVector(uSteer, 0.082).addScaledVector(fSteer, 0.021);
+  frameGroup.add(badge);
+
+  // Bottom bracket & seat tube
+  const pBB = new THREE.Vector3(0, BIKE.BB_Y, BIKE.BB_Z);
+  const bbShell = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.088, 16), enamelMat);
+  bbShell.rotation.z = Math.PI / 2;
+  bbShell.position.copy(pBB);
+  bbShell.castShadow = true;
+  frameGroup.add(bbShell);
+
+  const seatAngle = THREE.MathUtils.degToRad(18);
+  const uSeat = new THREE.Vector3(0, Math.cos(seatAngle), -Math.sin(seatAngle));
+  const pSeatCluster = pBB.clone().addScaledVector(uSeat, 0.37);
+  const pSaddleRails = pBB.clone().addScaledVector(uSeat, 0.455);
+
+  frameGroup.add(makeCylinderBetween(pBB, pSeatCluster, 0.018, 0.018, enamelMat, 14));
+  // Chrome seatpost
+  frameGroup.add(makeCylinderBetween(pSeatCluster, pSaddleRails, 0.013, 0.013, chromeMat, 12));
+  const seatClamp = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.024, 12), chromeMat);
+  seatClamp.rotation.x = -seatAngle;
+  seatClamp.position.copy(pSeatCluster);
+  frameGroup.add(seatClamp);
+
+  // Curved cruiser down tube
+  const pDownHead = pHeadBot.clone().addScaledVector(uSteer, 0.032);
+  frameGroup.add(makeTube([
+    pDownHead,
+    new THREE.Vector3(0, 0.49, 0.22),
+    new THREE.Vector3(0, 0.35, 0.06),
+    pBB
+  ], 0.019, enamelMat, 24, 12));
+
+  // Sweeping twin-arch cruiser top tubes
+  const pTopHead = pHeadBot.clone().addScaledVector(uSteer, 0.135);
+  const pUpperMid = pSeatCluster.clone().addScaledVector(uSeat, -0.025);
+  const pLowerMid = pSeatCluster.clone().addScaledVector(uSeat, -0.09);
+
+  frameGroup.add(makeTube([
+    pTopHead,
+    new THREE.Vector3(0, 0.77, 0.14),
+    new THREE.Vector3(0, 0.68, -0.04),
+    pUpperMid
+  ], 0.015, enamelMat, 24, 10));
+
+  frameGroup.add(makeTube([
+    pTopHead.clone().addScaledVector(uSteer, -0.03),
+    new THREE.Vector3(0, 0.71, 0.13),
+    new THREE.Vector3(0, 0.60, -0.05),
+    pLowerMid
+  ], 0.013, enamelMat, 24, 10));
+
+  // Rear triangle stays (left & right to rear dropouts)
+  [-1, 1].forEach((sgn) => {
+    const pDrop = new THREE.Vector3(sgn * 0.058, BIKE.R_WHEEL, BIKE.REAR_Z);
+    const pBBSide = new THREE.Vector3(sgn * 0.03, BIKE.BB_Y, BIKE.BB_Z);
+    frameGroup.add(makeTube([
+      pBBSide,
+      new THREE.Vector3(sgn * 0.048, 0.30, -0.32),
+      pDrop
+    ], 0.011, enamelMat, 14, 8));
+    frameGroup.add(makeTube([
+      pUpperMid.clone().add(new THREE.Vector3(sgn * 0.012, 0, 0)),
+      new THREE.Vector3(sgn * 0.042, 0.51, -0.39),
+      pDrop
+    ], 0.009, enamelMat, 14, 8));
+    // Rear dropout plate
+    const dropPlate = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.038, 0.045), chromeMat);
+    dropPlate.position.copy(pDrop);
+    frameGroup.add(dropPlate);
+  });
+
+  // Sprung Leather Cruiser Saddle
+  const saddleGroup = new THREE.Group();
+  saddleGroup.position.copy(pSaddleRails);
+  frameGroup.add(saddleGroup);
+
+  const saddleGeo = new THREE.SphereGeometry(0.115, 22, 16);
+  const sAttr = saddleGeo.attributes.position;
+  for (let i = 0; i < sAttr.count; i++) {
+    let sx = sAttr.getX(i), sy = sAttr.getY(i), sz = sAttr.getZ(i);
+    // Elongate along Z, flare wide at rear (-Z), taper nose (+Z)
+    const nz = sz / 0.115;
+    const widthProfile = nz < 0 ? 1.15 - nz * 0.25 : 1.15 - nz * 0.78;
+    sx *= Math.max(0.28, widthProfile);
+    sy *= 0.34;
+    sz *= 1.35;
+    if (nz < -0.2) sy += (-nz - 0.2) * 0.018;
+    sAttr.setXYZ(i, sx, sy, sz);
+  }
+  saddleGeo.computeVertexNormals();
+  const saddleTop = new THREE.Mesh(saddleGeo, leatherMat);
+  saddleTop.position.set(0, 0.045, -0.01);
+  saddleTop.castShadow = true;
+  saddleGroup.add(saddleTop);
+
+  // Brass saddle rivets & chrome rear coil springs
+  [-0.06, -0.03, 0, 0.03, 0.06].forEach((rx) => {
+    const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 8), brassMat);
+    rivet.position.set(rx, 0.056, -0.115 + Math.abs(rx) * 0.35);
+    saddleGroup.add(rivet);
+  });
+  [-0.052, 0.052].forEach((sx) => {
+    const springCurve = new THREE.CatmullRomCurve3(
+      Array.from({ length: 24 }, (_, k) => {
+        const a = (k / 23) * Math.PI * 6;
+        return new THREE.Vector3(sx + Math.cos(a) * 0.016, 0.004 + (k / 23) * 0.036, -0.075 + Math.sin(a) * 0.016);
+      })
+    );
+    saddleGroup.add(new THREE.Mesh(new THREE.TubeGeometry(springCurve, 32, 0.004, 6, false), chromeMat));
+  });
+
+  // Rear Painted Fender + Stays + Leather Mudflap
+  function buildFender(cx, cy, cz, startDeg, endDeg, radius, parentGroup) {
+    const arcGeo = buildFenderShellGeo(cx, cy, cz, startDeg, endDeg, radius, 0.046, 0.018);
+    const shell = new THREE.Mesh(arcGeo, creamPaintMat);
+    shell.castShadow = true;
+    shell.receiveShadow = true;
+    parentGroup.add(shell);
+    return shell;
+  }
+
+  function buildFenderShellGeo(cx, cy, cz, startDeg, endDeg, radius, halfW, archDepth) {
+    const uSegs = 28;
+    const vSegs = 8;
+    const positions = [];
+    const indices = [];
+    for (let i = 0; i <= uSegs; i++) {
+      const deg = startDeg + (endDeg - startDeg) * (i / uSegs);
+      const rad = THREE.MathUtils.degToRad(deg);
+      const ny = Math.sin(rad);
+      const nz = Math.cos(rad);
+      for (let j = 0; j <= vSegs; j++) {
+        const vt = (j / vSegs) * 2 - 1; // -1 to 1 across width
+        const x = cx + vt * halfW;
+        const rHere = radius - archDepth * (vt * vt);
+        positions.push(x, cy + ny * rHere, cz + nz * rHere);
+      }
+    }
+    for (let i = 0; i < uSegs; i++) {
+      for (let j = 0; j < vSegs; j++) {
+        const a = i * (vSegs + 1) + j;
+        const b = a + (vSegs + 1);
+        indices.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    creamPaintMat.side = THREE.DoubleSide;
+    return geo;
+  }
+
+  buildFender(0, BIKE.R_WHEEL, BIKE.REAR_Z, 52, 208, BIKE.R_WHEEL + 0.025, frameGroup);
+  // Rear fender stays terminating cleanly inside fender edge
+  [-1, 1].forEach((sgn) => {
+    const pDrop = new THREE.Vector3(sgn * 0.058, BIKE.R_WHEEL, BIKE.REAR_Z);
+    const rAttach = 0.339;
+    const ang = THREE.MathUtils.degToRad(186);
+    frameGroup.add(makeCylinderBetween(
+      pDrop,
+      new THREE.Vector3(sgn * 0.043, BIKE.R_WHEEL + Math.sin(ang) * rAttach, BIKE.REAR_Z + Math.cos(ang) * rAttach),
+      0.004, 0.004, chromeMat, 6
+    ));
+  });
+
+  // Folded Kickstand along left chainstay
+  frameGroup.add(makeCylinderBetween(
+    new THREE.Vector3(0.045, 0.29, -0.15),
+    new THREE.Vector3(0.075, 0.25, -0.44),
+    0.007, 0.006, chromeMat, 8
+  ));
+
+  // Reusable Wheel Builder (Crossed Spokes, Rim, Whitewall, Tire + Tread Blocks)
+  function createWheel() {
+    const wheel = new THREE.Group();
+
+    // Rubber tire
+    const tire = new THREE.Mesh(new THREE.TorusGeometry(BIKE.R_RIM, BIKE.R_TIRE, 16, 48), rubberMat);
+    tire.rotation.y = Math.PI / 2;
+    tire.castShadow = true;
+    tire.receiveShadow = true;
+    wheel.add(tire);
+
+    // Cream whitewall rings on both sides
+    [-0.017, 0.017].forEach((wx) => {
+      const ww = new THREE.Mesh(new THREE.TorusGeometry(BIKE.R_RIM - 0.005, 0.018, 10, 48), whitewallMat);
+      ww.rotation.y = Math.PI / 2;
+      ww.position.x = wx;
+      wheel.add(ww);
+    });
+
+    // Instanced tire tread knobs around outer tire so wheel roll speed is super clear!
+    const treadCount = 44;
+    const treadGeo = new THREE.BoxGeometry(0.036, 0.009, 0.016);
+    const treadInst = new THREE.InstancedMesh(treadGeo, rubberMat, treadCount);
+    const d = new THREE.Object3D();
+    for (let i = 0; i < treadCount; i++) {
+      const a = (i / treadCount) * Math.PI * 2;
+      d.position.set(0, Math.cos(a) * (BIKE.R_WHEEL - 0.003), Math.sin(a) * (BIKE.R_WHEEL - 0.003));
+      d.rotation.set(-a, 0, 0);
+      d.updateMatrix();
+      treadInst.setMatrixAt(i, d.matrix);
+    }
+    wheel.add(treadInst);
+
+    // Chrome rim
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIKE.R_RIM - 0.024, 0.015, 10, 48), chromeMat);
+    rim.rotation.y = Math.PI / 2;
+    rim.castShadow = true;
+    wheel.add(rim);
+
+    // Hub + Flanges + Axle
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.09, 14), chromeMat);
+    hub.rotation.z = Math.PI / 2;
+    wheel.add(hub);
+    [-0.028, 0.028].forEach((fx) => {
+      const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.006, 16), chromeMat);
+      flange.rotation.z = Math.PI / 2;
+      flange.position.x = fx;
+      wheel.add(flange);
+    });
+
+    // Brass valve stem
+    const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 6), brassMat);
+    valve.position.set(0, BIKE.R_RIM - 0.042, 0);
+    wheel.add(valve);
+
+    // 32 Tangentially 2-cross laced spokes!
+    const numSpokes = 32;
+    const spokeGeo = new THREE.CylinderGeometry(0.0022, 0.0022, 1.0, 5);
+    const spokeInst = new THREE.InstancedMesh(spokeGeo, chromeMat, numSpokes);
+    const pA = new THREE.Vector3();
+    const pB = new THREE.Vector3();
+    const dir = new THREE.Vector3();
+    const upY = new THREE.Vector3(0, 1, 0);
+    const q = new THREE.Quaternion();
+    const mat4 = new THREE.Matrix4();
+    const scaleVec = new THREE.Vector3();
+
+    for (let i = 0; i < numSpokes; i++) {
+      const sideSign = i % 2 === 0 ? 1 : -1;
+      const crossDir = (Math.floor(i / 2) % 2 === 0) ? 1 : -1;
+      const rimAngle = (i / numSpokes) * Math.PI * 2;
+      const hubAngle = rimAngle + crossDir * 0.42;
+
+      pA.set(sideSign * 0.028, Math.cos(hubAngle) * 0.03, Math.sin(hubAngle) * 0.03);
+      pB.set(0, Math.cos(rimAngle) * (BIKE.R_RIM - 0.026), Math.sin(rimAngle) * (BIKE.R_RIM - 0.026));
+      dir.subVectors(pB, pA);
+      const len = dir.length();
+      q.setFromUnitVectors(upY, dir.clone().normalize());
+      pA.addScaledVector(dir, 0.5);
+      scaleVec.set(1, len, 1);
+      mat4.compose(pA, q, scaleVec);
+      spokeInst.setMatrixAt(i, mat4);
+    }
+    wheel.add(spokeInst);
+
+    return wheel;
+  }
+
+  const rearWheel = createWheel();
+  rearWheel.position.set(0, BIKE.R_WHEEL, BIKE.REAR_Z);
+  frameGroup.add(rearWheel);
+
+  // Rear Cog on right side (-X)
+  const rearCog = new THREE.Mesh(new THREE.CylinderGeometry(BIKE.COG_R, BIKE.COG_R, 0.008, 16), steelDarkMat);
+  rearCog.rotation.z = Math.PI / 2;
+  rearCog.position.set(-0.044, 0, 0);
+  rearWheel.add(rearCog);
+
+  // Steering Group (Exact Tilted Head Tube Axis!)
+  // Remember: rotation.x = -HEAD_ANGLE aligns local +Y along uSteer (up-and-back)
+  const headsetMount = new THREE.Group();
+  headsetMount.position.copy(pHeadBot);
+  headsetMount.rotation.x = -BIKE.HEAD_ANGLE;
+  pitchRollGroup.add(headsetMount);
+
+  const steeringTurnGroup = new THREE.Group();
+  headsetMount.add(steeringTurnGroup);
+
+  // Fork Crown & Dual Curved Fork Blades down to Front Axle
+  // Compute front axle in steeringTurnGroup local coordinates:
+  // pHeadBot -> frontAxle is (-FORK_LEN * uSteer + FORK_RAKE * fSteer) -> local (0, -FORK_LEN, FORK_RAKE)
+  const forkCrown = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.024, 0.038), chromeMat);
+  forkCrown.position.set(0, -0.022, 0.008);
+  forkCrown.castShadow = true;
+  steeringTurnGroup.add(forkCrown);
+
+  [-1, 1].forEach((sgn) => {
+    const forkPts = [
+      new THREE.Vector3(sgn * 0.044, -0.024, 0.008),
+      new THREE.Vector3(sgn * 0.049, -0.22, 0.015),
+      new THREE.Vector3(sgn * 0.052, -BIKE.FORK_LEN, BIKE.FORK_RAKE)
+    ];
+    steeringTurnGroup.add(makeTube(forkPts, 0.013, enamelMat, 14, 8));
+  });
+
+  // Front Wheel & Front Fender inside steeringTurnGroup
+  const frontWheel = createWheel();
+  frontWheel.position.set(0, -BIKE.FORK_LEN, BIKE.FORK_RAKE);
+  steeringTurnGroup.add(frontWheel);
+
+  buildFender(0, -BIKE.FORK_LEN, BIKE.FORK_RAKE, 25, 168, BIKE.R_WHEEL + 0.025, steeringTurnGroup);
+  [-1, 1].forEach((sgn) => {
+    const pDropF = new THREE.Vector3(sgn * 0.052, -BIKE.FORK_LEN, BIKE.FORK_RAKE);
+    const rAttach = 0.339;
+    const ang = THREE.MathUtils.degToRad(148);
+    steeringTurnGroup.add(makeCylinderBetween(
+      pDropF,
+      new THREE.Vector3(
+        sgn * 0.043,
+        -BIKE.FORK_LEN + Math.sin(ang) * rAttach,
+        BIKE.FORK_RAKE + Math.cos(ang) * rAttach
+      ),
+      0.004, 0.004, chromeMat, 6
+    ));
+  });
+
+  // Handlebar Stem & Swept Cruiser Handlebars
+  steeringTurnGroup.add(makeCylinderBetween(
+    new THREE.Vector3(0, 0.16, 0),
+    new THREE.Vector3(0, 0.30, 0),
+    0.012, 0.012, chromeMat, 10
+  ));
+  steeringTurnGroup.add(makeCylinderBetween(
+    new THREE.Vector3(0, 0.295, 0),
+    new THREE.Vector3(0, 0.295, 0.055),
+    0.013, 0.015, chromeMat, 10
+  ));
+
+  // Swept cruiser handlebar tube in local steering space
+  const barPts = [
+    new THREE.Vector3(-0.275, 0.245, -0.115),
+    new THREE.Vector3(-0.225, 0.278, -0.01),
+    new THREE.Vector3(-0.08,  0.295, 0.058),
+    new THREE.Vector3( 0.0,   0.295, 0.062),
+    new THREE.Vector3( 0.08,  0.295, 0.058),
+    new THREE.Vector3( 0.225, 0.278, -0.01),
+    new THREE.Vector3( 0.275, 0.245, -0.115)
+  ];
+  steeringTurnGroup.add(makeTube(barPts, 0.011, chromeMat, 36, 10));
+
+  // Stitched leather grips on both ends
+  [-1, 1].forEach((sgn) => {
+    const grip = makeCylinderBetween(
+      new THREE.Vector3(sgn * 0.228, 0.274, -0.022),
+      new THREE.Vector3(sgn * 0.275, 0.245, -0.115),
+      0.017, 0.017, leatherMat, 12
+    );
+    steeringTurnGroup.add(grip);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.017, 10, 10), chromeMat);
+    cap.position.set(sgn * 0.275, 0.245, -0.115);
+    steeringTurnGroup.add(cap);
+  });
+
+  // Grip target markers for Pelican Wing IK!
+  const leftGripMarker = new THREE.Object3D();
+  leftGripMarker.position.set(0.258, 0.262, -0.072);
+  steeringTurnGroup.add(leftGripMarker);
+
+  const rightGripMarker = new THREE.Object3D();
+  rightGripMarker.position.set(-0.258, 0.262, -0.072);
+  steeringTurnGroup.add(rightGripMarker);
+
+  // Brass Bell on Left/Right Handlebar (put on Right side -X so visible in classic 3/4 view!)
+  const bellGroup = new THREE.Group();
+  bellGroup.position.set(-0.175, 0.305, 0.032);
+  steeringTurnGroup.add(bellGroup);
+  const bellDome = new THREE.Mesh(
+    new THREE.SphereGeometry(0.027, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    brassMat
+  );
+  bellDome.castShadow = true;
+  bellGroup.add(bellDome);
+  const bellBase = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.012, 14), chromeMat);
+  bellBase.position.y = -0.004;
+  bellGroup.add(bellBase);
+  const bellStriker = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.006, 0.028), chromeMat);
+  bellStriker.position.set(0.018, 0.004, -0.018);
+  bellGroup.add(bellStriker);
+
+  const bellTargetMarker = new THREE.Object3D();
+  bellTargetMarker.position.set(0.018, 0.025, -0.018);
+  bellGroup.add(bellTargetMarker);
+
+  // Vintage Chrome Headlamp + SpotLight
+  const lampMount = new THREE.Group();
+  lampMount.position.set(0, -0.015, 0.068);
+  steeringTurnGroup.add(lampMount);
+  const lampBody = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 14), chromeMat);
+  lampBody.scale.set(1, 0.95, 1.35);
+  lampBody.castShadow = true;
+  lampMount.add(lampBody);
+  const lampLensMat = new THREE.MeshStandardMaterial({
+    color: 0xfff3cc,
+    emissive: 0xffd778,
+    emissiveIntensity: 0.2,
+    roughness: 0.12
+  });
+  const lampLens = new THREE.Mesh(new THREE.CircleGeometry(0.034, 16), lampLensMat);
+  lampLens.position.z = 0.048;
+  lampMount.add(lampLens);
+
+  const headSpot = new THREE.SpotLight(0xffe6a6, 0.0, 26, Math.PI / 5, 0.55, 1.4);
+  headSpot.position.set(0, 0, 0.06);
+  const headSpotTarget = new THREE.Object3D();
+  headSpotTarget.position.set(0, -0.65, 5.5);
+  lampMount.add(headSpotTarget);
+  headSpot.target = headSpotTarget;
+  lampMount.add(headSpot);
+
+  // Woven Wicker Front Basket + Shiny Coastal Fish!
+  const basketGroup = new THREE.Group();
+  basketGroup.position.set(0, 0.145, 0.138);
+  basketGroup.rotation.x = 0.22; // Keep basket level in world despite head tube tilt
+  steeringTurnGroup.add(basketGroup);
+
+  const wickerMat = new THREE.MeshStandardMaterial({
+    map: textures.wickerColor,
+    bumpMap: textures.wickerBump,
+    bumpScale: 0.016,
+    roughness: 0.85,
+    side: THREE.DoubleSide
+  });
+
+  // Tapered open rounded basket via custom deformed hollow frustum + rim weave torus
+  const basketBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.145, 0.105, 0.185, 20, 4, true),
+    wickerMat
+  );
+  basketBody.scale.set(1.25, 1.0, 0.85);
+  basketBody.castShadow = true;
+  basketBody.receiveShadow = true;
+  basketGroup.add(basketBody);
+
+  const basketBottom = new THREE.Mesh(new THREE.CircleGeometry(0.105, 20), wickerMat);
+  basketBottom.rotation.x = -Math.PI / 2;
+  basketBottom.scale.set(1.25, 0.85, 1);
+  basketBottom.position.y = -0.091;
+  basketGroup.add(basketBottom);
+
+  const basketRim = new THREE.Mesh(new THREE.TorusGeometry(0.146, 0.013, 10, 24), wickerMat);
+  basketRim.rotation.x = Math.PI / 2;
+  basketRim.scale.set(1.25, 0.85, 1);
+  basketRim.position.y = 0.092;
+  basketRim.castShadow = true;
+  basketGroup.add(basketRim);
+
+  // Leather basket straps
+  [-0.075, 0.075].forEach((sx) => {
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.09, 0.03), leatherMat);
+    strap.position.set(sx, 0.08, -0.105);
+    basketGroup.add(strap);
+  });
+
+  // Two shiny silver fish peeking playfully out of the basket!
+  const fishGroup = new THREE.Group();
+  basketGroup.add(fishGroup);
+  const fishSilverMat = new THREE.MeshPhysicalMaterial({
+    color: 0xb9d4e3,
+    metalness: 0.85,
+    roughness: 0.18,
+    iridescence: 0.65,
+    clearcoat: 0.8
+  });
+  function createFishMesh() {
+    const f = new THREE.Group();
+    const lathePts = [
+      new THREE.Vector2(0.001, -0.095),
+      new THREE.Vector2(0.022, -0.045),
+      new THREE.Vector2(0.028, 0.015),
+      new THREE.Vector2(0.018, 0.068),
+      new THREE.Vector2(0.003, 0.105)
+    ];
+    const body = new THREE.Mesh(new THREE.LatheGeometry(lathePts, 12), fishSilverMat);
+    body.scale.set(0.62, 1.0, 1.0);
+    body.castShadow = true;
+    f.add(body);
+    // Tail fin
+    const tailShape = new THREE.Shape();
+    tailShape.moveTo(0, 0);
+    tailShape.lineTo(0.028, 0.035);
+    tailShape.lineTo(0.008, 0.0);
+    tailShape.lineTo(0.028, -0.035);
+    tailShape.closePath();
+    const tail = new THREE.Mesh(new THREE.ShapeGeometry(tailShape), fishSilverMat);
+    tail.material.side = THREE.DoubleSide;
+    tail.rotation.y = Math.PI / 2;
+    tail.rotation.z = Math.PI / 2;
+    tail.position.y = 0.098;
+    f.add(tail);
+    // Little eye
+    [-0.013, 0.013].forEach((ex) => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.004, 6, 6), rubberMat);
+      eye.position.set(ex, -0.058, 0.006);
+      f.add(eye);
+    });
+    return f;
+  }
+  const fish1 = createFishMesh();
+  fish1.position.set(-0.04, 0.055, 0.01);
+  fish1.rotation.set(0.35, 0.2, 0.42);
+  fishGroup.add(fish1);
+
+  const fish2 = createFishMesh();
+  fish2.scale.setScalar(0.88);
+  fish2.position.set(0.045, 0.045, -0.015);
+  fish2.rotation.set(0.25, -0.3, -0.35);
+  fishGroup.add(fish2);
+
+  // Drivetrain: Chainring, Chainguard, Crankset, Pedals & Instanced Roller Chain
+  const crankGroup = new THREE.Group();
+  crankGroup.position.copy(pBB);
+  frameGroup.add(crankGroup);
+
+  const chainring = new THREE.Mesh(new THREE.CylinderGeometry(BIKE.CHAINRING_R, BIKE.CHAINRING_R, 0.007, 28), chromeMat);
+  chainring.rotation.z = Math.PI / 2;
+  chainring.position.x = -0.044;
+  chainring.castShadow = true;
+  crankGroup.add(chainring);
+
+  // Chainring inner decorative ring
+  const ringCut = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.008, 8, 24), steelDarkMat);
+  ringCut.rotation.y = Math.PI / 2;
+  ringCut.position.x = -0.046;
+  crankGroup.add(ringCut);
+
+  // Sleek low-profile painted half-chainguard hugging the chain run (clear of rider legs)
+  const guardPts = [
+    new THREE.Vector3(0, BIKE.BB_Y + 0.095, BIKE.BB_Z - 0.03),
+    new THREE.Vector3(0, BIKE.BB_Y + 0.090, BIKE.BB_Z - 0.25),
+    new THREE.Vector3(0, BIKE.R_WHEEL + 0.050, BIKE.REAR_Z + 0.02)
+  ];
+  const guardMesh = makeTube(guardPts, 0.015, enamelMat, 16, 8);
+  guardMesh.scale.x = 0.48;
+  guardMesh.position.x = -0.045;
+  frameGroup.add(guardMesh);
+
+  // Left (+X) & Right (-X) Crank Arms + Leveling Pedal Platforms
+  function createCrankAndPedal(sideSign, phaseOffset) {
+    const armPivot = new THREE.Group();
+    armPivot.position.x = sideSign * 0.064;
+    crankGroup.add(armPivot);
+
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.013, BIKE.R_CRANK + 0.025, 0.022), chromeMat);
+    arm.position.y = BIKE.R_CRANK * 0.5;
+    arm.castShadow = true;
+    armPivot.add(arm);
+
+    const pedalPivot = new THREE.Group();
+    pedalPivot.position.set(sideSign * 0.046, BIKE.R_CRANK, 0);
+    armPivot.add(pedalPivot);
+
+    // Pedal spindle
+    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.072, 8), chromeMat);
+    spindle.rotation.z = Math.PI / 2;
+    spindle.position.x = -sideSign * 0.022;
+    pedalPivot.add(spindle);
+
+    // Rubber block cruiser pedal
+    const pedalBody = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.022, 0.088), rubberMat);
+    pedalBody.castShadow = true;
+    pedalPivot.add(pedalBody);
+
+    // Amber pedal reflectors
+    const reflMat = new THREE.MeshStandardMaterial({ color: 0xff8c1a, emissive: 0x441c00, roughness: 0.25 });
+    [-0.046, 0.046].forEach((rz) => {
+      const refl = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.01, 0.005), reflMat);
+      refl.position.z = rz;
+      pedalPivot.add(refl);
+    });
+
+    const footRestMarker = new THREE.Object3D();
+    footRestMarker.position.set(0, 0.013, 0);
+    pedalPivot.add(footRestMarker);
+
+    armPivot.rotation.x = phaseOffset;
+    return { armPivot, pedalPivot, footRestMarker };
+  }
+
+  const leftCrank = createCrankAndPedal(1, 0);
+  const rightCrank = createCrankAndPedal(-1, Math.PI);
+
+  // Animated Instanced 3D Roller Chain around Front Chainring & Rear Cog!
+  const chainLinkCount = 56;
+  const linkGeo = new THREE.BoxGeometry(0.010, 0.011, 0.020);
+  const chainInst = new THREE.InstancedMesh(linkGeo, steelDarkMat, chainLinkCount);
+  chainInst.castShadow = true;
+  frameGroup.add(chainInst);
+
+  // Precompute closed stadium curve for the chain path in Y-Z at x = -0.044
+  const chainPts = [];
+  const dZ = BIKE.BB_Z - BIKE.REAR_Z;
+  const dY = BIKE.BB_Y - BIKE.R_WHEEL;
+  const distCenters = Math.hypot(dZ, dY);
+  const baseAng = Math.atan2(dY, dZ);
+  // Front half-arc (+Z side of chainring)
+  for (let i = 0; i <= 14; i++) {
+    const a = baseAng - Math.PI * 0.52 + (Math.PI * 1.04) * (i / 14);
+    chainPts.push(new THREE.Vector3(-0.044, BIKE.BB_Y + Math.sin(a) * BIKE.CHAINRING_R, BIKE.BB_Z + Math.cos(a) * BIKE.CHAINRING_R));
+  }
+  // Rear half-arc (-Z side of cog)
+  for (let i = 0; i <= 10; i++) {
+    const a = baseAng + Math.PI * 0.52 + (Math.PI * 0.96) * (i / 10);
+    chainPts.push(new THREE.Vector3(-0.044, BIKE.R_WHEEL + Math.sin(a) * BIKE.COG_R, BIKE.REAR_Z + Math.cos(a) * BIKE.COG_R));
+  }
+  const chainCurve = new THREE.CatmullRomCurve3(chainPts, true);
+  const CHAIN_LEN = chainCurve.getLength();
+  const chainDummy = new THREE.Object3D();
+  const chainPt = new THREE.Vector3();
+  const chainTan = new THREE.Vector3();
+
+  function updateChain(crankAngle) {
+    // Chain travel distance = crankAngle * CHAINRING_R
+    const travelU = ((crankAngle * BIKE.CHAINRING_R) / CHAIN_LEN) % 1;
+    for (let i = 0; i < chainLinkCount; i++) {
+      const u = ((i / chainLinkCount) - travelU + 10) % 1;
+      chainCurve.getPointAt(u, chainPt);
+      chainCurve.getTangentAt(u, chainTan);
+      chainDummy.position.copy(chainPt);
+      chainDummy.lookAt(chainPt.x + chainTan.x, chainPt.y + chainTan.y, chainPt.z + chainTan.z);
+      chainDummy.updateMatrix();
+      chainInst.setMatrixAt(i, chainDummy.matrix);
+    }
+    chainInst.instanceMatrix.needsUpdate = true;
+  }
+  updateChain(0);
+
+  return {
+    bikeRoot,
+    pitchRollGroup,
+    frameGroup,
+    steeringTurnGroup,
+    saddleGroup,
+    rearWheel,
+    frontWheel,
+    rearCog,
+    crankGroup,
+    leftCrank,
+    rightCrank,
+    leftGripMarker,
+    rightGripMarker,
+    bellGroup,
+    bellStriker,
+    bellTargetMarker,
+    basketGroup,
+    fishGroup,
+    lampLensMat,
+    headSpot,
+    updateChain,
+    // Hitbox helpers for raycasting
+    clickTargets: {
+      bell: bellGroup,
+      basket: basketGroup,
+      wheels: [frontWheel, rearWheel]
+    }
+  };
+}
+
+// ============================================================================
+// 7. ANALYTICAL 2-BONE IK & PROCEDURAL PELICAN BUILDER
+// ============================================================================
+const _ikDiff = new THREE.Vector3();
+const _ikDir = new THREE.Vector3();
+const _ikPerp = new THREE.Vector3();
+
+function solveTwoBoneIK(rootPos, targetPos, L1, L2, poleDir, outMidPos) {
+  _ikDiff.subVectors(targetPos, rootPos);
+  const rawDist = _ikDiff.length();
+  const minD = Math.abs(L1 - L2) + 0.004;
+  const maxD = L1 + L2 - 0.004;
+  const d = Math.max(minD, Math.min(maxD, rawDist));
+
+  if (rawDist < 1e-5) {
+    _ikDir.set(0, -1, 0);
+  } else {
+    _ikDir.copy(_ikDiff).divideScalar(rawDist);
+  }
+
+  const cosAlpha = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+  const sinAlpha = Math.sqrt(Math.max(0, 1 - cosAlpha * cosAlpha));
+
+  _ikPerp.copy(poleDir).addScaledVector(_ikDir, -poleDir.dot(_ikDir));
+  if (_ikPerp.lengthSq() < 1e-6) {
+    _ikPerp.set(0, 0, -1).addScaledVector(_ikDir, -_ikDir.z);
+  }
+  _ikPerp.normalize();
+
+  outMidPos.copy(rootPos)
+    .addScaledVector(_ikDir, L1 * cosAlpha)
+    .addScaledVector(_ikPerp, L1 * sinAlpha);
+  return outMidPos;
+}
+
+const _segDir = new THREE.Vector3();
+const _segX = new THREE.Vector3();
+const _segZ = new THREE.Vector3();
+const _segMat = new THREE.Matrix4();
+
+function orientLimbSegment(mesh, pStart, pEnd, zHint) {
+  _segDir.subVectors(pEnd, pStart).normalize();
+  // Local +Y = bone direction, Local +Z ~ zHint, Local +X = Y x zHint (right-handed!)
+  _segX.crossVectors(_segDir, zHint);
+  if (_segX.lengthSq() < 1e-5) {
+    _segX.set(1, 0, 0).cross(_segDir);
+  }
+  _segX.normalize();
+  _segZ.crossVectors(_segX, _segDir).normalize();
+  _segMat.makeBasis(_segX, _segDir, _segZ);
+  mesh.position.copy(pStart);
+  mesh.quaternion.setFromRotationMatrix(_segMat);
+}
+
+function createPelican() {
+  const root = new THREE.Group();
+
+  // Plumage & skin materials with feather bump texture
+  const ivoryPlumageMat = new THREE.MeshStandardMaterial({
+    color: 0xf9f5eb,
+    bumpMap: textures.featherBump,
+    bumpScale: 0.008,
+    roughness: 0.78,
+    metalness: 0.02
+  });
+  const warmCreamMat = new THREE.MeshStandardMaterial({
+    color: 0xf7e7be,
+    bumpMap: textures.featherBump,
+    bumpScale: 0.008,
+    roughness: 0.78
+  });
+  const silverCovertMat = new THREE.MeshStandardMaterial({
+    color: 0xb7c2cc,
+    bumpMap: textures.featherBump,
+    bumpScale: 0.01,
+    roughness: 0.72
+  });
+  const slateFlightMat = new THREE.MeshStandardMaterial({
+    color: 0x2d353e,
+    bumpMap: textures.featherBump,
+    bumpScale: 0.009,
+    roughness: 0.66
+  });
+  const billMat = new THREE.MeshStandardMaterial({
+    color: 0xd8cdb8,
+    roughness: 0.36,
+    metalness: 0.04
+  });
+  const coralHookMat = new THREE.MeshStandardMaterial({
+    color: 0xe6653d,
+    roughness: 0.38
+  });
+  const pouchMat = new THREE.MeshPhysicalMaterial({
+    color: 0xf6a962,
+    roughness: 0.44,
+    sheen: 0.55,
+    sheenColor: new THREE.Color(0xffd7a8),
+    side: THREE.DoubleSide
+  });
+  const legSkinMat = new THREE.MeshStandardMaterial({
+    color: 0xec783d,
+    roughness: 0.55,
+    metalness: 0.02
+  });
+  const webSkinMat = new THREE.MeshStandardMaterial({
+    color: 0xf19055,
+    roughness: 0.52,
+    side: THREE.DoubleSide
+  });
+  const eyeRingMat = new THREE.MeshStandardMaterial({ color: 0xf5d44b, roughness: 0.45 });
+  const eyeBallMat = new THREE.MeshPhysicalMaterial({ color: 0x11161c, roughness: 0.08, clearcoat: 1.0 });
+  const eyeCatchMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+  // 1. Torso & Pelvis Pivot (seated cleanly atop the wide cruiser saddle)
+  const pelvisPivot = new THREE.Group();
+  pelvisPivot.position.set(0, 0.815, -0.225);
+  root.add(pelvisPivot);
+
+  const torsoGroup = new THREE.Group();
+  torsoGroup.rotation.x = THREE.MathUtils.degToRad(30); // Graceful upright-cruiser forward lean
+  pelvisPivot.add(torsoGroup);
+
+  // Sculpted Boat-Shaped Pelican Body
+  const bodyGeo = new THREE.SphereGeometry(0.165, 28, 22);
+  const bPos = bodyGeo.attributes.position;
+  for (let i = 0; i < bPos.count; i++) {
+    let x = bPos.getX(i), y = bPos.getY(i), z = bPos.getZ(i);
+    y *= 1.55;
+    z *= 1.08;
+    x *= 0.96;
+    const ny = y / (0.165 * 1.55);
+    if (ny < 0) {
+      const taper = 1.0 + ny * 0.22;
+      x *= taper;
+      z *= taper;
+    } else {
+      z += Math.sin(ny * Math.PI) * 0.025;
+    }
+    bPos.setXYZ(i, x, y, z);
+  }
+  bodyGeo.computeVertexNormals();
+  const bodyMesh = new THREE.Mesh(bodyGeo, ivoryPlumageMat);
+  bodyMesh.position.set(0, 0.21, 0.01);
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  torsoGroup.add(bodyMesh);
+
+  // Warm golden-cream breast patch
+  const breastPatch = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), warmCreamMat);
+  breastPatch.scale.set(0.88, 1.35, 0.65);
+  breastPatch.position.set(0, 0.26, 0.11);
+  torsoGroup.add(breastPatch);
+
+  // Fanned Layered Tail Feathers (sweeping cleanly backward ABOVE & BEHIND the saddle!)
+  const tailGroup = new THREE.Group();
+  tailGroup.position.set(0, 0.095, -0.135);
+  tailGroup.rotation.x = -1.25;
+  torsoGroup.add(tailGroup);
+
+  const tailFeatherGeo = new THREE.SphereGeometry(0.044, 12, 10);
+  tailFeatherGeo.scale(0.60, 1.85, 0.15);
+  tailFeatherGeo.translate(0, -0.072, 0);
+  for (let t = -2; t <= 2; t++) {
+    const tf = new THREE.Mesh(tailFeatherGeo, Math.abs(t) === 2 ? silverCovertMat : ivoryPlumageMat);
+    tf.rotation.z = t * 0.20;
+    tf.rotation.y = t * 0.08;
+    tf.position.y = Math.abs(t) * -0.004;
+    tf.castShadow = true;
+    tailGroup.add(tf);
+  }
+
+  // 2. Smooth Continuous Lofted S-Curve Neck & Head (zero sphere seams!)
+  const neckBase = new THREE.Group();
+  neckBase.position.set(0, 0.39, 0.055);
+  neckBase.rotation.x = THREE.MathUtils.degToRad(-22);
+  torsoGroup.add(neckBase);
+
+  const NECK_RINGS = 16;
+  const NECK_RADIAL = 16;
+  const neckGeo = new THREE.BufferGeometry();
+  const neckPositions = new Float32Array(NECK_RINGS * NECK_RADIAL * 3);
+  const neckColors = new Float32Array(NECK_RINGS * NECK_RADIAL * 3);
+  const neckIndices = [];
+  const colCream = new THREE.Color(0xf7e7be);
+  const colIvory = new THREE.Color(0xf9f5eb);
+  const tmpNeckCol = new THREE.Color();
+
+  for (let i = 0; i < NECK_RINGS; i++) {
+    const t = i / (NECK_RINGS - 1);
+    tmpNeckCol.copy(colCream).lerp(colIvory, Math.min(1, t * 1.45));
+    for (let j = 0; j < NECK_RADIAL; j++) {
+      const vIdx = (i * NECK_RADIAL + j) * 3;
+      neckColors[vIdx] = tmpNeckCol.r;
+      neckColors[vIdx + 1] = tmpNeckCol.g;
+      neckColors[vIdx + 2] = tmpNeckCol.b;
+      if (i < NECK_RINGS - 1) {
+        const jNext = (j + 1) % NECK_RADIAL;
+        const a = i * NECK_RADIAL + j;
+        const b = i * NECK_RADIAL + jNext;
+        const c = (i + 1) * NECK_RADIAL + j;
+        const d = (i + 1) * NECK_RADIAL + jNext;
+        neckIndices.push(a, c, b, b, c, d);
+      }
+    }
+  }
+  neckGeo.setAttribute('position', new THREE.BufferAttribute(neckPositions, 3));
+  neckGeo.setAttribute('color', new THREE.BufferAttribute(neckColors, 3));
+  neckGeo.setIndex(neckIndices);
+
+  const neckMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    bumpMap: textures.featherBump,
+    bumpScale: 0.008,
+    roughness: 0.78,
+    metalness: 0.02
+  });
+  const neckMesh = new THREE.Mesh(neckGeo, neckMat);
+  neckMesh.castShadow = true;
+  neckMesh.receiveShadow = true;
+  neckBase.add(neckMesh);
+
+  // Head Pivot sitting atop the S-curve neck
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.25, -0.02);
+  neckBase.add(headPivot);
+
+  // Skull cranium
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.072, 20, 16), ivoryPlumageMat);
+  skull.scale.set(0.88, 0.95, 1.28);
+  skull.position.set(0, 0.02, 0.025);
+  skull.castShadow = true;
+  headPivot.add(skull);
+
+  // Windswept Occipital Feather Crest at back of head
+  const crestGroup = new THREE.Group();
+  crestGroup.position.set(0, 0.058, -0.055);
+  headPivot.add(crestGroup);
+  const crestFeathers = [];
+  for (let c = 0; c < 4; c++) {
+    const cf = new THREE.Mesh(
+      new THREE.ConeGeometry(0.016 - c * 0.002, 0.11 - c * 0.012, 8),
+      c % 2 === 0 ? warmCreamMat : ivoryPlumageMat
+    );
+    cf.rotation.x = -Math.PI * 0.62 - c * 0.12;
+    cf.position.set((c - 1.5) * 0.01, -c * 0.008, -0.035);
+    cf.castShadow = true;
+    crestGroup.add(cf);
+    crestFeathers.push(cf);
+  }
+
+  // Expressive Eyes with Yellow Orbital Patch & Animated Eyelids
+  const eyelids = [];
+  [-1, 1].forEach((sgn) => {
+    const patch = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), eyeRingMat);
+    patch.scale.set(0.42, 0.95, 1.15);
+    patch.position.set(sgn * 0.054, 0.032, 0.068);
+    headPivot.add(patch);
+
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 10), eyeBallMat);
+    eye.position.set(sgn * 0.060, 0.034, 0.074);
+    headPivot.add(eye);
+
+    const catchlight = new THREE.Mesh(new THREE.SphereGeometry(0.004, 6, 6), eyeCatchMat);
+    catchlight.position.set(sgn * 0.068, 0.040, 0.083);
+    headPivot.add(catchlight);
+
+    const lid = new THREE.Mesh(
+      new THREE.SphereGeometry(0.016, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52),
+      eyeRingMat
+    );
+    lid.position.copy(eye.position);
+    lid.rotation.x = -Math.PI * 0.48; // Open by default
+    headPivot.add(lid);
+    eyelids.push(lid);
+  });
+
+  // Iconic Upper Pelican Bill (smoothly merged into substantial coral hooked tip!)
+  const upperBillGeo = new THREE.CylinderGeometry(0.015, 0.036, 0.36, 16, 8);
+  upperBillGeo.rotateX(Math.PI / 2);
+  upperBillGeo.translate(0, 0, 0.18);
+  const ubPos = upperBillGeo.attributes.position;
+  for (let i = 0; i < ubPos.count; i++) {
+    let x = ubPos.getX(i), y = ubPos.getY(i), z = ubPos.getZ(i);
+    const t = Math.max(0, Math.min(1, z / 0.36));
+    if (y < 0) y *= 0.28;
+    else y *= 0.68;
+    const spoon = 1.0 + Math.sin(t * Math.PI) * 0.22 - t * 0.42;
+    x *= spoon * 1.15;
+    y -= Math.pow(t, 3.0) * 0.014;
+    ubPos.setXYZ(i, x, y, z);
+  }
+  upperBillGeo.computeVertexNormals();
+  const upperBill = new THREE.Mesh(upperBillGeo, billMat);
+  upperBill.position.set(0, 0.018, 0.095);
+  upperBill.castShadow = true;
+  headPivot.add(upperBill);
+
+  // Seamless Coral-Red Hooked Nail Tip embedded cleanly into distal upper bill
+  const nailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.008, 0.425),
+    new THREE.Vector3(0, 0.006, 0.452),
+    new THREE.Vector3(0, -0.006, 0.466),
+    new THREE.Vector3(0, -0.028, 0.462)
+  ]);
+  const nailGeo = new THREE.TubeGeometry(nailCurve, 12, 0.013, 10, false);
+  const nPos = nailGeo.attributes.position;
+  for (let i = 0; i < nPos.count; i++) {
+    const nz = nPos.getZ(i);
+    const ny = nPos.getY(i);
+    if (ny < -0.006) {
+      // Taper hook tip down cleanly to rounded nail point
+      const tipFrac = Math.min(1, (-0.006 - ny) / 0.026);
+      const shrink = 1.0 - tipFrac * 0.58;
+      nPos.setX(i, nPos.getX(i) * shrink);
+    } else if (nz < 0.445) {
+      nPos.setY(i, ny * 0.85);
+    }
+  }
+  nailGeo.computeVertexNormals();
+  const nailHook = new THREE.Mesh(nailGeo, coralHookMat);
+  nailHook.castShadow = true;
+  headPivot.add(nailHook);
+
+  // Lower Mandible & Stretchy Gular Throat Pouch!
+  const lowerJawPivot = new THREE.Group();
+  lowerJawPivot.position.set(0, 0.004, 0.085);
+  headPivot.add(lowerJawPivot);
+
+  // Twin slender jawbones framing the pouch
+  [-1, 1].forEach((sgn) => {
+    const jawCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(sgn * 0.036, 0.0, 0.0),
+      new THREE.Vector3(sgn * 0.030, -0.006, 0.19),
+      new THREE.Vector3(0, -0.008, 0.365)
+    ]);
+    const jawFrame = new THREE.Mesh(new THREE.TubeGeometry(jawCurve, 14, 0.0065, 8, false), coralHookMat);
+    jawFrame.castShadow = true;
+    lowerJawPivot.add(jawFrame);
+  });
+
+  // Sculpted Gular Pouch with saved rest positions for dynamic bounce/billow!
+  const pouchGeo = new THREE.SphereGeometry(0.16, 20, 14, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55);
+  const pAttr = pouchGeo.attributes.position;
+  for (let i = 0; i < pAttr.count; i++) {
+    let x = pAttr.getX(i), y = pAttr.getY(i), z = pAttr.getZ(i);
+    const nz = (z + 0.16) / 0.32;
+    z = nz * 0.365;
+    x *= 0.25 * (1.0 - Math.pow(Math.max(0, nz * 2 - 1), 2) * 0.65);
+    const sagProfile = Math.sin(Math.pow(nz, 0.8) * Math.PI);
+    y = y * (0.28 + sagProfile * 0.44);
+    pAttr.setXYZ(i, x, y, z);
+  }
+  pouchGeo.computeVertexNormals();
+  const pouchRestPos = new Float32Array(pAttr.array);
+  const pouchMesh = new THREE.Mesh(pouchGeo, pouchMat);
+  pouchMesh.castShadow = true;
+  lowerJawPivot.add(pouchMesh);
+
+  // 3. Articulated Wings (2-Bone IK + Layered Primary/Secondary Feather Fans)
+  function createWing(sideSign) {
+    const shoulderOffset = new THREE.Vector3(sideSign * 0.142, 0.325, 0.015);
+    const L_UPPER = 0.205;
+    const L_FORE = 0.205;
+
+    const upperGroup = new THREE.Group();
+    root.add(upperGroup);
+    const shoulderCovert = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), ivoryPlumageMat);
+    shoulderCovert.scale.set(0.85, 1.55, 1.15);
+    shoulderCovert.position.set(0, L_UPPER * 0.45, -0.015);
+    shoulderCovert.castShadow = true;
+    upperGroup.add(shoulderCovert);
+
+    for (let s = 0; s < 4; s++) {
+      const secF = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), s > 1 ? silverCovertMat : ivoryPlumageMat);
+      secF.scale.set(0.32, 1.45, 2.2);
+      secF.position.set(sideSign * 0.01, (0.25 + s * 0.21) * L_UPPER, -0.055);
+      secF.castShadow = true;
+      upperGroup.add(secF);
+    }
+
+    const foreGroup = new THREE.Group();
+    root.add(foreGroup);
+    const foreCovert = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 10), silverCovertMat);
+    foreCovert.scale.set(0.65, 1.85, 0.95);
+    foreCovert.position.set(0, L_FORE * 0.48, -0.01);
+    foreCovert.castShadow = true;
+    foreGroup.add(foreCovert);
+
+    const wristGroup = new THREE.Group();
+    root.add(wristGroup);
+
+    const alula = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 8), ivoryPlumageMat);
+    alula.scale.set(0.75, 0.75, 1.35);
+    alula.position.set(0, 0, 0.015);
+    wristGroup.add(alula);
+
+    // 6 Fanned slate-charcoal primary wingtip feathers
+    const primaryFan = new THREE.Group();
+    wristGroup.add(primaryFan);
+    const primGeo = new THREE.SphereGeometry(0.024, 10, 8);
+    primGeo.scale(0.35, 4.7, 0.72);
+    primGeo.translate(0, -0.095, 0);
+    for (let p = 0; p < 6; p++) {
+      const pf = new THREE.Mesh(primGeo, slateFlightMat);
+      pf.rotation.z = -sideSign * (0.06 + p * 0.09);
+      pf.rotation.x = -0.04 - p * 0.045;
+      pf.position.set(-sideSign * p * 0.004, -0.005, -p * 0.007);
+      pf.scale.setScalar(1.0 - p * 0.065);
+      pf.castShadow = true;
+      primaryFan.add(pf);
+    }
+
+    return {
+      sideSign,
+      shoulderOffset,
+      L_UPPER,
+      L_FORE,
+      upperGroup,
+      foreGroup,
+      wristGroup,
+      primaryFan
+    };
+  }
+
+  const leftWing = createWing(1);
+  const rightWing = createWing(-1);
+
+  // 4. Pelican Legs (Organic Feathered Thigh -> Knee -> Tibia -> Backward Ankle -> Tarsus -> Webbed Foot)
+  function createLeg(sideSign) {
+    const hipOffset = new THREE.Vector3(sideSign * 0.098, 0, 0);
+    const L_FEMUR = 0.165;
+    const L_TIBIA = 0.265;
+    const L_TARSUS = 0.225;
+
+    // Seamless Organic Feathered Thigh / Drumstick (no hard cylinder step!)
+    const thighGroup = new THREE.Group();
+    root.add(thighGroup);
+    const thighGeo = new THREE.SphereGeometry(0.056, 16, 14);
+    const thPos = thighGeo.attributes.position;
+    for (let i = 0; i < thPos.count; i++) {
+      let x = thPos.getX(i), y = thPos.getY(i), z = thPos.getZ(i);
+      const ny = (y + 0.056) / 0.112; // 0 at hip -> 1 at knee
+      const profile = THREE.MathUtils.lerp(1.08, 0.56, Math.pow(ny, 1.25));
+      x *= profile * 0.92;
+      z *= profile * 1.04;
+      y = THREE.MathUtils.lerp(-0.025, L_FEMUR + 0.012, ny);
+      thPos.setXYZ(i, x, y, z);
+    }
+    thighGeo.computeVertexNormals();
+    const drumstick = new THREE.Mesh(thighGeo, ivoryPlumageMat);
+    drumstick.castShadow = true;
+    thighGroup.add(drumstick);
+
+    // Tibiotarsus (tapered feathered upper cuff blending cleanly to coral-orange shin)
+    const tibiaGroup = new THREE.Group();
+    root.add(tibiaGroup);
+    const upperCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.033, L_TIBIA * 0.34, 12), ivoryPlumageMat);
+    upperCuff.position.y = L_TIBIA * 0.17;
+    tibiaGroup.add(upperCuff);
+    const cuffRim = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), ivoryPlumageMat);
+    cuffRim.scale.set(1, 0.7, 1);
+    cuffRim.position.y = L_TIBIA * 0.32;
+    tibiaGroup.add(cuffRim);
+    const tibiaShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, L_TIBIA * 0.74, 10), legSkinMat);
+    tibiaShaft.position.y = L_TIBIA * 0.63;
+    tibiaShaft.castShadow = true;
+    tibiaGroup.add(tibiaShaft);
+    const ankleJointBall = new THREE.Mesh(new THREE.SphereGeometry(0.017, 10, 10), legSkinMat);
+    ankleJointBall.position.y = L_TIBIA;
+    tibiaGroup.add(ankleJointBall);
+
+    // Tarsometatarsus (slender bright coral-orange lower bird leg)
+    const tarsusGroup = new THREE.Group();
+    root.add(tarsusGroup);
+    const tarsusShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.015, L_TARSUS, 10), legSkinMat);
+    tarsusShaft.position.y = L_TARSUS * 0.5;
+    tarsusShaft.castShadow = true;
+    tarsusGroup.add(tarsusShaft);
+
+    // Hinged Webbed Foot
+    const footGroup = new THREE.Group();
+    root.add(footGroup);
+
+    const webPositions = new Float32Array([
+      0.0,   0.01, -0.02,
+     -0.048, 0.004, 0.092,
+      0.0,   0.005, 0.105,
+      0.0,   0.01, -0.02,
+      0.0,   0.005, 0.105,
+      0.048, 0.004, 0.092,
+    ]);
+    const webGeo = new THREE.BufferGeometry();
+    webGeo.setAttribute('position', new THREE.BufferAttribute(webPositions, 3));
+    webGeo.computeVertexNormals();
+    const webMesh = new THREE.Mesh(webGeo, webSkinMat);
+    webMesh.castShadow = true;
+    footGroup.add(webMesh);
+
+    [-0.36, 0, 0.36].forEach((toeAngle, idx) => {
+      const len = idx === 1 ? 0.118 : 0.105;
+      const toePivot = new THREE.Group();
+      toePivot.position.set(0, 0.007, -0.015);
+      toePivot.rotation.y = toeAngle;
+      const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.0085, len, 8), legSkinMat);
+      toe.rotation.x = Math.PI / 2;
+      toe.position.z = len * 0.5;
+      toe.castShadow = true;
+      toePivot.add(toe);
+      const claw = new THREE.Mesh(new THREE.ConeGeometry(0.004, 0.014, 6), billMat);
+      claw.rotation.x = Math.PI * 0.58;
+      claw.position.set(0, -0.002, len + 0.005);
+      toePivot.add(claw);
+      footGroup.add(toePivot);
+    });
+
+    const hallux = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.007, 0.036, 8), legSkinMat);
+    hallux.rotation.x = -Math.PI * 0.45;
+    hallux.position.set(0, 0.008, -0.032);
+    footGroup.add(hallux);
+
+    return {
+      sideSign,
+      hipOffset,
+      L_FEMUR,
+      L_TIBIA,
+      L_TARSUS,
+      thighGroup,
+      tibiaGroup,
+      tarsusGroup,
+      footGroup
+    };
+  }
+
+  const leftLeg = createLeg(1);
+  const rightLeg = createLeg(-1);
+
+  return {
+    root,
+    pelvisPivot,
+    torsoGroup,
+    tailGroup,
+    neckBase,
+    neckGeo,
+    NECK_RINGS,
+    NECK_RADIAL,
+    headPivot,
+    crestGroup,
+    crestFeathers,
+    eyelids,
+    lowerJawPivot,
+    pouchGeo,
+    pouchRestPos,
+    pouchMesh,
+    leftWing,
+    rightWing,
+    leftLeg,
+    rightLeg,
+    clickTargets: {
+      head: [skull, upperBill, nailHook, pouchMesh],
+      body: [bodyMesh, breastPatch]
+    }
+  };
+}
+
+// ============================================================================
+// 8. ASSEMBLE SCENE & SOLVE COORDINATED RIDING BIOMECHANICS
+// ============================================================================
+const envRefs = buildEnvironment();
+const bike = createBicycle();
+const pelican = createPelican();
+bike.pitchRollGroup.add(pelican.root);
+scene.add(bike.bikeRoot);
+
+// Simulation & Interactive State
+const state = {
+  autoCruise: true,
+  paused: false,
+  speedMultiplier: 1.0,
+  windStrength: 0.8,
+  coastingToggle: false,
+  lampMode: 'auto', // 'auto', 'on', 'off'
+  timeOfDay: 'noon',
+  camPreset: 'follow',
+
+  // Physical bicycle kinematics
+  trackU: 0.02,
+  worldPos: new THREE.Vector3(0, 0, 22),
+  heading: 0,
+  speed: 4.1,         // m/s (~14.8 km/h)
+  wheelAngle: 0,
+  crankAngle: 0.35,
+  crankOmega: 6.5,
+  steerAngle: 0,
+  leanAngle: 0,
+  pitchAngle: 0,
+  isCoasting: false,
+  coastTimer: 0,
+
+  // Expressive animation timers
+  bellAnim: 0,        // >0 when wing lifts to strike bell
+  flapAnim: 0,        // >0 when flapping both wings happily
+  squawkAnim: 0,      // >0 when opening beak/pouch to squawk
+  basketLookAnim: 0,  // >0 glancing down at basket fish
+  sprintBoost: 0,     // >0 temporary burst when clicking wheel
+  pouchBounce: 0,
+  pouchVel: 0,
+  blinkTimer: 2.6,
+  blinkProgress: 0,
+
+  // Manual controls input
+  keys: { forward: false, back: false, left: false, right: false }
+};
+
+// Initialize bike at start of track
+(function initPose() {
+  const p = trackCurve.getPointAt(state.trackU);
+  const tan = trackCurve.getTangentAt(state.trackU).normalize();
+  state.worldPos.copy(p);
+  state.heading = Math.atan2(tan.x, tan.z);
+  bike.bikeRoot.position.copy(state.worldPos);
+  bike.bikeRoot.rotation.y = state.heading;
+  controls.target.set(p.x, p.y + 0.95, p.z);
+  camera.position.set(p.x + 2.9, p.y + 1.85, p.z + 2.5);
+  controls.update();
+})();
+
+// Atmosphere Time-of-Day Presets
+const TIME_PRESETS = {
+  morning: {
+    sunDir: new THREE.Vector3(0.75, 0.36, 0.55).normalize(),
+    sunColor: 0xffdfad,
+    sunInt: 2.5,
+    zenith: 0x3b84cf,
+    horizon: 0xf0cfa8,
+    cloud: 0xfff3e2,
+    hemiSky: 0x9ed3f7,
+    hemiGnd: 0xd9bb93,
+    fog: 0xd8d3cc,
+    seaDeep: 0x0f5a78,
+    seaShallow: 0x32aeb5,
+    stars: 0.0,
+    exposure: 1.05,
+    lampOn: false
+  },
+  noon: {
+    sunDir: new THREE.Vector3(0.45, 0.80, 0.38).normalize(),
+    sunColor: 0xfff6e3,
+    sunInt: 2.9,
+    zenith: 0x2674d1,
+    horizon: 0xa2daf2,
+    cloud: 0xffffff,
+    hemiSky: 0xa6e0ff,
+    hemiGnd: 0xd9c69d,
+    fog: 0x9ed5eb,
+    seaDeep: 0x0a4d70,
+    seaShallow: 0x28aab5,
+    stars: 0.0,
+    exposure: 1.04,
+    lampOn: false
+  },
+  sunset: {
+    sunDir: new THREE.Vector3(-0.82, 0.17, -0.54).normalize(),
+    sunColor: 0xff8e42,
+    sunInt: 2.4,
+    zenith: 0x283e75,
+    horizon: 0xf48b56,
+    cloud: 0xffb388,
+    hemiSky: 0xc2809a,
+    hemiGnd: 0x704a3d,
+    fog: 0xc97b62,
+    seaDeep: 0x0d2d4e,
+    seaShallow: 0x236a7a,
+    stars: 0.25,
+    exposure: 1.12,
+    lampOn: true
+  },
+  dusk: {
+    sunDir: new THREE.Vector3(-0.85, 0.05, -0.52).normalize(),
+    sunColor: 0x7a88cc,
+    sunInt: 0.65,
+    zenith: 0x0b1633,
+    horizon: 0x354a78,
+    cloud: 0x4b5c84,
+    hemiSky: 0x324b82,
+    hemiGnd: 0x1e2636,
+    fog: 0x223254,
+    seaDeep: 0x061930,
+    seaShallow: 0x103c52,
+    stars: 0.95,
+    exposure: 1.25,
+    lampOn: true
+  }
+};
+
+function applyTimeOfDay(key) {
+  state.timeOfDay = key;
+  const p = TIME_PRESETS[key];
+  skyUniforms.uSunDir.value.copy(p.sunDir);
+  skyUniforms.uZenithColor.value.set(p.zenith);
+  skyUniforms.uHorizonColor.value.set(p.horizon);
+  skyUniforms.uSunColor.value.set(p.sunColor);
+  skyUniforms.uCloudTint.value.set(p.cloud);
+  skyUniforms.uStarVisibility.value = p.stars;
+
+  envRefs.waterUniforms.uDeepColor.value.set(p.seaDeep);
+  envRefs.waterUniforms.uShallowColor.value.set(p.seaShallow);
+
+  sunLight.color.set(p.sunColor);
+  sunLight.intensity = p.sunInt;
+  hemiLight.color.set(p.hemiSky);
+  hemiLight.groundColor.set(p.hemiGnd);
+  hemiLight.intensity = key === 'dusk' ? 0.52 : 0.88;
+  scene.fog.color.set(p.fog);
+  renderer.toneMappingExposure = p.exposure;
+
+  refreshEnvMap(p.horizon, p.seaDeep, p.sunDir);
+  updateLampLights();
+}
+
+function updateLampLights() {
+  const p = TIME_PRESETS[state.timeOfDay];
+  const on = state.lampMode === 'on' || (state.lampMode === 'auto' && p.lampOn);
+  bike.headSpot.intensity = on ? 6.5 : 0.0;
+  bike.lampLensMat.emissiveIntensity = on ? 2.2 : 0.15;
+  envRefs.lampHeadMaterials.forEach((m) => {
+    m.emissiveIntensity = on ? 2.4 : 0.12;
+  });
+  envRefs.beamMat.opacity = state.timeOfDay === 'dusk' ? 0.14 : (state.timeOfDay === 'sunset' ? 0.08 : 0.03);
+}
+
+applyTimeOfDay('noon');
+
+// Scratch math vectors (zero per-frame allocations)
+const _v1 = new THREE.Vector3();
+const _v2 = new THREE.Vector3();
+const _v3 = new THREE.Vector3();
+const _v4 = new THREE.Vector3();
+const _invBikeMat = new THREE.Matrix4();
+const _hipPos = new THREE.Vector3();
+const _kneePos = new THREE.Vector3();
+const _anklePos = new THREE.Vector3();
+const _footAttach = new THREE.Vector3();
+const _pedalPos = new THREE.Vector3();
+const _shoulderPos = new THREE.Vector3();
+const _elbowPos = new THREE.Vector3();
+const _wristPos = new THREE.Vector3();
+const _bellWorld = new THREE.Vector3();
+const _gripLocal = new THREE.Vector3();
+const _prevBikePos = new THREE.Vector3().copy(state.worldPos);
+const _deltaBikePos = new THREE.Vector3();
+const _xHint = new THREE.Vector3(1, 0, 0);
+const _zHint = new THREE.Vector3(0, 0, 1);
+const _foreHintL = new THREE.Vector3(0.32, 1.0, 0).normalize();
+const _foreHintR = new THREE.Vector3(-0.32, 1.0, 0).normalize();
+
+// Update Pelican Kinematics & IK Rig every frame
+function updatePelicanRig(time, dt) {
+  const spdRatio = Math.min(1.6, state.speed / 4.2);
+
+  // Pelvis subtle natural saddle bounce & roll shift with each downward pedal push!
+  const powerRock = state.isCoasting ? 0 : Math.sin(state.crankAngle) * 0.032 * spdRatio;
+  const hipBounce = state.isCoasting ? Math.sin(time * 2.2) * 0.004 : Math.cos(state.crankAngle * 2) * 0.011 * spdRatio;
+  pelican.pelvisPivot.position.set(
+    Math.sin(state.crankAngle) * 0.008 * (state.isCoasting ? 0 : 1),
+    0.815 + hipBounce,
+    -0.225
+  );
+  pelican.pelvisPivot.rotation.z = -powerRock - state.leanAngle * 0.16;
+  pelican.pelvisPivot.rotation.y = state.steerAngle * 0.22;
+
+  // Torso pitches slightly further forward when pedaling hard / sprinting
+  const effortLean = state.isCoasting ? -0.05 : 0.04 * spdRatio;
+  const flapTorsoLift = state.flapAnim > 0 ? -0.18 * Math.sin((1.0 - state.flapAnim / 1.8) * Math.PI) : 0;
+  pelican.torsoGroup.rotation.x = THREE.MathUtils.degToRad(30) + effortLean + flapTorsoLift;
+
+  // Saddle gently compresses with hip bounce
+  bike.saddleGroup.position.y = 0.722 + hipBounce * 0.5;
+
+  // Tail feathers flutter cleanly above & behind saddle
+  pelican.tailGroup.rotation.x = -1.25 + Math.sin(time * (4.5 + state.windStrength * 3)) * 0.05 + hipBounce * 1.4;
+
+  // Head & S-Curve Neck motion: look into turns, nod subtly with cadence, glance at basket, or lift to squawk!
+  let headYaw = state.steerAngle * 0.75 + Math.sin(time * 0.9) * 0.08;
+  let headPitch = (state.isCoasting ? -0.04 : Math.sin(state.crankAngle * 2) * 0.025 * spdRatio);
+  if (state.basketLookAnim > 0) {
+    const k = Math.sin((state.basketLookAnim / 1.4) * Math.PI);
+    headPitch += 0.44 * k;
+    headYaw += 0.14 * k;
+  }
+  if (state.squawkAnim > 0) {
+    const k = Math.sin((state.squawkAnim / 1.15) * Math.PI);
+    headPitch -= 0.52 * k;
+  }
+
+  // Update Smooth Continuous Lofted S-Curve Neck Geometry (zero segmentation seams!)
+  const nArr = pelican.neckGeo.attributes.position.array;
+  const RINGS = pelican.NECK_RINGS;
+  const RADIAL = pelican.NECK_RADIAL;
+  for (let i = 0; i < RINGS; i++) {
+    const t = i / (RINGS - 1);
+    const cx = Math.sin(t * Math.PI) * headYaw * 0.045;
+    const cy = t * 0.255;
+    const cz = Math.sin(t * Math.PI * 1.35) * 0.048 - t * 0.02 + headPitch * -0.05 * t;
+    const r = THREE.MathUtils.lerp(0.112, 0.064, Math.pow(t, 0.72));
+
+    const dcx = Math.PI * Math.cos(t * Math.PI) * headYaw * 0.045;
+    const dcy = 0.255;
+    const dcz = Math.PI * 1.35 * Math.cos(t * Math.PI * 1.35) * 0.048 - 0.02 + headPitch * -0.05;
+    _v1.set(dcx, dcy, dcz).normalize();               // Tangent along neck
+    _v2.crossVectors(_xHint, _v1).normalize();        // Forward normal
+    _v3.crossVectors(_v1, _v2).normalize();           // Lateral normal
+
+    for (let j = 0; j < RADIAL; j++) {
+      const ang = (j / RADIAL) * Math.PI * 2;
+      const ca = Math.cos(ang) * r * 0.88;
+      const sa = Math.sin(ang) * r * 0.96;
+      const idx = (i * RADIAL + j) * 3;
+      nArr[idx]     = cx + _v3.x * ca + _v2.x * sa;
+      nArr[idx + 1] = cy + _v3.y * ca + _v2.y * sa;
+      nArr[idx + 2] = cz + _v3.z * ca + _v2.z * sa;
+    }
+  }
+  pelican.neckGeo.attributes.position.needsUpdate = true;
+  pelican.neckGeo.computeVertexNormals();
+
+  pelican.headPivot.position.set(headYaw * 0.02, 0.25, -0.02 + headPitch * -0.045);
+  pelican.headPivot.rotation.set(headPitch, headYaw, -state.leanAngle * 0.25);
+
+  // Wind-fluttering head crest
+  const windFreq = 7.0 + state.windStrength * 8.0 + state.speed * 1.4;
+  const crestFlare = state.squawkAnim > 0 ? 0.22 * Math.sin((state.squawkAnim / 1.15) * Math.PI) : 0;
+  pelican.crestFeathers.forEach((cf, idx) => {
+    cf.rotation.x = -Math.PI * 0.62 - idx * 0.12 + crestFlare + Math.sin(time * windFreq + idx * 0.8) * (0.04 + state.windStrength * 0.06);
+  });
+
+  // Blinking eyelids
+  state.blinkTimer -= dt;
+  if (state.blinkTimer <= 0) {
+    state.blinkProgress = 1.0;
+    state.blinkTimer = 2.2 + Math.random() * 3.4;
+  }
+  let blinkAmt = 0;
+  if (state.blinkProgress > 0) {
+    state.blinkProgress = Math.max(0, state.blinkProgress - dt * 5.8);
+    blinkAmt = Math.sin(state.blinkProgress * Math.PI);
+  }
+  pelican.eyelids.forEach((lid) => {
+    lid.rotation.x = THREE.MathUtils.lerp(-Math.PI * 0.48, 0.08, blinkAmt);
+  });
+
+  // Jaw opening & elastic Gular Pouch jiggle physics!
+  let jawOpen = 0.025 + Math.max(0, Math.sin(time * 2.1)) * 0.02;
+  let squawkPuff = 0;
+  if (state.squawkAnim > 0) {
+    const s = state.squawkAnim / 1.15;
+    squawkPuff = Math.sin(s * Math.PI);
+    jawOpen += squawkPuff * 0.66 + Math.sin(s * Math.PI * 5) * 0.08;
+  }
+  pelican.lowerJawPivot.rotation.x = jawOpen;
+
+  // Spring-damper pouch jiggle from pedaling + wind + squawk
+  const pouchTarget = -hipBounce * 18.0 + squawkPuff * 0.72;
+  const pouchAcc = (pouchTarget - state.pouchBounce) * 140.0 - state.pouchVel * 11.5;
+  state.pouchVel += pouchAcc * dt;
+  state.pouchBounce += state.pouchVel * dt;
+
+  const pArr = pelican.pouchGeo.attributes.position.array;
+  const rArr = pelican.pouchRestPos;
+  const windRipple = (0.008 + state.windStrength * 0.012 + state.speed * 0.0025);
+  for (let i = 0; i < pArr.length; i += 3) {
+    const rx = rArr[i], ry = rArr[i + 1], rz = rArr[i + 2];
+    const nz = Math.max(0, Math.min(1, rz / 0.365));
+    const bellyWeight = Math.sin(nz * Math.PI) * (ry < 0 ? 1.0 : 0.15);
+    const flutter = Math.sin(time * (9 + state.speed) + rz * 18.0) * windRipple * bellyWeight;
+    pArr[i] = rx * (1.0 + (state.pouchBounce * 0.42 + squawkPuff * 0.45) * bellyWeight) + flutter * 0.35;
+    pArr[i + 1] = ry * (1.0 + (state.pouchBounce * 0.72 + jawOpen * 0.55) * bellyWeight) - Math.abs(flutter);
+    pArr[i + 2] = rz;
+  }
+  pelican.pouchGeo.attributes.position.needsUpdate = true;
+
+  // Compute bikePitchRollGroup inverse world matrix so we solve all IK cleanly in bikePitchRollGroup local space
+  bike.bikeRoot.updateMatrixWorld(true);
+  _invBikeMat.copy(bike.pitchRollGroup.matrixWorld).invert();
+
+  // ---- Solve Legs (3-Segment Avian IK locked to Pedals, clear of chainguard & rear wheel!) ----
+  function updateLegIK(leg, crank, phase) {
+    const pedalTilt = THREE.MathUtils.degToRad(10) * Math.cos(phase + 0.35);
+    crank.pedalPivot.rotation.x = -phase + pedalTilt;
+    crank.pedalPivot.updateMatrixWorld(true);
+
+    crank.footRestMarker.getWorldPosition(_pedalPos).applyMatrix4(_invBikeMat);
+
+    leg.footGroup.position.copy(_pedalPos);
+    leg.footGroup.rotation.set(pedalTilt, 0, 0);
+
+    _footAttach.set(0, 0.022, -0.044).applyAxisAngle(_xHint, pedalTilt).add(_pedalPos);
+    _hipPos.copy(leg.hipOffset).applyMatrix4(pelican.pelvisPivot.matrix);
+
+    // Keep knee cleanly forward so backward-hinging ankle stays well ahead of rear tire!
+    const normHeight = THREE.MathUtils.clamp((_pedalPos.y - (BIKE.BB_Y - BIKE.R_CRANK)) / (2 * BIKE.R_CRANK), 0, 1);
+    const femurAngle = THREE.MathUtils.lerp(THREE.MathUtils.degToRad(-40), THREE.MathUtils.degToRad(22), normHeight);
+    _kneePos.set(
+      _hipPos.x + leg.sideSign * 0.012,
+      _hipPos.y + Math.sin(femurAngle) * leg.L_FEMUR,
+      _hipPos.z + Math.cos(femurAngle) * leg.L_FEMUR
+    );
+
+    _v1.set(leg.sideSign * 0.14, 0.08, -1.0).normalize();
+    solveTwoBoneIK(_kneePos, _footAttach, leg.L_TIBIA, leg.L_TARSUS, _v1, _anklePos);
+
+    orientLimbSegment(leg.thighGroup, _hipPos, _kneePos, _zHint);
+    orientLimbSegment(leg.tibiaGroup, _kneePos, _anklePos, _zHint);
+    orientLimbSegment(leg.tarsusGroup, _anklePos, _footAttach, _zHint);
+  }
+
+  updateLegIK(pelican.leftLeg, bike.leftCrank, state.crankAngle);
+  updateLegIK(pelican.rightLeg, bike.rightCrank, state.crankAngle + Math.PI);
+
+  // ---- Solve Wings (2-Bone IK locked to Handlebars, Bell Strike, or Majestic Unfurled Wing Flap!) ----
+  function updateWingIK(wing, gripMarker, isRightWing) {
+    _shoulderPos.copy(wing.shoulderOffset).applyMatrix4(pelican.torsoGroup.matrix).applyMatrix4(pelican.pelvisPivot.matrix);
+
+    gripMarker.getWorldPosition(_gripLocal).applyMatrix4(_invBikeMat);
+    _wristPos.copy(_gripLocal);
+
+    let flapBlend = 0;
+    let wingSpreadScale = 1.0;
+    if (state.flapAnim > 0) {
+      // Broad coastal wing-flap arc with natural avian wing extension!
+      const p = 1.0 - state.flapAnim / 1.8;
+      flapBlend = Math.sin(Math.min(1, p * 1.06) * Math.PI);
+      const wingWave = Math.sin(p * Math.PI * 5.0) * 0.22;
+      wingSpreadScale = 1.0 + 0.42 * flapBlend;
+      _v2.set(
+        wing.sideSign * 0.56,
+        _shoulderPos.y + 0.22 + wingWave,
+        _shoulderPos.z - 0.05
+      );
+      _wristPos.lerp(_v2, flapBlend);
+    } else if (isRightWing && state.bellAnim > 0) {
+      const p = 1.0 - state.bellAnim / 0.65;
+      const bellArc = Math.sin(p * Math.PI);
+      bike.bellTargetMarker.getWorldPosition(_bellWorld).applyMatrix4(_invBikeMat);
+      _bellWorld.y += Math.sin(p * Math.PI * 2) * 0.015;
+      _wristPos.lerp(_bellWorld, bellArc);
+    }
+
+    const effUpper = wing.L_UPPER * wingSpreadScale;
+    const effFore = wing.L_FORE * wingSpreadScale;
+    _v3.set(wing.sideSign * 0.72, -0.35 + flapBlend * 0.65, -0.68).normalize();
+    solveTwoBoneIK(_shoulderPos, _wristPos, effUpper, effFore, _v3, _elbowPos);
+
+    orientLimbSegment(wing.upperGroup, _shoulderPos, _elbowPos, _zHint);
+    wing.upperGroup.scale.set(1, wingSpreadScale, 1);
+    orientLimbSegment(wing.foreGroup, _elbowPos, _wristPos, wing.sideSign > 0 ? _foreHintL : _foreHintR);
+    wing.foreGroup.scale.set(1, wingSpreadScale, 1);
+
+    wing.wristGroup.position.copy(_wristPos);
+    wing.wristGroup.quaternion.copy(wing.foreGroup.quaternion);
+    wing.primaryFan.rotation.z = -wing.sideSign * (0.16 + flapBlend * 1.45);
+    wing.primaryFan.rotation.x = -0.05 + flapBlend * 0.38 + Math.sin(time * (6 + state.speed) + wing.sideSign) * 0.03;
+  }
+
+  updateWingIK(pelican.leftWing, bike.leftGripMarker, false);
+  updateWingIK(pelican.rightWing, bike.rightGripMarker, true);
+}
+
+// ============================================================================
+// 9. INTERACTIVE RAYCASTING, CAMERA PRESETS & PHYSICS LOOP
+// ============================================================================
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+const hoverTip = document.getElementById('hover-tip');
+
+// Collect clickable groups
+const interactiveList = [
+  { label: 'Ring Brass Bell', targets: [bike.bellGroup], action: triggerBell },
+  { label: 'Check Fish Basket', targets: [bike.basketGroup], action: triggerBasketPeek },
+  { label: 'Pelican Squawk', targets: pelican.clickTargets.head, action: triggerSquawk },
+  { label: 'Flap Wings', targets: pelican.clickTargets.body, action: triggerFlap },
+  { label: 'Sprint Boost!', targets: bike.clickTargets.wheels, action: triggerBoost }
+];
+
+function triggerBell() {
+  state.bellAnim = 0.65;
+  sound.playBell();
+}
+function triggerFlap() {
+  state.flapAnim = 1.8;
+  sound.playFlap();
+}
+function triggerSquawk() {
+  state.squawkAnim = 1.15;
+  sound.playSquawk();
+}
+function triggerBasketPeek() {
+  state.basketLookAnim = 1.4;
+  sound.playSquawk();
+}
+function triggerBoost() {
+  state.sprintBoost = 2.2;
+  state.isCoasting = false;
+  state.coastingToggle = false;
+  document.getElementById('btn-coast').classList.remove('active');
+}
+
+let pointerDownPos = { x: 0, y: 0 };
+canvas.addEventListener('pointerdown', (e) => {
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+  canvas.classList.add('grabbing');
+});
+window.addEventListener('pointerup', (e) => {
+  canvas.classList.remove('grabbing');
+  const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+  if (moved < 6) {
+    const hit = findHoveredInteraction(e.clientX, e.clientY);
+    if (hit) hit.action();
+  }
+});
+
+function findHoveredInteraction(clientX, clientY) {
+  pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+  pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  for (const item of interactiveList) {
+    const hits = raycaster.intersectObjects(item.targets, true);
+    if (hits.length > 0) return item;
+  }
+  return null;
+}
+
+canvas.addEventListener('pointermove', (e) => {
+  if (e.buttons !== 0) {
+    hoverTip.classList.remove('visible');
+    return;
+  }
+  const hit = findHoveredInteraction(e.clientX, e.clientY);
+  if (hit) {
+    canvas.classList.add('interactive');
+    hoverTip.textContent = hit.label;
+    hoverTip.style.left = `${e.clientX}px`;
+    hoverTip.style.top = `${e.clientY}px`;
+    hoverTip.classList.add('visible');
+  } else {
+    canvas.classList.remove('interactive');
+    hoverTip.classList.remove('visible');
+  }
+});
+
+// Camera Presets
+let cameraTransition = 0;
+const camGoalOffset = new THREE.Vector3(2.9, 1.85, 2.5);
+const camGoalTargetOffset = new THREE.Vector3(0, 0.95, 0);
+
+function applyCameraPreset(preset, immediate = false) {
+  state.camPreset = preset;
+  document.querySelectorAll('#cam-pills .btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.cam === preset);
+  });
+  // Express offset in bike-local coordinates so preset aligns nicely with bike heading!
+  const fwd = new THREE.Vector3(Math.sin(state.heading), 0, Math.cos(state.heading));
+  const left = new THREE.Vector3(Math.cos(state.heading), 0, -Math.sin(state.heading));
+
+  let offset = new THREE.Vector3();
+  let targetOff = new THREE.Vector3(0, 0.95, 0);
+
+  if (preset === 'follow') {
+    offset.copy(fwd).multiplyScalar(2.45).addScaledVector(left, -2.35);
+    offset.y = 1.85;
+  } else if (preset === 'side') {
+    offset.copy(left).multiplyScalar(-3.15).addScaledVector(fwd, 0.15);
+    offset.y = 1.15;
+    targetOff.set(0, 0.85, 0);
+  } else if (preset === 'pov') {
+    offset.copy(fwd).multiplyScalar(-0.45).addScaledVector(left, -0.32);
+    offset.y = 1.62;
+    targetOff.copy(fwd).multiplyScalar(2.8);
+    targetOff.y = 1.05;
+  } else if (preset === 'drivetrain') {
+    offset.copy(left).multiplyScalar(-1.55).addScaledVector(fwd, 0.45);
+    offset.y = 0.58;
+    targetOff.set(0, 0.44, 0);
+  } else if (preset === 'scenic') {
+    offset.set(-36, 22, 42);
+    targetOff.set(1.5, 2.8, -3.5);
+  }
+
+  camGoalOffset.copy(offset);
+  camGoalTargetOffset.copy(targetOff);
+  if (immediate) {
+    if (preset === 'scenic') {
+      controls.target.copy(camGoalTargetOffset);
+      camera.position.copy(camGoalOffset);
+    } else {
+      controls.target.copy(state.worldPos).add(camGoalTargetOffset);
+      camera.position.copy(state.worldPos).add(camGoalOffset);
+    }
+    controls.update();
+  } else {
+    cameraTransition = 1.0;
+  }
+}
+
+// UI Bindings
+const modeBadge = document.getElementById('mode-badge');
+const btnRideMode = document.getElementById('btn-ride-mode');
+const btnPause = document.getElementById('btn-pause');
+const btnCoast = document.getElementById('btn-coast');
+const btnSound = document.getElementById('btn-sound');
+const btnLamp = document.getElementById('btn-lamp');
+const hudEl = document.getElementById('hud');
+
+function setRideMode(auto) {
+  state.autoCruise = auto;
+  modeBadge.textContent = auto ? 'Auto Cruise' : 'Manual Ride';
+  modeBadge.classList.toggle('manual', !auto);
+  btnRideMode.textContent = auto ? 'Auto Cruise' : 'Manual (WASD)';
+  btnRideMode.classList.toggle('active', auto);
+  btnRideMode.classList.toggle('warm', !auto);
+}
+
+btnRideMode.addEventListener('click', () => setRideMode(!state.autoCruise));
+btnPause.addEventListener('click', () => {
+  state.paused = !state.paused;
+  btnPause.textContent = state.paused ? 'Resume' : 'Pause';
+  btnPause.classList.toggle('active', state.paused);
+});
+btnCoast.addEventListener('click', () => {
+  state.coastingToggle = !state.coastingToggle;
+  btnCoast.classList.toggle('active', state.coastingToggle);
+});
+
+document.getElementById('slider-speed').addEventListener('input', (e) => {
+  state.speedMultiplier = parseFloat(e.target.value);
+});
+document.getElementById('slider-wind').addEventListener('input', (e) => {
+  state.windStrength = parseFloat(e.target.value);
+  skyUniforms.uWind.value = state.windStrength;
+  envRefs.waterUniforms.uWind.value = state.windStrength;
+});
+
+document.getElementById('btn-bell').addEventListener('click', triggerBell);
+document.getElementById('btn-flap').addEventListener('click', triggerFlap);
+document.getElementById('btn-squawk').addEventListener('click', triggerSquawk);
+document.getElementById('btn-reset-cam').addEventListener('click', () => applyCameraPreset(state.camPreset));
+
+document.querySelectorAll('#cam-pills .btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyCameraPreset(btn.dataset.cam));
+});
+document.querySelectorAll('#time-pills .btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#time-pills .btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyTimeOfDay(btn.dataset.time);
+  });
+});
+
+btnSound.addEventListener('click', () => {
+  const next = !sound.enabled;
+  sound.setEnabled(next);
+  btnSound.textContent = next ? 'Sound On' : 'Sound Off';
+  btnSound.classList.toggle('active', next);
+});
+
+btnLamp.addEventListener('click', () => {
+  const order = ['auto', 'on', 'off'];
+  state.lampMode = order[(order.indexOf(state.lampMode) + 1) % 3];
+  btnLamp.textContent = state.lampMode === 'auto' ? 'Lamp Auto' : (state.lampMode === 'on' ? 'Lamp On' : 'Lamp Off');
+  btnLamp.classList.toggle('active', state.lampMode === 'on');
+  updateLampLights();
+});
+
+document.getElementById('btn-hide-hud').addEventListener('click', () => hudEl.classList.add('hidden'));
+document.getElementById('btn-show-hud').addEventListener('click', () => hudEl.classList.remove('hidden'));
+
+// Keyboard Controls
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || e.key === 'ArrowUp') { state.keys.forward = true; if (state.autoCruise) setRideMode(false); }
+  if (k === 's' || e.key === 'ArrowDown') { state.keys.back = true; if (state.autoCruise) setRideMode(false); }
+  if (k === 'a' || e.key === 'ArrowLeft') { state.keys.left = true; if (state.autoCruise) setRideMode(false); }
+  if (k === 'd' || e.key === 'ArrowRight') { state.keys.right = true; if (state.autoCruise) setRideMode(false); }
+  if (e.code === 'Space') { e.preventDefault(); triggerBell(); }
+  if (k === 'f') triggerFlap();
+  if (k === 'b') triggerSquawk();
+  if (k === 'm') setRideMode(!state.autoCruise);
+  if (k === 'h') hudEl.classList.toggle('hidden');
+  if (k === '1') applyCameraPreset('follow');
+  if (k === '2') applyCameraPreset('side');
+  if (k === '3') applyCameraPreset('pov');
+  if (k === '4') applyCameraPreset('drivetrain');
+  if (k === '5') applyCameraPreset('scenic');
+});
+
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || e.key === 'ArrowUp') state.keys.forward = false;
+  if (k === 's' || e.key === 'ArrowDown') state.keys.back = false;
+  if (k === 'a' || e.key === 'ArrowLeft') state.keys.left = false;
+  if (k === 'd' || e.key === 'ArrowRight') state.keys.right = false;
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ============================================================================
+// 10. MAIN SIMULATION & RENDER LOOP
+// ============================================================================
+const teleSpeed = document.getElementById('tele-speed');
+const teleCadence = document.getElementById('tele-cadence');
+const teleLean = document.getElementById('tele-lean');
+
+const clock = new THREE.Clock();
+let elapsedTime = 0;
+
+const _pFront = new THREE.Vector3();
+const _pRear = new THREE.Vector3();
+const _tanNow = new THREE.Vector3();
+const _tanAhead = new THREE.Vector3();
+
+function updateBicyclePhysics(dt) {
+  if (state.sprintBoost > 0) state.sprintBoost = Math.max(0, state.sprintBoost - dt);
+  const boostFactor = state.sprintBoost > 0 ? 1.55 : 1.0;
+
+  let targetSteer = 0;
+  if (state.autoCruise) {
+    // Advance along scenic coastal spline
+    const baseSpeed = 4.2 * state.speedMultiplier * boostFactor;
+    // Sample slope to pedal gently slower uphill, coast downhill!
+    trackCurve.getTangentAt(state.trackU, _tanNow);
+    const slope = _tanNow.y;
+    const slopeAdjust = THREE.MathUtils.clamp(-slope * 2.5, -0.8, 1.4);
+    const desiredSpeed = Math.max(1.2, baseSpeed + slopeAdjust);
+    state.speed = THREE.MathUtils.lerp(state.speed, desiredSpeed, Math.min(1, dt * 2.8));
+
+    state.trackU = (state.trackU + (state.speed * dt) / TRACK_LENGTH) % 1;
+    const pNew = trackCurve.getPointAt(state.trackU);
+    trackCurve.getTangentAt(state.trackU, _tanNow);
+    const lookAheadU = (state.trackU + 0.015) % 1;
+    trackCurve.getTangentAt(lookAheadU, _tanAhead);
+
+    state.worldPos.copy(pNew);
+    const desiredHeading = Math.atan2(_tanNow.x, _tanNow.z);
+    let hDiff = desiredHeading - state.heading;
+    while (hDiff > Math.PI) hDiff -= Math.PI * 2;
+    while (hDiff < -Math.PI) hDiff += Math.PI * 2;
+    state.heading += hDiff * Math.min(1, dt * 10);
+
+    // Path curvature drives real steering angle & cornering lean!
+    const headNow = Math.atan2(_tanNow.x, _tanNow.z);
+    const headAhead = Math.atan2(_tanAhead.x, _tanAhead.z);
+    let dHead = headAhead - headNow;
+    while (dHead > Math.PI) dHead -= Math.PI * 2;
+    while (dHead < -Math.PI) dHead += Math.PI * 2;
+    const curvature = dHead / (0.015 * TRACK_LENGTH);
+    targetSteer = THREE.MathUtils.clamp(curvature * 1.15, -0.42, 0.42);
+
+    // Natural downhill coasting when going downhill off the boardwalk crest!
+    const onDownhill = slope < -0.045 && state.sprintBoost <= 0;
+    state.isCoasting = state.coastingToggle || onDownhill;
+  } else {
+    // Manual Free-Ride Bicycle Dynamics!
+    const maxSpeed = 7.2 * state.speedMultiplier * boostFactor;
+    if (state.keys.forward) {
+      state.speed = Math.min(maxSpeed, state.speed + 4.4 * dt);
+      state.isCoasting = false;
+    } else if (state.keys.back) {
+      state.speed = Math.max(0, state.speed - 6.8 * dt);
+      state.isCoasting = true;
+    } else {
+      state.speed = Math.max(0, state.speed - 0.85 * dt);
+      state.isCoasting = true;
+    }
+    if (state.coastingToggle) state.isCoasting = true;
+
+    const steerInput = (state.keys.left ? 1 : 0) - (state.keys.right ? 1 : 0);
+    targetSteer = steerInput * 0.42;
+
+    // Bicycle wheelbase kinematic turn rate: omega = (v / L) * tan(steer)
+    const turnRate = (state.speed / 1.16) * Math.tan(state.steerAngle) * 0.92;
+    state.heading += turnRate * dt;
+
+    const nextX = state.worldPos.x + Math.sin(state.heading) * state.speed * dt;
+    const nextZ = state.worldPos.z + Math.cos(state.heading) * state.speed * dt;
+
+    // Soft coastal island boundary so rider stays on boardwalk/island and doesn't sink into deep ocean!
+    const near = findNearestTrackInfo(nextX, nextZ);
+    const rawH = getIslandRawHeight(nextX, nextZ);
+    if (isBoardwalkU(near.u) && near.dist > 1.75) {
+      // Gently steer back along boardwalk deck
+      const toDeck = Math.atan2(near.pt.x - nextX, near.pt.z - nextZ);
+      let d = toDeck - state.heading;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      state.heading += d * Math.min(1, dt * 4.5);
+      state.worldPos.x = THREE.MathUtils.lerp(nextX, near.pt.x, 0.12);
+      state.worldPos.z = THREE.MathUtils.lerp(nextZ, near.pt.z, 0.12);
+    } else if (rawH < 0.12 && near.dist > 2.2) {
+      // Gently bounce inward from water shoreline
+      const inward = Math.atan2(-nextX, -nextZ);
+      let d = inward - state.heading;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      state.heading += d * Math.min(1, dt * 4.0);
+      state.speed *= 0.96;
+    } else {
+      state.worldPos.x = nextX;
+      state.worldPos.z = nextZ;
+    }
+    state.worldPos.y = getSurfaceHeight(state.worldPos.x, state.worldPos.z);
+  }
+
+  // Smooth steering & centripetal lean angle (lean LEFT when turning LEFT -> rotation.z = -leanAngle)
+  state.steerAngle = THREE.MathUtils.lerp(state.steerAngle, targetSteer, Math.min(1, dt * 6.5));
+  const turnOmega = (state.speed / 1.16) * Math.tan(state.steerAngle);
+  const desiredLean = THREE.MathUtils.clamp(Math.atan((state.speed * turnOmega) / 9.81), -0.44, 0.44);
+  state.leanAngle = THREE.MathUtils.lerp(state.leanAngle, desiredLean, Math.min(1, dt * 5.2));
+
+  // Sample front & rear tire ground contact height for realistic pitch over boardwalk ramp!
+  const sinH = Math.sin(state.heading);
+  const cosH = Math.cos(state.heading);
+  const yFront = getSurfaceHeight(state.worldPos.x + sinH * BIKE.FRONT_Z, state.worldPos.z + cosH * BIKE.FRONT_Z);
+  const yRear = getSurfaceHeight(state.worldPos.x + sinH * BIKE.REAR_Z, state.worldPos.z + cosH * BIKE.REAR_Z);
+  const desiredPitch = -Math.atan2(yFront - yRear, BIKE.FRONT_Z - BIKE.REAR_Z);
+  state.pitchAngle = THREE.MathUtils.lerp(state.pitchAngle, desiredPitch, Math.min(1, dt * 10.0));
+  state.worldPos.y = (yFront + yRear) * 0.5;
+
+  // Apply transforms to bikeRoot and pitchRollGroup
+  bike.bikeRoot.position.copy(state.worldPos);
+  bike.bikeRoot.rotation.y = state.heading;
+  bike.pitchRollGroup.rotation.x = state.pitchAngle;
+  bike.pitchRollGroup.rotation.z = -state.leanAngle;
+
+  // Apply steering rotation to headset/fork/handlebars/front wheel
+  bike.steeringTurnGroup.rotation.y = state.steerAngle;
+
+  // Exact rolling wheel kinematics (zero slip!)
+  const wheelOmega = state.speed / BIKE.R_WHEEL;
+  state.wheelAngle += wheelOmega * dt;
+  bike.frontWheel.rotation.x = state.wheelAngle;
+  bike.rearWheel.rotation.x = state.wheelAngle;
+
+  // Coordinated crankset & chain kinematics (locked gear ratio when pedaling, level stance when coasting!)
+  if (!state.isCoasting && state.speed > 0.1) {
+    const targetCrankOmega = wheelOmega / BIKE.GEAR_RATIO;
+    state.crankOmega = THREE.MathUtils.lerp(state.crankOmega, targetCrankOmega, Math.min(1, dt * 8));
+    state.crankAngle += state.crankOmega * dt;
+  } else {
+    state.crankOmega = THREE.MathUtils.lerp(state.crankOmega, 0, Math.min(1, dt * 6));
+    // Glide pedals smoothly to horizontal attack/coast stance (pi/2 or 3pi/2)
+    const mod = ((state.crankAngle % Math.PI) + Math.PI) % Math.PI;
+    const nearestHoriz = state.crankAngle + (Math.PI * 0.5 - mod);
+    state.crankAngle = THREE.MathUtils.lerp(state.crankAngle, nearestHoriz, Math.min(1, dt * 3.5));
+    if (state.speed > 1.2) {
+      sound.playFreewheelTick(performance.now(), state.speed);
+    }
+  }
+
+  bike.crankGroup.rotation.x = state.crankAngle;
+  bike.updateChain(state.crankAngle);
+
+  // Subtle basket fish jiggle over boardwalk bumps
+  const bumpJiggle = Math.sin(elapsedTime * 18) * 0.025 * Math.min(1, state.speed / 4.0);
+  bike.fishGroup.position.y = Math.abs(bumpJiggle) * 0.4;
+  bike.fishGroup.rotation.z = bumpJiggle;
+
+  // Bell striker flick animation
+  if (state.bellAnim > 0) {
+    const p = 1.0 - state.bellAnim / 0.65;
+    bike.bellStriker.rotation.y = Math.sin(p * Math.PI * 4) * 0.45;
+  } else {
+    bike.bellStriker.rotation.y = 0;
+  }
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const rawDt = Math.min(clock.getDelta(), 0.05);
+  const dt = state.paused ? 0 : rawDt;
+  elapsedTime += dt;
+
+  // Decay expressive action timers
+  if (state.bellAnim > 0) state.bellAnim = Math.max(0, state.bellAnim - dt);
+  if (state.flapAnim > 0) state.flapAnim = Math.max(0, state.flapAnim - dt);
+  if (state.squawkAnim > 0) state.squawkAnim = Math.max(0, state.squawkAnim - dt);
+  if (state.basketLookAnim > 0) state.basketLookAnim = Math.max(0, state.basketLookAnim - dt);
+
+  _prevBikePos.copy(state.worldPos);
+  if (!state.paused) {
+    updateBicyclePhysics(dt);
+  }
+  updatePelicanRig(elapsedTime, rawDt);
+
+  // Update environment shaders & animations
+  skyUniforms.uTime.value = elapsedTime;
+  envRefs.waterUniforms.uTime.value = elapsedTime;
+  envRefs.beaconPivot.rotation.y = elapsedTime * 0.75;
+
+  // Sailboat & harbor buoys bob gently on ocean swells
+  envRefs.sailboat.position.y = -0.06 + Math.sin(elapsedTime * 1.35) * 0.07;
+  envRefs.sailboat.rotation.z = Math.sin(elapsedTime * 1.1) * 0.045 + state.windStrength * 0.05;
+  envRefs.sailboat.rotation.x = Math.cos(elapsedTime * 0.9) * 0.025;
+  envRefs.buoys.forEach((b) => {
+    b.group.position.y = -0.1 + Math.sin(elapsedTime * 1.6 + b.phase) * 0.09;
+    b.group.rotation.z = Math.sin(elapsedTime * 1.3 + b.phase) * 0.12;
+  });
+
+  // Palm fronds sway in sea breeze
+  envRefs.palmFrondGroups.forEach((p) => {
+    const sw = (0.03 + state.windStrength * 0.055);
+    p.crown.rotation.z = Math.sin(elapsedTime * 1.5 + p.phase) * sw;
+    p.crown.rotation.x = Math.cos(elapsedTime * 1.15 + p.phase) * sw * 0.8;
+  });
+
+  // Circling seagulls overhead
+  envRefs.seagulls.forEach((g) => {
+    const a = elapsedTime * g.speed + g.phase;
+    g.group.position.set(
+      Math.cos(a) * g.radius,
+      g.height + Math.sin(elapsedTime * 1.2 + g.phase) * 0.7,
+      Math.sin(a) * g.radius
+    );
+    g.group.rotation.y = -a;
+    const flap = Math.sin(elapsedTime * 6.5 + g.phase * 2) * 0.38;
+    g.leftW.rotation.z = flap;
+    g.rightW.rotation.z = -flap;
+  });
+
+  // Update sun shadow camera centered & texel-snapped around rider so shadows stay razor sharp everywhere!
+  const texelWorld = (shadowExtent * 2) / 2048;
+  const snapX = Math.round(state.worldPos.x / texelWorld) * texelWorld;
+  const snapZ = Math.round(state.worldPos.z / texelWorld) * texelWorld;
+  sunLight.target.position.set(snapX, state.worldPos.y, snapZ);
+  sunLight.position.set(snapX, state.worldPos.y, snapZ).addScaledVector(skyUniforms.uSunDir.value, 42);
+  sunLight.target.updateMatrixWorld();
+
+  // Smooth Camera Tracking WITHOUT fighting OrbitControls dragging!
+  _deltaBikePos.subVectors(state.worldPos, _prevBikePos);
+  if (state.camPreset !== 'scenic') {
+    camera.position.add(_deltaBikePos);
+    controls.target.add(_deltaBikePos);
+  }
+  if (cameraTransition > 0) {
+    cameraTransition = Math.max(0, cameraTransition - rawDt * 1.1);
+    const desiredCam = state.camPreset === 'scenic'
+      ? _v1.copy(camGoalOffset)
+      : _v1.copy(state.worldPos).add(camGoalOffset);
+    const desiredTgt = state.camPreset === 'scenic'
+      ? _v2.copy(camGoalTargetOffset)
+      : _v2.copy(state.worldPos).add(camGoalTargetOffset);
+    camera.position.lerp(desiredCam, Math.min(1, rawDt * 7.2));
+    controls.target.lerp(desiredTgt, Math.min(1, rawDt * 7.8));
+  } else if (state.camPreset === 'pov') {
+    // Keep Beak POV gently aligned with heading while looking forward
+    const fwd = _v3.set(Math.sin(state.heading), 0, Math.cos(state.heading));
+    const left = _v4.set(Math.cos(state.heading), 0, -Math.sin(state.heading));
+    const povPos = _v1.copy(state.worldPos).addScaledVector(fwd, -0.36).addScaledVector(left, -0.26);
+    povPos.y += 1.56;
+    const povTgt = _v2.copy(state.worldPos).addScaledVector(fwd, 3.2);
+    povTgt.y += 0.98;
+    camera.position.lerp(povPos, Math.min(1, rawDt * 8.0));
+    controls.target.lerp(povTgt, Math.min(1, rawDt * 8.0));
+  }
+  controls.update();
+
+  // Telemetry & Ambient Sound
+  const kmh = (state.speed * 3.6).toFixed(1);
+  const rpm = Math.round((Math.abs(state.crankOmega) * 60) / (Math.PI * 2));
+  const leanDeg = THREE.MathUtils.radToDeg(state.leanAngle).toFixed(1);
+  teleSpeed.textContent = `${kmh} km/h`;
+  teleCadence.textContent = state.isCoasting ? 'Coast' : `${rpm} RPM`;
+  teleLean.textContent = `${leanDeg}°`;
+
+  sound.updateAmbience(elapsedTime, state.windStrength);
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+</body>
+</html>
