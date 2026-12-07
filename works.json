@@ -269,7 +269,8 @@
     },
     {
       "id": "minimax-m4-max-codex",
-      "model": "MiniMax M4 Max",
+      "model": "MiniMax M4",
+      "effort": "Max",
       "family": "MiniMax",
       "title": "鹈鹕骑行记 · Pelican on a Bicycle",
       "addedOn": "2026-12-07",

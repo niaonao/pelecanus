@@ -225,3 +225,12 @@ footer.section { padding-block: 20px; }
   *, *::before, *::after { transition: none !important; }
 }
 
+
+.moment-card { max-width: 960px; border-bottom: 1px solid var(--line); }
+.moment-image { display: block; }
+.moment-image img { display: block; width: 100%; height: auto; }
+.moment-caption { padding-block: 16px 12px; }
+.moment-meta { color: var(--muted); font: 12px/1.4 var(--mono); }
+.moment-caption h3 { margin-block: 6px 8px; font: 400 clamp(22px, 3vw, 34px)/1.2 var(--serif); }
+.moment-guide { max-width: 68ch; color: var(--muted); }
+.moment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-block: 12px 24px; }

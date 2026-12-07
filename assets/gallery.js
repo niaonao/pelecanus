@@ -226,7 +226,7 @@
   }
 
   function localize(root) {
-    for (const [attribute, target] of [["data-zh", "textContent"], ["data-zh-label", "aria-label"], ["data-zh-placeholder", "placeholder"]]) {
+    for (const [attribute, target] of [["data-zh", "textContent"], ["data-zh-label", "aria-label"], ["data-zh-placeholder", "placeholder"], ["data-zh-alt", "alt"]]) {
       root.querySelectorAll("[" + attribute + "]").forEach(element => {
         const original = english.get(element) || {};
         const isText = target === "textContent";

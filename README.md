@@ -17,12 +17,18 @@
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
+- **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 · Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
 - **2026-11-30** · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Hydrogen · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html)
 - **2026-11-18** · [GPT-6.2-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html)、[GPT-6.2-Sol · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html)
 <!-- /CATALOG:LATEST -->
 
 [在作品索引中查看全部收录日期](./WORKS.md)
+
+## 测评趣图
+
+[看精选趣图](https://niaonao.github.io/pelecanus/#moments) · [浏览社区分享](https://github.com/niaonao/pelecanus/discussions/categories/show-and-tell) · [提交趣图](https://github.com/niaonao/pelecanus/discussions/new?category=show-and-tell)
+
+登录 GitHub 后，上传截图或短录屏，附上原作品链接和一句话描述。需要特定视角或操作时，请附上复现步骤。发帖后可以在「浏览社区分享」里看到，维护者会挑选部分帖子收录到首页。收录时添加封面、标题、模型、标签、原作品链接和 Discussions 原帖链接，读者可以回到原帖回复。
 
 ## 实验提示词
 
