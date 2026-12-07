@@ -9,7 +9,9 @@
   const tray = document.querySelector(".compare-tray");
   const pagination = document.querySelector(".pagination");
   const panelTemplate = get("panel-template");
+  const comparePair = get("compare-pair");
   const compareGrid = get("compare-grid");
+  const comparePlayback = get("play-comparison");
   const example = get("example-comparison");
   const previewToggle = get("preview-toggle");
   const narrowScreen = matchMedia("(max-width: 640px)");
@@ -74,22 +76,26 @@
 
   let selected = fromUrl(new URL(location.href));
   let page = 1;
-  let live = false;
   let language = "en";
   let autoplay = !reducedMotion.matches;
   let interactive = null;
+  let comparisonVisible = false;
+  let comparisonOverride = null;
+  let comparisonPreviews = [];
 
-  const previews = Array.from(document.querySelectorAll(".preview-stage"), stage => {
-    const cover = stage.querySelector("a");
-    const button = stage.closest(".featured, .work-card").querySelector(".preview-interact");
+  function createPreview(stage, path, title) {
     const message = document.createElement("p");
     message.className = "preview-message";
     message.hidden = true;
     stage.append(message);
-    return {
-      stage, cover, button, message, title: cover.getAttribute("aria-label"),
-      path: cover.getAttribute("href"), ratio: 0, frame: null, failed: false
-    };
+    return { stage, path, title, message, frame: null, failed: false };
+  }
+
+  const previews = Array.from(document.querySelectorAll(".preview-stage"), stage => {
+    const cover = stage.querySelector("a");
+    const button = stage.closest(".featured, .work-card").querySelector(".preview-interact");
+    const preview = createPreview(stage, cover.getAttribute("href"), cover.getAttribute("aria-label"));
+    return { ...preview, cover, button, ratio: 0 };
   });
   const previewByStage = new Map(previews.map(preview => [preview.stage, preview]));
   const viewportObserver = new IntersectionObserver(entries => {
@@ -104,16 +110,16 @@
     syncPreviews();
   }, { threshold: [0, .35] });
 
-  function createSceneFrame(path, title) {
-    const frame = document.createElement("iframe");
-    frame.src = path;
-    frame.title = title;
-    frame.allowFullscreen = true;
-    return frame;
-  }
+  const comparisonObserver = new IntersectionObserver(([entry]) => {
+    comparisonVisible = entry.isIntersecting;
+    syncPreviews();
+  });
 
   function mountPreview(preview) {
-    const frame = createSceneFrame(preview.path, preview.title);
+    const frame = document.createElement("iframe");
+    frame.src = preview.path;
+    frame.title = preview.title;
+    frame.allowFullscreen = true;
     frame.className = "scene-frame";
     frame.allow = "autoplay 'none'";
     preview.frame = frame;
@@ -159,9 +165,27 @@
     preview.stage.classList.remove("scene-ready");
   }
 
+  function updatePreview(preview, wanted, active) {
+    if (wanted && !preview.failed && !preview.frame) mountPreview(preview);
+    const loading = preview.frame && !preview.stage.classList.contains("scene-ready");
+    preview.stage.classList.toggle("scene-interactive", active);
+    if (preview.frame) preview.frame.tabIndex = active && !loading ? 0 : -1;
+    preview.message.hidden = !loading && !preview.failed;
+    if (loading || preview.failed) {
+      preview.message.textContent = preview.failed ? copy[language].unavailable : copy[language].loading;
+    }
+  }
+
+  function comparisonPlaying() {
+    return comparisonPreviews.length > 0 && comparisonVisible &&
+      !interactive && !document.hidden && (comparisonOverride ?? autoplay);
+  }
+
   function syncPreviews() {
-    if (live || document.hidden || interactive?.stage.closest("[hidden]")) interactive = null;
-    const limit = autoplay && !live && !document.hidden ? (narrowScreen.matches ? 1 : 3) : 0;
+    if (document.hidden || interactive?.stage.closest("[hidden]")) interactive = null;
+    const playing = comparisonPlaying();
+    if (!playing) comparisonPreviews.forEach(stopPreview);
+    const limit = autoplay && !playing && !document.hidden ? (narrowScreen.matches ? 1 : 3) : 0;
     const wanted = new Set(interactive ? [interactive] : []);
     for (const preview of previews) {
       if (wanted.size >= limit) break;
@@ -174,22 +198,18 @@
     const words = copy[language];
     previewToggle.textContent = autoplay ? words.pausePreviews : words.playPreviews;
     previewToggle.setAttribute("aria-label", autoplay ? words.pausePreviewLabel : words.playPreviewLabel);
+    comparePlayback.textContent = playing ? words.stop : words.run;
+    for (const preview of comparisonPreviews) updatePreview(preview, playing, playing);
     for (const preview of previews) {
-      if (wanted.has(preview) && !preview.frame) mountPreview(preview);
       const active = interactive === preview;
-      const loading = preview.frame && !preview.stage.classList.contains("scene-ready");
-      preview.stage.classList.toggle("scene-interactive", active);
+      updatePreview(preview, wanted.has(preview), active);
       preview.button.toggleAttribute("data-active", active);
       preview.button.textContent = active ? words.exitInteraction : words.interact;
       preview.cover.setAttribute("aria-label", preview.button.textContent + " · " + preview.title);
-      if (preview.frame) preview.frame.tabIndex = active && !loading ? 0 : -1;
-      preview.message.hidden = !loading && !preview.failed;
-      if (loading || preview.failed) preview.message.textContent = preview.failed ? words.unavailable : words.loading;
     }
   }
 
   function toggleInteraction(preview) {
-    if (live) showScenes(false);
     preview.failed = false;
     interactive = interactive === preview ? null : preview;
     syncPreviews();
@@ -270,17 +290,18 @@
     get("tray-status").textContent = words.selection(selected.length);
     get("tray-names").textContent = selected.map(id => worksById.get(id).label).join(" / ");
     get("tray-open").hidden = selected.length < 2;
-    get("play-comparison").textContent = live ? words.stop : words.run;
   }
 
   function renderComparison() {
+    comparisonPreviews.forEach(stopPreview);
+    comparisonPreviews = [];
+    comparisonOverride = null;
     const full = selected.length === 2;
     get("compare-empty").hidden = full;
-    get("compare-pair").hidden = !full;
+    comparePair.hidden = !full;
     get("share-field").hidden = true;
     get("share-status").textContent = "";
     compareGrid.replaceChildren();
-    live = false;
     if (full) {
       for (const id of selected) {
         const work = worksById.get(id);
@@ -291,29 +312,17 @@
         panel.querySelector(".panel-effort").textContent = work.effort || copy[language].unknown;
         panel.querySelector(".panel-date").textContent = work.addedOn || copy[language].unknown;
         panel.querySelector(".panel-open").href = work.path;
+        const view = panel.querySelector(".compare-view");
+        const cover = work.preview.cloneNode(true);
+        if (cover.matches("img")) cover.alt = work.title;
+        else english.set(cover, english.get(work.preview));
+        view.append(cover);
+        comparisonPreviews.push(createPreview(view, work.path, work.label + " — " + work.title));
         localize(panel);
         compareGrid.append(panel);
       }
-      showScenes(false);
     }
     updateSelectionControls();
-    syncPreviews();
-  }
-
-  function showScenes(play) {
-    live = play;
-    Array.from(compareGrid.querySelectorAll(".compare-view")).forEach((view, i) => {
-      const work = worksById.get(selected[i]);
-      if (play) {
-        view.replaceChildren(createSceneFrame(work.path, work.label + " — " + work.title));
-      } else {
-        const preview = work.preview.cloneNode(true);
-        if (preview.matches("img")) preview.alt = work.title;
-        else english.set(preview, english.get(work.preview));
-        view.replaceChildren(preview);
-      }
-    });
-    get("play-comparison").textContent = play ? copy[language].stop : copy[language].run;
     syncPreviews();
   }
 
@@ -337,6 +346,8 @@
 
   function jumpToComparison(event) {
     event.preventDefault();
+    interactive = null;
+    syncPreviews();
     if (location.hash !== "#worlds") location.hash = "worlds";
     get("worlds").scrollIntoView();
     get("worlds-title").focus({ preventScroll: true });
@@ -403,10 +414,18 @@
     setSelection(fromUrl(new URL(example.href)));
     jumpToComparison(event);
   });
-  get("play-comparison").addEventListener("click", () => showScenes(!live));
+  comparePlayback.addEventListener("click", () => {
+    comparisonOverride = !comparisonPlaying();
+    if (comparisonOverride) {
+      interactive = null;
+      for (const preview of comparisonPreviews) preview.failed = false;
+    }
+    syncPreviews();
+  });
 
   previewToggle.addEventListener("click", () => {
     autoplay = !autoplay;
+    if (!autoplay && comparisonOverride === true) comparisonOverride = null;
     syncPreviews();
   });
   reducedMotion.addEventListener("change", event => {
@@ -415,6 +434,7 @@
   });
   document.addEventListener("visibilitychange", syncPreviews);
   narrowScreen.addEventListener("change", syncPreviews);
+  comparisonObserver.observe(comparePair);
   for (const preview of previews) {
     viewportObserver.observe(preview.stage);
     preview.button.addEventListener("click", () => toggleInteraction(preview));
