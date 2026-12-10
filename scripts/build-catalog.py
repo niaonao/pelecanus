@@ -29,6 +29,12 @@ def load_catalog():
             raise ValueError(f"Missing preview image for {work_id}: {work['image']}")
         if work.get("addedOn") and date.fromisoformat(work["addedOn"]).isoformat() != work["addedOn"]:
             raise ValueError(f"Invalid inclusion date for {work_id}: {work['addedOn']}")
+        duration = work.get("durationSeconds")
+        if duration is not None and (type(duration) not in (int, float) or not 0 < duration < float("inf")):
+            raise ValueError(f"Invalid execution duration for {work_id}: {duration}")
+        qualifier = work.get("durationQualifier")
+        if qualifier is not None and (duration is None or qualifier not in ("approximate", "atLeast")):
+            raise ValueError(f"Invalid duration qualifier for {work_id}: {qualifier}")
         by_id[work_id] = work
         paths.add(path)
     expected = {path.relative_to(ROOT).as_posix() for path in (ROOT / "html").glob("*.html")}
@@ -50,6 +56,21 @@ def display_name(work):
     return " · ".join(filter(None, (work["model"], work.get("effort"), work.get("tool"))))
 
 
+def duration_label(work, language):
+    duration = work.get("durationSeconds")
+    if duration is None:
+        return ""
+    minutes, seconds = divmod(duration, 60)
+    hours, minutes = divmod(int(minutes), 60)
+    units = ("小时", "分", "秒") if language == "zh" else ("h", "m", "s")
+    parts = [f"{value:g} {unit}" for value, unit in zip((hours, minutes, seconds), units) if value]
+    prefixes = {
+        "approximate": "约 " if language == "zh" else "≈ ",
+        "atLeast": "≥ ",
+    }
+    return prefixes.get(work.get("durationQualifier"), "") + " ".join(parts)
+
+
 def preview(work, eager=False):
     image = work.get("image")
     if image:
@@ -64,7 +85,16 @@ def cards(works):
         model, title = escape(work["model"]), escape(work["title"])
         settings = " · ".join(filter(None, (work.get("effort"), work.get("tool"))))
         date_label = f'<time datetime="{work["addedOn"]}">{work["addedOn"]}</time>' if work.get("addedOn") else ""
-        metadata = " ".join(filter(None, (f'<span>{escape(settings)}</span>' if settings else "", date_label)))
+        duration = duration_label(work, "en")
+        duration_meta = ""
+        if duration:
+            duration_zh = duration_label(work, "zh")
+            duration_meta = (
+                '<span><span data-zh="耗时">Time</span> '
+                f'<span class="work-duration" data-zh="{duration_zh}">{duration}</span></span>'
+            )
+        settings_meta = f'<span>{escape(settings)}</span>' if settings else ""
+        metadata = " ".join(filter(None, (settings_meta, duration_meta, date_label)))
         href = escape(quote(work["path"]))
         result.append(f'''          <li class="work-card" data-id="{work["id"]}" data-family="{escape(work["family"])}" data-tool="{escape(work.get("tool", ""))}" data-effort="{escape(work.get("effort", ""))}">
             <div class="preview-stage">
@@ -147,13 +177,15 @@ def works_markdown(works):
         "# 作品索引",
         f'[可搜索的在线画廊]({SITE}#gallery) · [项目说明](./README.md)',
         f'共 {len(works)} 件作品。日期为作品收录时间。',
+        'Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间。会话耗时按秒取整。≥ 表示只有续跑轮次的耗时可核实。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。',
         " · ".join(f'[{family}](#{family.lower().replace(" ", "-")})' for family in sorted(families, key=str.casefold)),
     ]
     for family in sorted(families, key=str.casefold):
-        lines = [f"## {family}", "", "| 模型 | 运行工具 | 推理档位 | 收录日期 | 作品 |", "| --- | --- | --- | --- | --- |"]
+        lines = [f"## {family}", "", "| 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |", "| --- | --- | --- | --- | --- | --- |"]
         for work in families[family]:
             path = quote(work["path"])
-            columns = [md_text(work.get(field) or "—") for field in ("model", "tool", "effort", "addedOn")]
+            columns = [md_text(work.get(field) or "—") for field in ("model", "tool", "effort")]
+            columns.extend((duration_label(work, "zh"), work.get("addedOn") or "—"))
             columns.append(f'[体验]({SITE + path}) · [HTML](./{path})')
             lines.append("| " + " | ".join(columns) + " |")
         sections.append("\n".join(lines))

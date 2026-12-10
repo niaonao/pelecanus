@@ -18,6 +18,8 @@
       "family": "Claude",
       "title": "鹈鹕骑行记 · 一场海边的悠然骑行",
       "addedOn": "2026-09-11",
+      "durationSeconds": 960,
+      "durationQualifier": "approximate",
       "path": "html/Claude-Sonnet-5.html",
       "image": "img/works/Claude-Sonnet-5.webp"
     },
@@ -27,6 +29,7 @@
       "family": "DeepSeek",
       "title": "鹈鹕骑自行车 · Pelican Cycling",
       "addedOn": "2026-09-11",
+      "durationSeconds": 132,
       "path": "html/DeepSeek-V4.1-Flash.html",
       "image": "img/works/DeepSeek-V4.1-Flash.webp"
     },
@@ -37,7 +40,8 @@
       "title": "落日骑行 · 一只鹈鹕的黄金时刻",
       "addedOn": "2026-09-11",
       "path": "html/GLM-5.3.html",
-      "image": "img/works/GLM-5.3.webp"
+      "image": "img/works/GLM-5.3.webp",
+      "tool": "Codex"
     },
     {
       "id": "glm-5-3-flash",
@@ -45,6 +49,8 @@
       "family": "GLM",
       "title": "海岸骑行 · 鹈鹕先生",
       "addedOn": "2026-09-11",
+      "durationSeconds": 60,
+      "durationQualifier": "approximate",
       "path": "html/GLM-5.3-Flash.html",
       "image": "img/works/GLM-5.3-Flash.webp"
     },
@@ -54,6 +60,7 @@
       "family": "GPT",
       "title": "Three.js · Pelican Riding a Bicycle",
       "addedOn": "2026-09-11",
+      "durationSeconds": 39,
       "path": "html/GPT-5.6-Luna.html",
       "image": "img/works/GPT-5.6-Luna.webp"
     },
@@ -63,6 +70,7 @@
       "family": "GPT",
       "title": "Pelican Cycle Club · Three.js",
       "addedOn": "2026-09-11",
+      "durationSeconds": 1036,
       "path": "html/GPT-5.6-Sol.html",
       "image": "img/works/GPT-5.6-Sol.webp"
     },
@@ -72,6 +80,7 @@
       "family": "GPT",
       "title": "Pelican Coast — 慢一点，也很好",
       "addedOn": "2026-09-11",
+      "durationSeconds": 1274,
       "path": "html/GPT-6-Astra.html",
       "image": "img/works/GPT-6-Astra.webp"
     },
@@ -81,6 +90,7 @@
       "family": "Gemini",
       "title": "3D 鹈鹕骑自行车",
       "addedOn": "2026-09-11",
+      "durationSeconds": 113,
       "path": "html/Gemini-3.1-Pro-Preview.html",
       "image": "img/works/Gemini-3.1-Pro-Preview.webp"
     },
@@ -99,6 +109,7 @@
       "family": "Gemini",
       "title": "3D 鹈鹕骑行奇遇记 — Three.js",
       "addedOn": "2026-09-11",
+      "durationSeconds": 57.5,
       "path": "html/Gemini-3.8-Flash.html",
       "image": "img/works/Gemini-3.8-Flash.webp"
     },
@@ -108,6 +119,8 @@
       "family": "Kimi",
       "title": "鹈鹕环海骑行 · Pelican Seaside Ride",
       "addedOn": "2026-09-11",
+      "durationSeconds": 1080,
+      "durationQualifier": "approximate",
       "path": "html/Kimi-K3.html",
       "image": "img/works/Kimi-K3.webp"
     },
@@ -117,6 +130,7 @@
       "family": "Qwen",
       "title": "鹈鹕骑自行车 · Three.js",
       "addedOn": "2026-09-11",
+      "durationSeconds": 870,
       "path": "html/Qwen-3.8-Max.html",
       "image": "img/works/Qwen-3.8-Max.webp"
     },
@@ -126,6 +140,7 @@
       "family": "GPT",
       "title": "顺风而行 · The Pelican Club",
       "addedOn": "2026-10-15",
+      "durationSeconds": 1148,
       "path": "html/GPT-6.1-Sol.html",
       "image": "img/works/GPT-6.1-Sol.webp"
     },
@@ -162,6 +177,7 @@
       "family": "DeepSeek",
       "title": "Pelican Cruise — A Coastal Ride",
       "addedOn": "2026-10-17",
+      "durationSeconds": 869,
       "path": "html/DeepSeek-V4.1-Flash-1017.html",
       "image": "img/works/DeepSeek-V4.1-Flash-1017.webp"
     },
@@ -181,7 +197,8 @@
       "title": "鹈鹕的海岸骑行 · Pelican Coast",
       "addedOn": "2026-10-24",
       "path": "html/Kimi-K3.1-Pro.html",
-      "image": "img/works/Kimi-K3.1-Pro.webp"
+      "image": "img/works/Kimi-K3.1-Pro.webp",
+      "tool": "Codex"
     },
     {
       "id": "claude-opus-5-5",
@@ -189,6 +206,7 @@
       "family": "Claude",
       "title": "Pelican on a Bicycle",
       "addedOn": "2026-11-02",
+      "durationSeconds": 918,
       "path": "html/Claude-Opus-5.5.html",
       "image": "img/works/Claude-Opus-5.5.webp"
     },
@@ -198,6 +216,7 @@
       "family": "Claude",
       "title": "Pelican à vélo — a procedural Three.js scene",
       "addedOn": "2026-11-11",
+      "durationSeconds": 224,
       "path": "html/Claude-Fable-5.2-ClaudeCode.html",
       "image": "img/works/Claude-Fable-5.2-ClaudeCode.webp",
       "tool": "ClaudeCode"
@@ -208,6 +227,7 @@
       "family": "GPT",
       "title": "Midnight Pelican • Kinetic Atlas",
       "addedOn": "2026-11-18",
+      "durationSeconds": 1413,
       "path": "html/GPT-6.2-Astra-Ultra-Codex.html",
       "image": "img/works/GPT-6.2-Astra-Ultra-Codex.webp",
       "tool": "Codex",
@@ -219,6 +239,7 @@
       "family": "GPT",
       "title": "Pelican en vélo — The Coastal Ride",
       "addedOn": "2026-11-18",
+      "durationSeconds": 1091,
       "path": "html/GPT-6.2-Sol-Ultra-Codex.html",
       "image": "img/works/GPT-6.2-Sol-Ultra-Codex.webp",
       "tool": "Codex",
@@ -230,6 +251,7 @@
       "family": "Gemini",
       "title": "Coastal Cruiser — Procedural 3D Pelican on a Bicycle",
       "addedOn": "2026-11-30",
+      "durationSeconds": 1878,
       "path": "html/Gemini-4-Carbon-High-Antigravity.html",
       "image": "img/works/Gemini-4-Carbon-High-Antigravity.webp",
       "tool": "Antigravity",
@@ -241,6 +263,7 @@
       "family": "Gemini",
       "title": "Pelican on a Bicycle — Procedural 3D Coastal Ride",
       "addedOn": "2026-11-30",
+      "durationSeconds": 1042,
       "path": "html/Gemini-4-Hydrogen-Extra-High-Antigravity.html",
       "image": "img/works/Gemini-4-Hydrogen-Extra-High-Antigravity.webp",
       "tool": "Antigravity",
@@ -252,6 +275,7 @@
       "family": "Gemini",
       "title": "Coastal Pelican Cruiser — Procedural 3D Three.js Scene",
       "addedOn": "2026-11-30",
+      "durationSeconds": 659,
       "path": "html/Gemini-4-Neon-Extra-High-Antigravity.html",
       "image": "img/works/Gemini-4-Neon-Extra-High-Antigravity.webp",
       "tool": "Antigravity",
@@ -263,6 +287,7 @@
       "family": "MiniMax",
       "title": "鹈鹕骑车记 · Pelican Pedal",
       "addedOn": "2026-12-07",
+      "durationSeconds": 844,
       "path": "html/MiniMax-M3-Codex.html",
       "image": "img/works/MiniMax-M3-Codex.webp",
       "tool": "Codex"
@@ -274,6 +299,8 @@
       "family": "MiniMax",
       "title": "鹈鹕骑行记 · Pelican on a Bicycle",
       "addedOn": "2026-12-07",
+      "durationSeconds": 9049,
+      "durationQualifier": "atLeast",
       "path": "html/MiniMax-M4-Max-Codex.html",
       "image": "img/works/MiniMax-M4-Max-Codex.webp",
       "tool": "Codex"

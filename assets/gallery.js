@@ -62,10 +62,12 @@
     const path = card.querySelector(".work-open").getAttribute("href");
     const preview = card.querySelector(".work-cover").firstElementChild;
     const addedOn = card.querySelector("time")?.dateTime || "";
+    const duration = card.querySelector(".work-duration");
+    const durationLabels = { en: duration?.textContent || "", zh: duration?.dataset.zh || "" };
     const button = card.querySelector(".add-work");
     const label = [model, effort, tool].filter(Boolean).join(" · ");
     const terms = normalize([model, title, family, tool, effort].join(" "));
-    return { id, family, tool, effort, model, title, path, preview, addedOn, card, button, label, terms };
+    return { id, family, tool, effort, model, title, path, preview, addedOn, durationLabels, card, button, label, terms };
   });
   const worksById = new Map(works.map(work => [work.id, work]));
 
@@ -310,6 +312,9 @@
         panel.querySelector(".panel-title").textContent = work.title;
         panel.querySelector(".panel-tool").textContent = work.tool || copy[language].unknown;
         panel.querySelector(".panel-effort").textContent = work.effort || copy[language].unknown;
+        const duration = panel.querySelector(".panel-duration");
+        duration.textContent = work.durationLabels.en;
+        duration.dataset.zh = work.durationLabels.zh;
         panel.querySelector(".panel-date").textContent = work.addedOn || copy[language].unknown;
         panel.querySelector(".panel-open").href = work.path;
         const view = panel.querySelector(".compare-view");
