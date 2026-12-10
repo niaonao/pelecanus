@@ -34,9 +34,9 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 
 ## 测评趣图
 
-[看精选趣图](https://niaonao.github.io/pelecanus/#moments) · [浏览社区分享](https://github.com/niaonao/pelecanus/discussions/categories/show-and-tell) · [提交趣图](https://github.com/niaonao/pelecanus/discussions/new?category=show-and-tell)
+[看精选趣图](https://niaonao.github.io/pelecanus/#moments) · [浏览社区分享](https://github.com/niaonao/pelecanus/discussions/categories/%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF) · [提交测评趣图](https://github.com/niaonao/pelecanus/discussions/new?category=%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF)
 
-登录 GitHub 后，上传截图或短录屏，附上原作品链接和一句话描述。需要特定视角或操作时，请附上复现步骤。发帖后可以在「浏览社区分享」里看到，维护者会挑选部分帖子收录到首页。收录时添加封面、标题、模型、标签、原作品链接和 Discussions 原帖链接，读者可以回到原帖回复。
+登录 GitHub 后，上传截图、GIF 或短录屏，并用一句话描述。有原作品链接也欢迎附上。需要特定视角或操作时，请附上复现步骤。发帖后可以在「浏览社区分享」里看到，维护者会挑选部分帖子收录到首页。收录时添加封面、标题、模型、标签、原作品链接和 Discussions 原帖链接，读者可以回到原帖回复。
 
 ## 实验提示词
 
