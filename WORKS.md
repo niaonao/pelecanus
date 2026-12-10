@@ -67,7 +67,7 @@
 
 | 模型 | 运行工具 | 推理档位 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- |
-| MiniMax M4t | Qoder | — | 2026-12-10 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M4t-Qoder.html) · [HTML](./html/MiniMax-M4t-Qoder.html) |
+| MiniMax M4 | Qoder | — | 2026-12-10 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html) · [HTML](./html/MiniMax-M4-Qoder.html) |
 | MiniMax M3 | Codex | — | 2026-12-07 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html) · [HTML](./html/MiniMax-M3-Codex.html) |
 | MiniMax M4 | Codex | Max | 2026-12-07 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html) · [HTML](./html/MiniMax-M4-Max-Codex.html) |
 
