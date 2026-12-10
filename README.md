@@ -17,7 +17,7 @@
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-10** · [Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
+- **2026-12-10** · [MiniMax M4 · Qoder](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html)、[Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
 - **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 · Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
 - **2026-11-30** · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Hydrogen · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html)
 <!-- /CATALOG:LATEST -->

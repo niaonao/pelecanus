@@ -2,7 +2,7 @@
 
 [可搜索的在线画廊](https://niaonao.github.io/pelecanus/#gallery) · [项目说明](./README.md)
 
-共 29 件作品。日期为作品收录时间。
+共 30 件作品。日期为作品收录时间。
 
 [Claude](#claude) · [DeepSeek](#deepseek) · [Gemini](#gemini) · [GLM](#glm) · [GPT](#gpt) · [Hy](#hy) · [Kimi](#kimi) · [MiniMax](#minimax) · [Muse](#muse) · [Qwen](#qwen) · [Space Bunny](#space-bunny) · [Step](#step)
 
@@ -67,6 +67,7 @@
 
 | 模型 | 运行工具 | 推理档位 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- |
+| MiniMax M4 | Qoder | — | 2026-12-10 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html) · [HTML](./html/MiniMax-M4-Qoder.html) |
 | MiniMax M3 | Codex | — | 2026-12-07 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html) · [HTML](./html/MiniMax-M3-Codex.html) |
 | MiniMax M4 | Codex | Max | 2026-12-07 | [体验](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html) · [HTML](./html/MiniMax-M4-Max-Codex.html) |
 
