@@ -277,6 +277,16 @@
       "path": "html/MiniMax-M4-Max-Codex.html",
       "image": "img/works/MiniMax-M4-Max-Codex.webp",
       "tool": "Codex"
+    },
+    {
+      "id": "minimax-m4t-qoder",
+      "model": "MiniMax M4t",
+      "family": "MiniMax",
+      "title": "鹈鹕骑自行车 · Three.js",
+      "addedOn": "2026-12-10",
+      "path": "html/MiniMax-M4t-Qoder.html",
+      "image": "img/works/MiniMax-M4t-Qoder.webp",
+      "tool": "Qoder"
     }
   ]
 }
