@@ -287,6 +287,15 @@
       "path": "html/MiniMax-M4-Qoder.html",
       "image": "img/works/MiniMax-M4-Qoder.webp",
       "tool": "Qoder"
+    },
+    {
+      "id": "qwen4-35b-a3b-gsq-rco-iq3-s",
+      "model": "Qwen4-35B-A3B · GSQ-RCO-IQ3_S",
+      "family": "Qwen",
+      "title": "鹈鹕骑自行车 · Three.js 程序化 3D",
+      "addedOn": "2026-12-10",
+      "path": "html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html",
+      "image": "img/works/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.webp"
     }
   ]
 }
