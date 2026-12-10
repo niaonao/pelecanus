@@ -1,6 +1,8 @@
 # Pelecanus
 
-**同一个提示词，不同的 3D 世界。** Pelecanus 收录不同模型用 Three.js 生成的「鹈鹕骑自行车」。打开作品即可探索各自的场景、骑行动画和交互。
+## 关于项目
+
+Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型从同一个提示词出发，用 Three.js 创作“一只正在骑自行车的鹈鹕”。打开作品，可以比较各个场景的视觉风格、运动节奏和交互方式。
 
 [浏览在线画廊](https://niaonao.github.io/pelecanus/#gallery) · [并排对照](https://niaonao.github.io/pelecanus/#worlds) · [完整作品与源码索引](./WORKS.md)
 
@@ -23,6 +25,12 @@
 <!-- /CATALOG:LATEST -->
 
 [在作品索引中查看全部收录日期](./WORKS.md)
+
+## 模型实测投稿
+
+[浏览模型实测投稿](https://github.com/niaonao/pelecanus/discussions/categories/%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF) · [提交实测作品](https://github.com/niaonao/pelecanus/discussions/new?category=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF)
+
+使用项目原提示词生成作品。登录 GitHub 后，上传可运行的 HTML 并注明模型版本。运行工具和思考等级等设置有记录就填写，缺失可留空。
 
 ## 测评趣图
 
