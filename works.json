@@ -335,6 +335,17 @@
       "addedOn": "2026-12-10",
       "path": "html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html",
       "image": "img/works/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.webp"
+    },
+    {
+      "id": "gpt-6-3-astra-max",
+      "model": "GPT-6.3-Astra",
+      "family": "GPT",
+      "title": "Pelican Ride",
+      "addedOn": "2026-12-12",
+      "effort": "Max",
+      "durationSeconds": 1541,
+      "path": "html/GPT-6.3-Astra-Max.html",
+      "image": "img/works/GPT-6.3-Astra-Max.webp"
     }
   ]
 }
