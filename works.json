@@ -342,6 +342,7 @@
       "family": "GPT",
       "title": "Pelican Ride",
       "addedOn": "2026-12-12",
+      "tool": "Codex",
       "effort": "Max",
       "durationSeconds": 1541,
       "path": "html/GPT-6.3-Astra-Max.html",
