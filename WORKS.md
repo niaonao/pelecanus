@@ -46,7 +46,7 @@ Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗�
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
 | GPT-6.3-Astra | Codex | Ultra | 24 分 39 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.3-Astra-Ultra-Codex.html) |
-| GPT-6.3-Astra | — | Max | 25 分 41 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html) · [HTML](./html/GPT-6.3-Astra-Max.html) |
+| GPT-6.3-Astra | Codex | Max | 25 分 41 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html) · [HTML](./html/GPT-6.3-Astra-Max.html) |
 | GPT-6.2-Astra | Codex | Ultra | 23 分 33 秒 | 2026-11-18 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.2-Astra-Ultra-Codex.html) |
 | GPT-6.2-Sol | Codex | Ultra | 18 分 11 秒 | 2026-11-18 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html) · [HTML](./html/GPT-6.2-Sol-Ultra-Codex.html) |
 | GPT-6.1 Sol | — | — | 19 分 8 秒 | 2026-10-15 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.1-Sol.html) · [HTML](./html/GPT-6.1-Sol.html) |

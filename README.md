@@ -19,7 +19,7 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html)
+- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html)
 - **2026-12-10** · [MiniMax M4 · Qoder](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html)、[Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
 - **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 · Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
 <!-- /CATALOG:LATEST -->
