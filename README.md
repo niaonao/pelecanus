@@ -19,9 +19,9 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
+- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)
 - **2026-12-10** · [MiniMax M4 · Qoder](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html)、[Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
 - **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 · Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
-- **2026-11-30** · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Hydrogen · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html)
 <!-- /CATALOG:LATEST -->
 
 [在作品索引中查看全部收录日期](./WORKS.md)
@@ -82,13 +82,13 @@ The final output is a complete HTML file that can run directly in modern browser
 - 视频演示：[Bilibili](https://www.bilibili.com/video/BV11GYv6oEJG/)
 
 <details>
-<summary>AA 智能榜单快照（2026-12-06）</summary>
+<summary>AA 智能榜单快照（2026-12-11）</summary>
 
-下图是 Artificial Analysis Intelligence Index 在 2026-12-06 的快照，供比较模型时参考。点击图片可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
+以下是 Artificial Analysis 在 2026-12-11 的智能指数和单任务成本对照快照。点击第一张图可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
 
-[![Artificial Analysis Intelligence Index（2026-12-06）](img/Artificial%20Analysis%20Intelligence%20Index%20%286%20Dec%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
+[![Artificial Analysis Intelligence Index（2026-12-11）](img/Artificial%20Analysis%20Intelligence%20Index%20%2811%20Dec%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
 
-![Artificial Analysis 智能指数与单任务成本（2026-12-06）](img/Intelligence%20Index%20vs-%20Cost%20per%20Task%20%286%20Dec%20%2726%29.png)
+![Artificial Analysis 智能指数与单任务成本（2026-12-11）](img/Intelligence%20Index%20vs-%20Cost%20per%20Task%20%2811%20Dec%20%2726%29.png)
 
 </details>
 

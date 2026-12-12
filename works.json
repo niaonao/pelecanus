@@ -13,6 +13,18 @@
   ],
   "works": [
     {
+      "id": "gpt-6-3-astra-ultra-codex",
+      "model": "GPT-6.3-Astra",
+      "family": "GPT",
+      "title": "Pelican Bay · A Seaside Ride",
+      "addedOn": "2026-12-12",
+      "tool": "Codex",
+      "effort": "Ultra",
+      "durationSeconds": 1479,
+      "path": "html/GPT-6.3-Astra-Ultra-Codex.html",
+      "image": "img/works/GPT-6.3-Astra-Ultra-Codex.webp"
+    },
+    {
       "id": "claude-sonnet-5",
       "model": "Claude Sonnet 5",
       "family": "Claude",
