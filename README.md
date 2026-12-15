@@ -2,11 +2,17 @@
 
 ## 关于项目
 
-Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型从同一个提示词出发，用 Three.js 创作“一只正在骑自行车的鹈鹕”。打开作品，可以比较各个场景的视觉风格、运动节奏和交互方式。
+Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型从同一个提示词出发，用 Three.js 创作“一只正在骑自行车的鹈鹕”。打开作品，可以比较各个场景的视觉风格、运动节奏和交互方式。
 
-[浏览在线画廊](https://niaonao.github.io/pelecanus/#gallery) · [并排对照](https://niaonao.github.io/pelecanus/#worlds) · [完整作品与源码索引](./WORKS.md)
+目前画廊以「鹈鹕骑行 3D」为主，持续收录新作品。新系列「鹈鹕世界」从《鹈鹕邮差》起步，让观众在故事中随时接过车把。
 
-## 精选作品
+[完整作品与源码索引](./WORKS.md) · [提示词](#提示词) · [参考与演示](#参考与演示)
+
+## 鹈鹕骑行 3D
+
+[浏览骑行画廊](https://niaonao.github.io/pelecanus/#gallery) · [并排对照](https://niaonao.github.io/pelecanus/#worlds)
+
+### 精选作品
 
 <!-- CATALOG:FEATURED -->
 **Claude Opus 5.5 · Pelican on a Bicycle**
@@ -16,21 +22,29 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 [![Claude Opus 5.5 的 3D 场景实录](./img/opus5.5.gif)](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html)
 <!-- /CATALOG:FEATURED -->
 
+## 鹈鹕世界
+
+### 鹈鹕邮差
+
+一只鹈鹕，骑着自行车，去给海上的一条街送信。[浏览邮差画廊](https://niaonao.github.io/pelecanus/world/pelican-postman/)
+
+[![GPT-6.3 Astra Ultra 的《鹈鹕邮差》实录，邮差骑过街道，在吊桥前停下](./world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.gif)](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
+
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-14** · [DeepSeek V4.1 Flash 1214 · Max · Codex](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html)
-- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max-Codex.html)
-- **2026-12-10** · [MiniMax M4 · Qoder](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html)、[Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
+- **2026-12-15** · 鹈鹕世界 · 鹈鹕邮差 · [GPT-6.3 Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
+- **2026-12-14** · 鹈鹕骑行 3D · [DeepSeek V4.1 Flash 1214 · Max · Codex](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html)
+- **2026-12-12** · 鹈鹕骑行 3D · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max-Codex.html)
 <!-- /CATALOG:LATEST -->
 
-[在作品索引中查看全部收录日期](./WORKS.md)
+[查看全部作品与源码](./WORKS.md)
 
 ## 模型实测投稿
 
 [浏览模型实测投稿](https://github.com/niaonao/pelecanus/discussions/categories/%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF) · [提交实测作品](https://github.com/niaonao/pelecanus/discussions/new?category=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF)
 
-使用项目原提示词生成作品。登录 GitHub 后，上传可运行的 HTML 并注明模型版本。运行工具和思考等级等设置有记录就填写，缺失可留空。
+使用对应题目的提示词生成作品。登录 GitHub 后，上传可运行的 HTML，注明题目、提示词语言、模型版本。运行工具、思考档位、耗时和续跑情况有记录就填写。欢迎附上改变故事走向的操作和截图。
 
 ## 测评趣图
 
@@ -38,10 +52,16 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 
 登录 GitHub 后，上传截图、GIF 或短录屏，并用一句话描述。有原作品链接也欢迎附上。需要特定视角或操作时，请附上复现步骤。发帖后可以在「浏览社区分享」里看到，维护者会挑选部分帖子收录到首页。收录时添加封面、标题、模型、标签、原作品链接和 Discussions 原帖链接，读者可以回到原帖回复。
 
-## 实验提示词
+## 本地体验
+
+下载或克隆仓库，用现代浏览器打开 [index.html](./index.html)。部分作品通过 CDN 加载 Three.js，需要联网。
+
+## 提示词
+
+### 鹈鹕骑行 3D 提示词
 
 <details>
-<summary>查看原始提示词</summary>
+<summary>中文提示词</summary>
 
 ```text
 使用 Three.js 创建一个精致、可交互的 3D 网页场景：一只鹈鹕正在骑自行车。
@@ -53,12 +73,10 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 最终输出一个可以直接在现代浏览器中运行的完整 HTML 文件。
 ```
 
-灵感来源见 [Artificial Analysis 的鹈鹕骑自行车 SVG 挑战](https://artificialanalysis.ai/microevals/generate-an-svg-of-a-pelican-riding-a-bicycle-1777416860523)。
-
 </details>
 
 <details>
-<summary>查看英文版提示词</summary>
+<summary>英文提示词</summary>
 
 ```text
 Create a sophisticated, interactive 3D web scene using Three.js: a pelican riding a bicycle.
@@ -72,14 +90,15 @@ The final output is a complete HTML file that can run directly in modern browser
 
 </details>
 
-## 本地体验
+### 鹈鹕世界 · 鹈鹕邮差
 
-下载或克隆仓库后，用现代浏览器直接打开根目录的 `index.html`。也可以打开 `html/` 中任一作品。交互场景需要 WebGL，部分作品通过 CDN 加载 Three.js，需要联网。
+[中文提示词](./world/pelican-postman/prompt.zh.md) · [英文提示词](./world/pelican-postman/prompt.en.md)
 
 ## 参考与演示
 
-- 项目说明：[CSDN 博客](https://blog.csdn.net/niaonao/article/details/165008168) · [掘金文章](https://juejin.cn/post/7684937171811221513)
-- 视频演示：[Bilibili](https://www.bilibili.com/video/BV11GYv6oEJG/)
+- **鹈鹕骑行 3D** · [CSDN 博客](https://blog.csdn.net/niaonao/article/details/165008168) · [掘金文章](https://juejin.cn/post/7684937171811221513) · [Bilibili 视频](https://www.bilibili.com/video/BV11GYv6oEJG/)
+- **鹈鹕世界 · 鹈鹕邮差** · [Bilibili 视频](https://www.bilibili.com/video/BV1U6UFzREmS/)
+- 灵感来源见 [Artificial Analysis 的鹈鹕骑自行车 SVG 挑战](https://artificialanalysis.ai/microevals/generate-an-svg-of-a-pelican-riding-a-bicycle-1777416860523)。
 
 <details>
 <summary>AA 智能榜单快照（2026-12-11）</summary>

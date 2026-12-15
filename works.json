@@ -13,6 +13,24 @@
   ],
   "works": [
     {
+      "id": "pelican-postman-gpt-6-3-astra-ultra-codex",
+      "challenge": "pelican-postman",
+      "title": "鹈鹕邮差",
+      "model": "GPT-6.3 Astra",
+      "family": "GPT",
+      "tool": "Codex",
+      "effort": "Ultra",
+      "testedOn": "2026-12-14",
+      "addedOn": "2026-12-15",
+      "prompt": "en",
+      "path": "world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html",
+      "image": "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.jpg",
+      "stills": [
+        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-ride.jpg",
+        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-late.jpg"
+      ]
+    },
+    {
       "id": "deepseek-v4-1-flash-1214",
       "model": "DeepSeek V4.1 Flash 1214",
       "family": "DeepSeek",

@@ -2,7 +2,6 @@ import argparse
 from collections import defaultdict
 from datetime import date
 from html import escape
-from itertools import groupby, islice
 import json
 from pathlib import Path
 import re
@@ -16,19 +15,31 @@ SITE = "https://niaonao.github.io/pelecanus/"
 def load_catalog():
     catalog = json.loads((ROOT / "works.json").read_text(encoding="utf-8"))
     works = sorted(catalog["works"], key=lambda work: work["model"].casefold())
-    works.sort(key=lambda work: work.get("addedOn") or "", reverse=True)
+    works.sort(key=lambda work: work.get("addedOn") or work.get("testedOn") or "", reverse=True)
     by_id = {}
     paths = set()
     for work in works:
         work_id, path = work["id"], work["path"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", work_id) or work_id in by_id:
             raise ValueError(f"Invalid or duplicate work ID: {work_id}")
-        if not re.fullmatch(r"html/[^/]+\.html", path) or path in paths or not (ROOT / path).is_file():
+        prefix, images = "", "img/works/"
+        if "challenge" in work:
+            challenge = work["challenge"]
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", challenge):
+                raise ValueError(f"Invalid challenge: {challenge}")
+            prefix = f"world/{challenge}/"
+            images = prefix + "img/"
+            prompt = work["prompt"]
+            if not re.fullmatch(r"[a-z]+", prompt) or not (ROOT / prefix / f"prompt.{prompt}.md").is_file():
+                raise ValueError(f"Invalid or missing prompt for {work_id}: {prompt}")
+        if not re.fullmatch(prefix + r"html/[^/]+\.html", path) or path in paths or not (ROOT / path).is_file():
             raise ValueError(f"Missing, invalid or duplicate work path: {path}")
-        if work.get("image") and (not work["image"].startswith("img/works/") or not (ROOT / work["image"]).is_file()):
-            raise ValueError(f"Missing preview image for {work_id}: {work['image']}")
-        if work.get("addedOn") and date.fromisoformat(work["addedOn"]).isoformat() != work["addedOn"]:
-            raise ValueError(f"Invalid inclusion date for {work_id}: {work['addedOn']}")
+        for image in filter(None, [work.get("image"), *work.get("stills", [])]):
+            if not image.startswith(images) or not (ROOT / image).is_file():
+                raise ValueError(f"Missing preview image for {work_id}: {image}")
+        for key in ("addedOn", "testedOn"):
+            if work.get(key) and date.fromisoformat(work[key]).isoformat() != work[key]:
+                raise ValueError(f"Invalid {key} for {work_id}: {work[key]}")
         duration = work.get("durationSeconds")
         if duration is not None and (type(duration) not in (int, float) or not 0 < duration < float("inf")):
             raise ValueError(f"Invalid execution duration for {work_id}: {duration}")
@@ -38,18 +49,21 @@ def load_catalog():
         by_id[work_id] = work
         paths.add(path)
     expected = {path.relative_to(ROOT).as_posix() for path in (ROOT / "html").glob("*.html")}
+    expected.update(path.relative_to(ROOT).as_posix() for path in ROOT.glob("world/*/html/*.html"))
     if paths != expected:
         raise ValueError(f"Unlisted HTML works: {', '.join(sorted(expected - paths))}")
     featured = by_id[catalog["featured"]["id"]]
-    if not featured.get("image"):
-        raise ValueError("The featured work needs a preview image.")
+    if "challenge" in featured or not featured.get("image"):
+        raise ValueError("The featured cycling work needs a preview image.")
     demo = catalog["featured"].get("demo")
     if demo and not (ROOT / demo).is_file():
         raise ValueError(f"Missing featured demo: {demo}")
     a, b = catalog["example"]
-    if a == b or a not in by_id or b not in by_id:
-        raise ValueError("The example comparison needs two distinct works.")
-    return catalog, works, featured
+    cycling = [work for work in works if "challenge" not in work]
+    world = [work for work in works if "challenge" in work]
+    if a == b or by_id.get(a) not in cycling or by_id.get(b) not in cycling:
+        raise ValueError("The example comparison needs two distinct cycling works.")
+    return catalog, cycling, featured, world
 
 
 def display_name(work):
@@ -71,11 +85,10 @@ def duration_label(work, language):
     return prefixes.get(work.get("durationQualifier"), "") + " ".join(parts)
 
 
-def preview(work, eager=False):
+def preview(work):
     image = work.get("image")
     if image:
-        loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        return f'<img src="{escape(quote(image))}" alt="" width="1200" height="675" {loading} decoding="async">'
+        return f'<img src="{escape(quote(image))}" alt="" width="1200" height="675" loading="lazy" decoding="async">'
     return '<span class="preview-empty" data-zh="暂无预览">Preview unavailable</span>'
 
 
@@ -124,11 +137,11 @@ def html_sections(catalog, works, featured):
     return {
         "FEATURED": f'''        <figure class="featured">
           <div class="preview-stage">
-            <a class="featured-cover" href="{href}" target="_blank" rel="noopener" aria-label="{model} — {title}">{preview(featured, eager=True)}</a>
+            <a class="featured-cover" href="{href}" target="_blank" rel="noopener" aria-label="{model} — {title}">{preview(featured)}</a>
           </div>
           <figcaption class="featured-caption">
             <div>
-              <p class="label" data-zh="精选作品">Featured work</p>
+              <p class="label" data-zh="骑行 3D 精选">Featured · 3D cycling</p>
               <p class="featured-title">{model} <span>· {title}</span></p>
               <p class="featured-note" data-zh="{escape(description["zh"])}">{escape(description["en"])}</p>
             </div>
@@ -149,15 +162,18 @@ def md_text(value):
     return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("|", "\\|")
 
 
-def readme_sections(catalog, works, featured):
+def readme_sections(catalog, featured):
     settings = catalog["featured"]
     href = SITE + quote(featured["path"])
-    dated_works = (work for work in works if work.get("addedOn"))
-    batches = groupby(dated_works, key=lambda work: work["addedOn"])
+    batches = defaultdict(lambda: defaultdict(list))
+    for work in catalog["works"]:
+        if work.get("addedOn"):
+            topic = f'鹈鹕世界 · {md_text(work["title"])}' if "challenge" in work else "鹈鹕骑行 3D"
+            batches[work["addedOn"]][topic].append(f'[{md_text(display_name(work))}]({SITE + quote(work["path"])})')
     lines = []
-    for added_on, batch in islice(batches, 3):
-        links = "、".join(f'[{md_text(display_name(work))}]({SITE + quote(work["path"])})' for work in batch)
-        lines.append(f"- **{added_on}** · {links}")
+    for added_on in sorted(batches, reverse=True)[:3]:
+        for topic, links in batches[added_on].items():
+            lines.append(f"- **{added_on}** · {topic} · {'、'.join(links)}")
     media = settings.get("demo") or featured["image"]
     featured_lines = [
         f'**{md_text(featured["model"])} · {md_text(featured["title"])}**',
@@ -169,19 +185,76 @@ def readme_sections(catalog, works, featured):
     return {"FEATURED": "\n".join(featured_lines), "LATEST": "\n".join(lines)}
 
 
-def works_markdown(works):
+def world_card(work):
+    prefix = f'world/{work["challenge"]}/'
+    href = quote(work["path"].removeprefix(prefix))
+    images = [quote(image.removeprefix(prefix)) for image in work.get("stills", [])]
+    if work.get("image"):
+        images.insert(1, quote(work["image"].removeprefix(prefix)))
+    cover = f'<img src="{images[0]}" alt="" width="1440" height="810">' if images else preview(work)
+    thumbs = ""
+    if len(images) > 1:
+        buttons = [
+            f'<button type="button" aria-pressed="{str(i == 1).lower()}" aria-label="{i} / {len(images)}"><img src="{src}" alt=""></button>'
+            for i, src in enumerate(images, 1)
+        ]
+        thumbs = '<div class="stills js-only">' + "".join(buttons) + "</div>"
+    info = " · ".join(filter(None, [work.get("effort"), work.get("tool"), work["prompt"].upper()]))
+    day = work.get("testedOn") or ""
+    return f'''    <article class="postcard" id="{work["id"]}">
+      <div class="scene">
+        <a href="{href}" aria-label="{escape(display_name(work))}">{cover}</a>
+      </div>
+      <div class="postcard-info">
+        <div>
+          <time class="label">{day}</time>
+          <h2>{escape(work["model"])}</h2>
+          <p class="settings">{escape(info)}</p>
+        </div>
+        {thumbs}
+        <div class="world-actions">
+          <a class="primary" href="{href}" target="_blank" rel="noopener" data-zh="打开作品 ↗">Open work ↗</a>
+          <button class="secondary js-only" type="button" aria-pressed="false">
+            <span data-zh="在此交互">Interact here</span>
+            <span hidden data-zh="退出交互">Exit interaction</span>
+          </button>
+        </div>
+      </div>
+    </article>'''
+
+
+def world_table(world):
+    lines = ["| 题目 | 模型与设置 | 投测日期 | 提示词 | 作品 |", "| --- | --- | --- | --- | --- |"]
+    for work in world:
+        path = quote(work["path"])
+        language = work["prompt"]
+        prompt = f'./world/{work["challenge"]}/prompt.{language}.md'
+        columns = [
+            md_text(work["title"]), md_text(display_name(work)), work.get("testedOn") or "—",
+            f"[{language.upper()}]({prompt})",
+            f"[体验]({SITE + path}) · [HTML](./{path})",
+        ]
+        lines.append("| " + " | ".join(columns) + " |")
+    return "\n".join(lines)
+
+
+def works_markdown(works, world):
     families = defaultdict(list)
     for work in works:
         families[work["family"]].append(work)
     sections = [
-        "# 作品索引",
-        f'[可搜索的在线画廊]({SITE}#gallery) · [项目说明](./README.md)',
-        f'共 {len(works)} 件作品。日期为作品收录时间。',
+        "# Pelecanus 作品索引",
+        f'[项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊]({SITE})',
+        f'共 {len(works) + len(world)} 件作品，鹈鹕世界 {len(world)} 件，鹈鹕骑行 3D {len(works)} 件。',
+        "## 鹈鹕世界",
+        world_table(world),
+        "## 鹈鹕骑行 3D",
+        f'[浏览骑行画廊]({SITE}#gallery) · [并排对照]({SITE}#worlds)',
         'Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间。会话耗时按秒取整。≥ 表示只有续跑轮次的耗时可核实。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。',
         " · ".join(f'[{family}](#{family.lower().replace(" ", "-")})' for family in sorted(families, key=str.casefold)),
     ]
     for family in sorted(families, key=str.casefold):
-        lines = [f"## {family}", "", "| 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |", "| --- | --- | --- | --- | --- | --- |"]
+        lines = [f"### {family}", "", "| 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |", "| --- | --- | --- | --- | --- | --- |"]
         for work in families[family]:
             path = quote(work["path"])
             columns = [md_text(work.get(field) or "—") for field in ("model", "tool", "effort")]
@@ -205,22 +278,26 @@ def main():
     parser = argparse.ArgumentParser(description="Generate the Pelecanus gallery and GitHub works index.")
     parser.add_argument("--check", action="store_true", help="Check whether the catalog outputs are current.")
     args = parser.parse_args()
-    catalog, works, featured = load_catalog()
+    catalog, works, featured, world = load_catalog()
+    counts = f"{len(world)} world, {len(works)} cycling"
     readme, index, archive = (ROOT / name for name in ("README.md", "index.html", "WORKS.md"))
     outputs = {
-        readme: fill_sections(readme.read_text(encoding="utf-8"), readme_sections(catalog, works, featured)),
+        readme: fill_sections(readme.read_text(encoding="utf-8"), readme_sections(catalog, featured)),
         index: fill_sections(index.read_text(encoding="utf-8"), html_sections(catalog, works, featured)),
-        archive: works_markdown(works),
+        archive: works_markdown(works, world),
     }
+    for gallery in ROOT.glob("world/*/index.html"):
+        cards = [world_card(work) for work in world if work["challenge"] == gallery.parent.name]
+        outputs[gallery] = fill_sections(gallery.read_text(encoding="utf-8"), {"WORLD": "\n".join(cards)})
     stale = [path for path, output in outputs.items() if not path.exists() or path.read_text(encoding="utf-8") != output]
     if args.check:
         if stale:
             parser.exit(1, f"Regenerate the catalog: {', '.join(path.name for path in stale)}\n")
-        print(f"Catalog is current ({len(works)} works).")
+        print(f"Catalog is current ({counts}).")
         return
     for path in stale:
         path.write_text(outputs[path], encoding="utf-8", newline="\n")
-    print(f"Catalog generated ({len(works)} works).")
+    print(f"Catalog generated ({counts}).")
 
 
 if __name__ == "__main__":

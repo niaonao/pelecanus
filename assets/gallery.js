@@ -22,8 +22,8 @@
 
   const copy = {
     en: {
-      title: "Pelecanus — One Prompt, Different 3D Worlds",
-      description: "Explore and compare the interactive 3D worlds that AI models create from one shared Three.js prompt.",
+      title: "Pelecanus — Pelican World & 3D Cycling",
+      description: "Take the handlebars in The Pelican Postman or compare AI models on the original 3D cycling challenge.",
       results: (start, end, count) => count ? start + "–" + end + " of " + count + " works" : "0 works",
       page: (current, pages) => "Page " + current + " of " + pages,
       selection: count => count + " / 2 selected",
@@ -36,8 +36,8 @@
       unknown: "Unrecorded", copied: "Link copied", copyHint: "Select and copy the link below."
     },
     zh: {
-      title: "Pelecanus — 一个提示词，不同的 3D 世界",
-      description: "浏览和对照不同模型使用 Three.js 从同一个提示词创作的交互 3D 场景。",
+      title: "Pelecanus — 鹈鹕世界与鹈鹕骑行 3D",
+      description: "在《鹈鹕邮差》中接过车把，改变故事走向。回到鹈鹕骑行 3D 画廊，对照不同模型的作品。",
       results: (start, end, count) => count ? "第 " + start + "–" + end + " 件，共 " + count + " 件" : "0 件作品",
       page: (current, pages) => "第 " + current + " / " + pages + " 页",
       selection: count => "已选 " + count + " / 2 件",

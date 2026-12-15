@@ -1,0 +1,2 @@
+# Keep the exact bytes of submitted HTML, including mixed line endings.
+*/html/*.html -text

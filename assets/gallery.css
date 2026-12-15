@@ -68,7 +68,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .hero-statement em { color: var(--blue); }
 html[lang="zh-CN"] .hero-statement em { font-style: normal; }
 .hero-description { color: var(--muted); max-width: 38ch; margin-top: 17px; }
-.hero .primary { margin-top: 25px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 25px; }
+.hero-copy > .text-link { margin-top: 6px; color: var(--muted); font-size: 14px; }
 .featured { min-width: 0; }
 .featured .preview-stage { --frame-inset: 7px; padding: var(--frame-inset); border: 1px solid var(--line); }
 .featured-cover { display: block; }
@@ -178,7 +179,8 @@ html[lang="zh-CN"] .section h2 { letter-spacing: -.035em; line-height: 1.12; }
 .compare-note { margin-top: 12px; font-size: 14px; }
 
 .about-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 52px; }
-.about-inner p { color: var(--muted); }
+.about-inner h2 { margin-bottom: 18px; }
+.about-inner > div > p { color: var(--muted); }
 .prompt-details { margin: 13px 0 5px; }
 .prompt-details summary { cursor: pointer; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; }
 .prompt-details pre {
@@ -211,7 +213,7 @@ footer.section { padding-block: 20px; }
   .hero-statement { margin-top: 12px; }
   .hero-statement > * { display: inline; }
   .hero-description { margin-top: 10px; }
-  .hero .primary { margin-top: 16px; }
+  .hero-actions { margin-top: 16px; }
   .featured-title span { display: inline; }
   .section { padding-block: 38px 44px; }
   .section-head { margin-bottom: 16px; }
