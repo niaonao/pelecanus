@@ -13,6 +13,17 @@
   ],
   "works": [
     {
+      "id": "deepseek-v4-1-flash-1214",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "family": "DeepSeek",
+      "title": "鹈鹕海岸骑行社 · Pelican Cycling Club",
+      "addedOn": "2026-12-14",
+      "tool": "Codex",
+      "effort": "Max",
+      "path": "html/DeepSeek-V4.1-Flash-1214-Max-Codex.html",
+      "image": "img/works/DeepSeek-V4.1-Flash-1214-Max-Codex.webp"
+    },
+    {
       "id": "gpt-6-3-astra-ultra-codex",
       "model": "GPT-6.3-Astra",
       "family": "GPT",
@@ -32,8 +43,9 @@
       "addedOn": "2026-09-11",
       "durationSeconds": 960,
       "durationQualifier": "approximate",
-      "path": "html/Claude-Sonnet-5.html",
-      "image": "img/works/Claude-Sonnet-5.webp"
+      "path": "html/Claude-Sonnet-5-ClaudeCode.html",
+      "image": "img/works/Claude-Sonnet-5.webp",
+      "tool": "Claude Code"
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -42,8 +54,10 @@
       "title": "鹈鹕骑自行车 · Pelican Cycling",
       "addedOn": "2026-09-11",
       "durationSeconds": 132,
-      "path": "html/DeepSeek-V4.1-Flash.html",
-      "image": "img/works/DeepSeek-V4.1-Flash.webp"
+      "path": "html/DeepSeek-V4.1-Flash-Max-Codex.html",
+      "image": "img/works/DeepSeek-V4.1-Flash.webp",
+      "tool": "Codex",
+      "effort": "Max"
     },
     {
       "id": "glm-5-3",
@@ -73,8 +87,9 @@
       "title": "Three.js · Pelican Riding a Bicycle",
       "addedOn": "2026-09-11",
       "durationSeconds": 39,
-      "path": "html/GPT-5.6-Luna.html",
-      "image": "img/works/GPT-5.6-Luna.webp"
+      "path": "html/GPT-5.6-Luna-Codex.html",
+      "image": "img/works/GPT-5.6-Luna.webp",
+      "tool": "Codex"
     },
     {
       "id": "gpt-5-6-sol",
@@ -83,8 +98,9 @@
       "title": "Pelican Cycle Club · Three.js",
       "addedOn": "2026-09-11",
       "durationSeconds": 1036,
-      "path": "html/GPT-5.6-Sol.html",
-      "image": "img/works/GPT-5.6-Sol.webp"
+      "path": "html/GPT-5.6-Sol-Codex.html",
+      "image": "img/works/GPT-5.6-Sol.webp",
+      "tool": "Codex"
     },
     {
       "id": "gpt-6-astra",
@@ -93,8 +109,10 @@
       "title": "Pelican Coast — 慢一点，也很好",
       "addedOn": "2026-09-11",
       "durationSeconds": 1274,
-      "path": "html/GPT-6-Astra.html",
-      "image": "img/works/GPT-6-Astra.webp"
+      "path": "html/GPT-6-Astra-Ultra-Codex.html",
+      "image": "img/works/GPT-6-Astra.webp",
+      "tool": "Codex",
+      "effort": "Ultra"
     },
     {
       "id": "gemini-3-1-pro-preview",
@@ -133,8 +151,9 @@
       "addedOn": "2026-09-11",
       "durationSeconds": 1080,
       "durationQualifier": "approximate",
-      "path": "html/Kimi-K3.html",
-      "image": "img/works/Kimi-K3.webp"
+      "path": "html/Kimi-K3-Codex.html",
+      "image": "img/works/Kimi-K3.webp",
+      "tool": "Codex"
     },
     {
       "id": "qwen-3-8-max",
@@ -153,8 +172,9 @@
       "title": "顺风而行 · The Pelican Club",
       "addedOn": "2026-10-15",
       "durationSeconds": 1148,
-      "path": "html/GPT-6.1-Sol.html",
-      "image": "img/works/GPT-6.1-Sol.webp"
+      "path": "html/GPT-6.1-Sol-Codex.html",
+      "image": "img/works/GPT-6.1-Sol.webp",
+      "tool": "Codex"
     },
     {
       "id": "hy4-preview",
@@ -190,8 +210,10 @@
       "title": "Pelican Cruise — A Coastal Ride",
       "addedOn": "2026-10-17",
       "durationSeconds": 869,
-      "path": "html/DeepSeek-V4.1-Flash-1017.html",
-      "image": "img/works/DeepSeek-V4.1-Flash-1017.webp"
+      "path": "html/DeepSeek-V4.1-Flash-1017-Max-Codex.html",
+      "image": "img/works/DeepSeek-V4.1-Flash-1017.webp",
+      "tool": "Codex",
+      "effort": "Max"
     },
     {
       "id": "muse-wonder",
@@ -208,7 +230,7 @@
       "family": "Kimi",
       "title": "鹈鹕的海岸骑行 · Pelican Coast",
       "addedOn": "2026-10-24",
-      "path": "html/Kimi-K3.1-Pro.html",
+      "path": "html/Kimi-K3.1-Pro-Codex.html",
       "image": "img/works/Kimi-K3.1-Pro.webp",
       "tool": "Codex"
     },
@@ -219,8 +241,9 @@
       "title": "Pelican on a Bicycle",
       "addedOn": "2026-11-02",
       "durationSeconds": 918,
-      "path": "html/Claude-Opus-5.5.html",
-      "image": "img/works/Claude-Opus-5.5.webp"
+      "path": "html/Claude-Opus-5.5-ClaudeCode.html",
+      "image": "img/works/Claude-Opus-5.5.webp",
+      "tool": "Claude Code"
     },
     {
       "id": "claude-fable-5-2-claudecode",
@@ -345,7 +368,7 @@
       "tool": "Codex",
       "effort": "Max",
       "durationSeconds": 1541,
-      "path": "html/GPT-6.3-Astra-Max.html",
+      "path": "html/GPT-6.3-Astra-Max-Codex.html",
       "image": "img/works/GPT-6.3-Astra-Max.webp"
     }
   ]

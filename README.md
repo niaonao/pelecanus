@@ -11,17 +11,17 @@ Pelecanus 是一个 AI 创意实验和交互式 3D 画廊。不同的大模型�
 <!-- CATALOG:FEATURED -->
 **Claude Opus 5.5 · Pelican on a Bicycle**
 
-鹈鹕沿着秋日公路骑行。[打开交互作品](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5.html)
+鹈鹕沿着秋日公路骑行。[打开交互作品](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html)
 
-[![Claude Opus 5.5 的 3D 场景实录](./img/opus5.5.gif)](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5.html)
+[![Claude Opus 5.5 的 3D 场景实录](./img/opus5.5.gif)](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html)
 <!-- /CATALOG:FEATURED -->
 
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html)
+- **2026-12-14** · [DeepSeek V4.1 Flash 1214 · Max · Codex](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html)
+- **2026-12-12** · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html)、[GPT-6.3-Astra · Max · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max-Codex.html)
 - **2026-12-10** · [MiniMax M4 · Qoder](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Qoder.html)、[Qwen4-35B-A3B · GSQ-RCO-IQ3_S](https://niaonao.github.io/pelecanus/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html)
-- **2026-12-07** · [MiniMax M3 · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M3-Codex.html)、[MiniMax M4 · Max · Codex](https://niaonao.github.io/pelecanus/html/MiniMax-M4-Max-Codex.html)
 <!-- /CATALOG:LATEST -->
 
 [在作品索引中查看全部收录日期](./WORKS.md)

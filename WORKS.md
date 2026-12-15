@@ -2,7 +2,7 @@
 
 [可搜索的在线画廊](https://niaonao.github.io/pelecanus/#gallery) · [项目说明](./README.md)
 
-共 32 件作品。日期为作品收录时间。
+共 33 件作品。日期为作品收录时间。
 
 Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间。会话耗时按秒取整。≥ 表示只有续跑轮次的耗时可核实。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。
 
@@ -13,15 +13,16 @@ Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗�
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
 | Claude Fable 5.2 | ClaudeCode | — | 3 分 44 秒 | 2026-11-11 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2-ClaudeCode.html) · [HTML](./html/Claude-Fable-5.2-ClaudeCode.html) |
-| Claude Opus 5.5 | — | — | 15 分 18 秒 | 2026-11-02 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5.html) · [HTML](./html/Claude-Opus-5.5.html) |
-| Claude Sonnet 5 | — | — | 约 16 分 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.html) · [HTML](./html/Claude-Sonnet-5.html) |
+| Claude Opus 5.5 | Claude Code | — | 15 分 18 秒 | 2026-11-02 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html) · [HTML](./html/Claude-Opus-5.5-ClaudeCode.html) |
+| Claude Sonnet 5 | Claude Code | — | 约 16 分 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5-ClaudeCode.html) · [HTML](./html/Claude-Sonnet-5-ClaudeCode.html) |
 
 ## DeepSeek
 
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
-| DeepSeek V4.1 Flash 1017 | — | — | 14 分 29 秒 | 2026-10-17 | [体验](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1017.html) · [HTML](./html/DeepSeek-V4.1-Flash-1017.html) |
-| DeepSeek V4.1 Flash | — | — | 2 分 12 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash.html) · [HTML](./html/DeepSeek-V4.1-Flash.html) |
+| DeepSeek V4.1 Flash 1214 | Codex | Max |  | 2026-12-14 | [体验](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html) · [HTML](./html/DeepSeek-V4.1-Flash-1214-Max-Codex.html) |
+| DeepSeek V4.1 Flash 1017 | Codex | Max | 14 分 29 秒 | 2026-10-17 | [体验](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1017-Max-Codex.html) · [HTML](./html/DeepSeek-V4.1-Flash-1017-Max-Codex.html) |
+| DeepSeek V4.1 Flash | Codex | Max | 2 分 12 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-Max-Codex.html) · [HTML](./html/DeepSeek-V4.1-Flash-Max-Codex.html) |
 
 ## Gemini
 
@@ -46,13 +47,13 @@ Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗�
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
 | GPT-6.3-Astra | Codex | Ultra | 24 分 39 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.3-Astra-Ultra-Codex.html) |
-| GPT-6.3-Astra | Codex | Max | 25 分 41 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max.html) · [HTML](./html/GPT-6.3-Astra-Max.html) |
+| GPT-6.3-Astra | Codex | Max | 25 分 41 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max-Codex.html) · [HTML](./html/GPT-6.3-Astra-Max-Codex.html) |
 | GPT-6.2-Astra | Codex | Ultra | 23 分 33 秒 | 2026-11-18 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.2-Astra-Ultra-Codex.html) |
 | GPT-6.2-Sol | Codex | Ultra | 18 分 11 秒 | 2026-11-18 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.2-Sol-Ultra-Codex.html) · [HTML](./html/GPT-6.2-Sol-Ultra-Codex.html) |
-| GPT-6.1 Sol | — | — | 19 分 8 秒 | 2026-10-15 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.1-Sol.html) · [HTML](./html/GPT-6.1-Sol.html) |
-| GPT-5.6 Luna | — | — | 39 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-5.6-Luna.html) · [HTML](./html/GPT-5.6-Luna.html) |
-| GPT-5.6 Sol | — | — | 17 分 16 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-5.6-Sol.html) · [HTML](./html/GPT-5.6-Sol.html) |
-| GPT-6 Astra | — | — | 21 分 14 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6-Astra.html) · [HTML](./html/GPT-6-Astra.html) |
+| GPT-6.1 Sol | Codex | — | 19 分 8 秒 | 2026-10-15 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.1-Sol-Codex.html) · [HTML](./html/GPT-6.1-Sol-Codex.html) |
+| GPT-5.6 Luna | Codex | — | 39 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-5.6-Luna-Codex.html) · [HTML](./html/GPT-5.6-Luna-Codex.html) |
+| GPT-5.6 Sol | Codex | — | 17 分 16 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-5.6-Sol-Codex.html) · [HTML](./html/GPT-5.6-Sol-Codex.html) |
+| GPT-6 Astra | Codex | Ultra | 21 分 14 秒 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6-Astra-Ultra-Codex.html) |
 
 ## Hy
 
@@ -64,8 +65,8 @@ Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗�
 
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
-| Kimi K3.1 Pro | Codex | — |  | 2026-10-24 | [体验](https://niaonao.github.io/pelecanus/html/Kimi-K3.1-Pro.html) · [HTML](./html/Kimi-K3.1-Pro.html) |
-| Kimi K3 | — | — | 约 18 分 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/Kimi-K3.html) · [HTML](./html/Kimi-K3.html) |
+| Kimi K3.1 Pro | Codex | — |  | 2026-10-24 | [体验](https://niaonao.github.io/pelecanus/html/Kimi-K3.1-Pro-Codex.html) · [HTML](./html/Kimi-K3.1-Pro-Codex.html) |
+| Kimi K3 | Codex | — | 约 18 分 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/Kimi-K3-Codex.html) · [HTML](./html/Kimi-K3-Codex.html) |
 
 ## MiniMax
 
