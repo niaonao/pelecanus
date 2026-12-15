@@ -4,17 +4,19 @@
 
 共 34 件作品，鹈鹕世界 1 件，鹈鹕骑行 3D 33 件。
 
+Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。
+
 ## 鹈鹕世界
 
-| 题目 | 模型与设置 | 投测日期 | 提示词 | 作品 |
-| --- | --- | --- | --- | --- |
-| 鹈鹕邮差 | GPT-6.3 Astra · Ultra · Codex | 2026-12-14 | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) |
+| 题目 | 模型与设置 | 执行耗时 | 投测日期 | 提示词 | 作品 |
+| --- | --- | --- | --- | --- | --- |
+| 鹈鹕邮差 | GPT-6.3 Astra · Ultra · Codex | 45 分 57 秒 | 2026-12-14 | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) |
 
 ## 鹈鹕骑行 3D
 
 [浏览骑行画廊](https://niaonao.github.io/pelecanus/#gallery) · [并排对照](https://niaonao.github.io/pelecanus/#worlds)
 
-Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间。会话耗时按秒取整。≥ 表示只有续跑轮次的耗时可核实。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。
+Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间，按秒取整。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。
 
 [Claude](#claude) · [DeepSeek](#deepseek) · [Gemini](#gemini) · [GLM](#glm) · [GPT](#gpt) · [Hy](#hy) · [Kimi](#kimi) · [MiniMax](#minimax) · [Muse](#muse) · [Qwen](#qwen) · [Space Bunny](#space-bunny) · [Step](#step)
 

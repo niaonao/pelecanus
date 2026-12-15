@@ -85,6 +85,16 @@ def duration_label(work, language):
     return prefixes.get(work.get("durationQualifier"), "") + " ".join(parts)
 
 
+def duration_html(work):
+    duration = duration_label(work, "en")
+    if not duration:
+        return ""
+    return (
+        '<span><span data-zh="耗时">Time</span> '
+        f'<span class="work-duration" data-zh="{duration_label(work, "zh")}">{duration}</span></span>'
+    )
+
+
 def preview(work):
     image = work.get("image")
     if image:
@@ -98,16 +108,8 @@ def cards(works):
         model, title = escape(work["model"]), escape(work["title"])
         settings = " · ".join(filter(None, (work.get("effort"), work.get("tool"))))
         date_label = f'<time datetime="{work["addedOn"]}">{work["addedOn"]}</time>' if work.get("addedOn") else ""
-        duration = duration_label(work, "en")
-        duration_meta = ""
-        if duration:
-            duration_zh = duration_label(work, "zh")
-            duration_meta = (
-                '<span><span data-zh="耗时">Time</span> '
-                f'<span class="work-duration" data-zh="{duration_zh}">{duration}</span></span>'
-            )
         settings_meta = f'<span>{escape(settings)}</span>' if settings else ""
-        metadata = " ".join(filter(None, (settings_meta, duration_meta, date_label)))
+        metadata = " ".join(filter(None, (settings_meta, duration_html(work), date_label)))
         href = escape(quote(work["path"]))
         result.append(f'''          <li class="work-card" data-id="{work["id"]}" data-family="{escape(work["family"])}" data-tool="{escape(work.get("tool", ""))}" data-effort="{escape(work.get("effort", ""))}">
             <div class="preview-stage">
@@ -127,14 +129,21 @@ def cards(works):
     return "\n".join(result)
 
 
-def html_sections(catalog, works, featured):
+def html_sections(catalog, works, featured, world):
     settings = catalog["featured"]
     model, title = escape(featured["model"]), escape(featured["title"])
     description = settings["description"]
     href = escape(quote(featured["path"]))
     families = sorted({work["family"] for work in works}, key=str.casefold)
     a, b = catalog["example"]
+    lead = next((work for work in world if work["id"] == catalog["worldFeatured"]), None)
+    if not lead:
+        raise ValueError("Missing featured Pelican World work.")
+    lead_info = " · ".join(filter(None, [lead["prompt"].upper(), lead.get("effort"), lead.get("tool")]))
+    lead_meta = " · ".join(filter(None, [escape(lead_info), duration_html(lead)]))
     return {
+        "WORLD_META": f'''            <p class="label">{lead_meta}</p>
+            <p class="featured-title">{escape(lead["model"])}</p>''',
         "FEATURED": f'''        <figure class="featured">
           <div class="preview-stage">
             <a class="featured-cover" href="{href}" target="_blank" rel="noopener" aria-label="{model} — {title}">{preview(featured)}</a>
@@ -200,6 +209,7 @@ def world_card(work):
         ]
         thumbs = '<div class="stills js-only">' + "".join(buttons) + "</div>"
     info = " · ".join(filter(None, [work.get("effort"), work.get("tool"), work["prompt"].upper()]))
+    metadata = "<br>".join(filter(None, [escape(info), duration_html(work)]))
     day = work.get("testedOn") or ""
     return f'''    <article class="postcard" id="{work["id"]}">
       <div class="scene">
@@ -209,7 +219,7 @@ def world_card(work):
         <div>
           <time class="label">{day}</time>
           <h2>{escape(work["model"])}</h2>
-          <p class="settings">{escape(info)}</p>
+          <p class="settings">{metadata}</p>
         </div>
         {thumbs}
         <div class="world-actions">
@@ -224,13 +234,14 @@ def world_card(work):
 
 
 def world_table(world):
-    lines = ["| 题目 | 模型与设置 | 投测日期 | 提示词 | 作品 |", "| --- | --- | --- | --- | --- |"]
+    lines = ["| 题目 | 模型与设置 | 执行耗时 | 投测日期 | 提示词 | 作品 |", "| --- | --- | --- | --- | --- | --- |"]
     for work in world:
         path = quote(work["path"])
         language = work["prompt"]
         prompt = f'./world/{work["challenge"]}/prompt.{language}.md'
         columns = [
-            md_text(work["title"]), md_text(display_name(work)), work.get("testedOn") or "—",
+            md_text(work["title"]), md_text(display_name(work)), duration_label(work, "zh") or "—",
+            work.get("testedOn") or "—",
             f"[{language.upper()}]({prompt})",
             f"[体验]({SITE + path}) · [HTML](./{path})",
         ]
@@ -246,11 +257,12 @@ def works_markdown(works, world):
         "# Pelecanus 作品索引",
         f'[项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊]({SITE})',
         f'共 {len(works) + len(world)} 件作品，鹈鹕世界 {len(world)} 件，鹈鹕骑行 3D {len(works)} 件。',
+        'Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。',
         "## 鹈鹕世界",
         world_table(world),
         "## 鹈鹕骑行 3D",
         f'[浏览骑行画廊]({SITE}#gallery) · [并排对照]({SITE}#worlds)',
-        'Codex 耗时根据生成和续跑轮次的计时记录汇总。Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间。会话耗时按秒取整。≥ 表示只有续跑轮次的耗时可核实。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。',
+        'Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待恢复的时间，按秒取整。历史数据见[掘金测评文章](https://juejin.cn/post/7684937171811221513)。',
         " · ".join(f'[{family}](#{family.lower().replace(" ", "-")})' for family in sorted(families, key=str.casefold)),
     ]
     for family in sorted(families, key=str.casefold):
@@ -283,7 +295,7 @@ def main():
     readme, index, archive = (ROOT / name for name in ("README.md", "index.html", "WORKS.md"))
     outputs = {
         readme: fill_sections(readme.read_text(encoding="utf-8"), readme_sections(catalog, featured)),
-        index: fill_sections(index.read_text(encoding="utf-8"), html_sections(catalog, works, featured)),
+        index: fill_sections(index.read_text(encoding="utf-8"), html_sections(catalog, works, featured, world)),
         archive: works_markdown(works, world),
     }
     for gallery in ROOT.glob("world/*/index.html"):

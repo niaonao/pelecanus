@@ -7,6 +7,7 @@
     },
     "demo": "img/opus5.5.gif"
   },
+  "worldFeatured": "pelican-postman-gpt-6-3-astra-ultra-codex",
   "example": [
     "gpt-6-astra",
     "glm-5-3"
@@ -20,6 +21,7 @@
       "family": "GPT",
       "tool": "Codex",
       "effort": "Ultra",
+      "durationSeconds": 2757,
       "testedOn": "2026-12-14",
       "addedOn": "2026-12-15",
       "prompt": "en",
