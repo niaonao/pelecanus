@@ -416,6 +416,21 @@
       "prompt": "en",
       "durationSeconds": 2160,
       "durationQualifier": "approximate"
+    },
+    {
+      "id": "community-discussion-16",
+      "model": "Gemini 4 Neon",
+      "family": "Gemini",
+      "title": "鹈鹕邮差",
+      "addedOn": "2026-12-24",
+      "tool": "Antigravity",
+      "effort": "Extra High",
+      "path": "world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html",
+      "image": "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity.jpg",
+      "challenge": "pelican-postman",
+      "prompt": "en",
+      "durationSeconds": 1680,
+      "durationQualifier": "approximate"
     }
   ]
 }
