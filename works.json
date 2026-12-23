@@ -390,6 +390,17 @@
       "durationSeconds": 1541,
       "path": "html/GPT-6.3-Astra-Max-Codex.html",
       "image": "img/works/GPT-6.3-Astra-Max.webp"
+    },
+    {
+      "id": "community-discussion-14",
+      "model": "GPT-6.3-Astra",
+      "family": "GPT",
+      "title": "Pelican Ride",
+      "addedOn": "2026-12-24",
+      "tool": "Codex",
+      "effort": "Ultra",
+      "path": "html/GPT-6.3-Astra-Ultra-Codex-Community.html",
+      "image": "img/works/GPT-6.3-Astra-Ultra-Codex-Community.webp"
     }
   ]
 }
