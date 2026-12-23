@@ -2,7 +2,7 @@
 
 [项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊](https://niaonao.github.io/pelecanus/)
 
-共 34 件作品，鹈鹕世界 1 件，鹈鹕骑行 3D 33 件。
+共 35 件作品，鹈鹕世界 1 件，鹈鹕骑行 3D 34 件。
 
 Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。
 
@@ -58,6 +58,7 @@ Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待�
 
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
+| GPT-6.3-Astra | Codex | Ultra |  | 2026-12-24 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex-Community.html) · [HTML](./html/GPT-6.3-Astra-Ultra-Codex-Community.html) |
 | GPT-6.3-Astra | Codex | Ultra | 24 分 39 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.3-Astra-Ultra-Codex.html) |
 | GPT-6.3-Astra | Codex | Max | 25 分 41 秒 | 2026-12-12 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Max-Codex.html) · [HTML](./html/GPT-6.3-Astra-Max-Codex.html) |
 | GPT-6.2-Astra | Codex | Ultra | 23 分 33 秒 | 2026-11-18 | [体验](https://niaonao.github.io/pelecanus/html/GPT-6.2-Astra-Ultra-Codex.html) · [HTML](./html/GPT-6.2-Astra-Ultra-Codex.html) |
