@@ -2,7 +2,7 @@
 
 [项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊](https://niaonao.github.io/pelecanus/)
 
-共 38 件作品，鹈鹕世界 4 件，鹈鹕骑行 3D 34 件。
+共 39 件作品，鹈鹕世界 4 件，鹈鹕骑行 3D 35 件。
 
 Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。
 
@@ -43,6 +43,7 @@ Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待�
 
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Helium | Antigravity | Extra High | 22 分 25 秒 | 2026-12-24 | [体验](https://niaonao.github.io/pelecanus/html/Gemini-4-Helium-Extra-High-Antigravity.html) · [HTML](./html/Gemini-4-Helium-Extra-High-Antigravity.html) |
 | Gemini 4 Carbon | Antigravity | High | 31 分 18 秒 | 2026-11-30 | [体验](https://niaonao.github.io/pelecanus/html/Gemini-4-Carbon-High-Antigravity.html) · [HTML](./html/Gemini-4-Carbon-High-Antigravity.html) |
 | Gemini 4 Hydrogen | Antigravity | Extra High | 17 分 22 秒 | 2026-11-30 | [体验](https://niaonao.github.io/pelecanus/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html) · [HTML](./html/Gemini-4-Hydrogen-Extra-High-Antigravity.html) |
 | Gemini 4 Neon | Antigravity | Extra High | 10 分 59 秒 | 2026-11-30 | [体验](https://niaonao.github.io/pelecanus/html/Gemini-4-Neon-Extra-High-Antigravity.html) · [HTML](./html/Gemini-4-Neon-Extra-High-Antigravity.html) |

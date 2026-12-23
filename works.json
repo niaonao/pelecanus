@@ -313,6 +313,20 @@
       "effort": "High"
     },
     {
+      "id": "gemini-4-helium-extra-high-antigravity",
+      "model": "Gemini 4 Helium",
+      "family": "Gemini",
+      "title": "Pelican Coast — Procedural 3D Pelican on a Bicycle",
+      "addedOn": "2026-12-24",
+      "testedOn": "2026-12-21",
+      "durationSeconds": 1345,
+      "path": "html/Gemini-4-Helium-Extra-High-Antigravity.html",
+      "image": "img/works/Gemini-4-Helium-Extra-High-Antigravity.webp",
+      "tool": "Antigravity",
+      "effort": "Extra High",
+      "prompt": "en"
+    },
+    {
       "id": "gemini-4-hydrogen-extra-high-antigravity",
       "model": "Gemini 4 Hydrogen",
       "family": "Gemini",
@@ -362,6 +376,10 @@
     },
     {
       "id": "minimax-m4-qoder",
+      "submission": {
+        "author": "mufeng-git",
+        "discussion": 4
+      },
       "model": "MiniMax M4",
       "family": "MiniMax",
       "title": "鹈鹕骑自行车 · Three.js",
@@ -372,6 +390,10 @@
     },
     {
       "id": "qwen4-35b-a3b-gsq-rco-iq3-s",
+      "submission": {
+        "author": "jamorzzz",
+        "discussion": 5
+      },
       "model": "Qwen4-35B-A3B · GSQ-RCO-IQ3_S",
       "family": "Qwen",
       "title": "鹈鹕骑自行车 · Three.js 程序化 3D",
@@ -381,6 +403,10 @@
     },
     {
       "id": "gpt-6-3-astra-max",
+      "submission": {
+        "author": "Sakura1618",
+        "discussion": 9
+      },
       "model": "GPT-6.3-Astra",
       "family": "GPT",
       "title": "Pelican Ride",
@@ -393,6 +419,10 @@
     },
     {
       "id": "community-discussion-14",
+      "submission": {
+        "author": "weibo6631352",
+        "discussion": 14
+      },
       "model": "GPT-6.3-Astra",
       "family": "GPT",
       "title": "Pelican Ride",
@@ -404,6 +434,10 @@
     },
     {
       "id": "community-discussion-15",
+      "submission": {
+        "author": "Scodepic",
+        "discussion": 15
+      },
       "model": "Gemini 4 Carbon",
       "family": "Gemini",
       "title": "鹈鹕邮差",
@@ -419,6 +453,10 @@
     },
     {
       "id": "community-discussion-16",
+      "submission": {
+        "author": "Scodepic",
+        "discussion": 16
+      },
       "model": "Gemini 4 Neon",
       "family": "Gemini",
       "title": "鹈鹕邮差",
@@ -434,6 +472,10 @@
     },
     {
       "id": "community-discussion-17",
+      "submission": {
+        "author": "Scodepic",
+        "discussion": 17
+      },
       "model": "DeepSeek V4.1 Flash 1214",
       "family": "DeepSeek",
       "title": "鹈鹕邮差",

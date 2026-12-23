@@ -134,6 +134,8 @@ html[lang="zh-CN"] .section h2 { letter-spacing: -.035em; line-height: 1.12; }
 .work-model { text-decoration: none; }
 .work-model:hover { color: var(--blue); text-decoration: underline; }
 .work-title { margin-top: 4px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.work-credit { margin-top: 8px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.work-credit a { color: var(--blue); }
 .work-actions { margin-top: auto; padding-top: 7px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 10px; font-size: 14px; }
 .add-work { min-height: 42px; border: 1px solid transparent; background: transparent; color: var(--blue); padding: 3px 8px; margin-right: -8px; }
 .add-work:hover:not(:disabled) { border-color: var(--line); }

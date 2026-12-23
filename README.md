@@ -33,7 +33,7 @@ Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型�
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-24** · 鹈鹕骑行 3D · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex-Community.html)
+- **2026-12-24** · 鹈鹕骑行 3D · [Gemini 4 Helium · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Helium-Extra-High-Antigravity.html)、[GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex-Community.html)
 - **2026-12-24** · 鹈鹕世界 · 鹈鹕邮差 · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html)、[DeepSeek V4.1 Flash 1214 · High · Workbuddy](https://niaonao.github.io/pelecanus/world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html)
 - **2026-12-15** · 鹈鹕世界 · 鹈鹕邮差 · [GPT-6.3 Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
 - **2026-12-14** · 鹈鹕骑行 3D · [DeepSeek V4.1 Flash 1214 · Max · Codex](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html)
@@ -102,13 +102,13 @@ The final output is a complete HTML file that can run directly in modern browser
 - 灵感来源见 [Artificial Analysis 的鹈鹕骑自行车 SVG 挑战](https://artificialanalysis.ai/microevals/generate-an-svg-of-a-pelican-riding-a-bicycle-1777416860523)。
 
 <details>
-<summary>AA 智能榜单快照（2026-12-11）</summary>
+<summary>AA 智能榜单快照（2026-12-23）</summary>
 
-以下是 Artificial Analysis 在 2026-12-11 的智能指数和单任务成本对照快照。点击第一张图可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
+以下是 Artificial Analysis 在 2026-12-23 的智能指数和单任务成本对照快照。点击第一张图可查看[最新交互榜单](https://artificialanalysis.ai/models#intelligence)。
 
-[![Artificial Analysis Intelligence Index（2026-12-11）](img/Artificial%20Analysis%20Intelligence%20Index%20%2811%20Dec%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
+[![Artificial Analysis Intelligence Index（2026-12-23）](img/Artificial%20Analysis%20Intelligence%20Index%20%2823%20Dec%20%2726%29.png)](https://artificialanalysis.ai/models#intelligence)
 
-![Artificial Analysis 智能指数与单任务成本（2026-12-11）](img/Intelligence%20Index%20vs-%20Cost%20per%20Task%20%2811%20Dec%20%2726%29.png)
+![Artificial Analysis 智能指数与单任务成本（2026-12-23）](img/Intelligence%20Index%20vs-%20Cost%20per%20Task%20%2823%20Dec%20%2726%29.png)
 
 </details>
 

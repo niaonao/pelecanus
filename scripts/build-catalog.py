@@ -95,6 +95,19 @@ def duration_html(work):
     )
 
 
+def submission_credit(work, indent):
+    submission = work.get("submission")
+    if not submission:
+        return ""
+    author = submission["author"]
+    discussion = submission["discussion"]
+    return (
+        f'\n{indent}<p class="work-credit"><span data-zh="投稿作者">Submitted by</span> '
+        f'<a href="https://github.com/niaonao/pelecanus/discussions/{discussion}" '
+        f'target="_blank" rel="noopener">@{escape(author)}</a></p>'
+    )
+
+
 def preview(work):
     image = work.get("image")
     if image:
@@ -118,7 +131,7 @@ def cards(works):
             <div class="work-info">
               <p class="work-meta">{metadata}</p>
               <h3><a class="work-model" href="{href}">{model}</a></h3>
-              <p class="work-title">{title}</p>
+              <p class="work-title">{title}</p>{submission_credit(work, "              ")}
               <div class="work-actions">
                 <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
                 <a class="text-link work-open" href="{href}" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
@@ -219,7 +232,7 @@ def world_card(work):
         <div>
           <time class="label">{day}</time>
           <h2>{escape(work["model"])}</h2>
-          <p class="settings">{metadata}</p>
+          <p class="settings">{metadata}</p>{submission_credit(work, "          ")}
         </div>
         {thumbs}
         <div class="world-actions">
