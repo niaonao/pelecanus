@@ -34,7 +34,7 @@ Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型�
 
 <!-- CATALOG:LATEST -->
 - **2026-12-24** · 鹈鹕骑行 3D · [GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex-Community.html)
-- **2026-12-24** · 鹈鹕世界 · 鹈鹕邮差 · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html)
+- **2026-12-24** · 鹈鹕世界 · 鹈鹕邮差 · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html)、[DeepSeek V4.1 Flash 1214 · High · Workbuddy](https://niaonao.github.io/pelecanus/world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html)
 - **2026-12-15** · 鹈鹕世界 · 鹈鹕邮差 · [GPT-6.3 Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
 - **2026-12-14** · 鹈鹕骑行 3D · [DeepSeek V4.1 Flash 1214 · Max · Codex](https://niaonao.github.io/pelecanus/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html)
 <!-- /CATALOG:LATEST -->

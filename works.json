@@ -431,6 +431,21 @@
       "prompt": "en",
       "durationSeconds": 1680,
       "durationQualifier": "approximate"
+    },
+    {
+      "id": "community-discussion-17",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "family": "DeepSeek",
+      "title": "鹈鹕邮差",
+      "addedOn": "2026-12-24",
+      "tool": "Workbuddy",
+      "effort": "High",
+      "path": "world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html",
+      "image": "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy.jpg",
+      "challenge": "pelican-postman",
+      "prompt": "en",
+      "durationSeconds": 1680,
+      "durationQualifier": "approximate"
     }
   ]
 }
