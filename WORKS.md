@@ -2,7 +2,7 @@
 
 [项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊](https://niaonao.github.io/pelecanus/)
 
-共 37 件作品，鹈鹕世界 3 件，鹈鹕骑行 3D 34 件。
+共 38 件作品，鹈鹕世界 4 件，鹈鹕骑行 3D 34 件。
 
 Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。
 
@@ -10,6 +10,7 @@ Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四�
 
 | 题目 | 模型与设置 | 执行耗时 | 投测日期 | 提示词 | 作品 |
 | --- | --- | --- | --- | --- | --- |
+| 鹈鹕邮差 | DeepSeek V4.1 Flash 1214 · High · Workbuddy | 约 28 分 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html) · [HTML](./world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html) |
 | 鹈鹕邮差 | Gemini 4 Carbon · High · Antigravity | 约 36 分 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html) · [HTML](./world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html) |
 | 鹈鹕邮差 | Gemini 4 Neon · Extra High · Antigravity | 约 28 分 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html) · [HTML](./world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html) |
 | 鹈鹕邮差 | GPT-6.3 Astra · Ultra · Codex | 45 分 57 秒 | 2026-12-14 | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) · [HTML](./world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) |
