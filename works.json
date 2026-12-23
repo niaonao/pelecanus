@@ -401,6 +401,21 @@
       "effort": "Ultra",
       "path": "html/GPT-6.3-Astra-Ultra-Codex-Community.html",
       "image": "img/works/GPT-6.3-Astra-Ultra-Codex-Community.webp"
+    },
+    {
+      "id": "community-discussion-15",
+      "model": "Gemini 4 Carbon",
+      "family": "Gemini",
+      "title": "鹈鹕邮差",
+      "addedOn": "2026-12-24",
+      "tool": "Antigravity",
+      "effort": "High",
+      "path": "world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html",
+      "image": "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity.jpg",
+      "challenge": "pelican-postman",
+      "prompt": "en",
+      "durationSeconds": 2160,
+      "durationQualifier": "approximate"
     }
   ]
 }
