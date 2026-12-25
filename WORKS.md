@@ -2,7 +2,7 @@
 
 [项目说明](./README.md) · [鹈鹕世界](#鹈鹕世界) · [鹈鹕骑行 3D](#鹈鹕骑行-3d) · [在线画廊](https://niaonao.github.io/pelecanus/)
 
-共 39 件作品，鹈鹕世界 4 件，鹈鹕骑行 3D 35 件。
+共 40 件作品，鹈鹕世界 4 件，鹈鹕骑行 3D 36 件。
 
 Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四舍五入到秒。轮次之间的等待和后续视频制作不计入。≥ 表示只有续跑轮次的耗时可核实。
 
@@ -27,6 +27,7 @@ Antigravity 耗时取主会话中生成和续跑时段，扣除中断后等待�
 
 | 模型 | 运行工具 | 推理档位 | 执行耗时 | 收录日期 | 作品 |
 | --- | --- | --- | --- | --- | --- |
+| Claude Sonnet 5.6 | Claude Code | Max | 5 分 42 秒 | 2026-12-25 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.6-Max.html) · [HTML](./html/Claude-Sonnet-5.6-Max.html) |
 | Claude Fable 5.2 | ClaudeCode | — | 3 分 44 秒 | 2026-11-11 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Fable-5.2-ClaudeCode.html) · [HTML](./html/Claude-Fable-5.2-ClaudeCode.html) |
 | Claude Opus 5.5 | Claude Code | — | 15 分 18 秒 | 2026-11-02 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html) · [HTML](./html/Claude-Opus-5.5-ClaudeCode.html) |
 | Claude Sonnet 5 | Claude Code | — | 约 16 分 | 2026-09-11 | [体验](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5-ClaudeCode.html) · [HTML](./html/Claude-Sonnet-5-ClaudeCode.html) |

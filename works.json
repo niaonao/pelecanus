@@ -488,6 +488,18 @@
       "prompt": "en",
       "durationSeconds": 1680,
       "durationQualifier": "approximate"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "model": "Claude Sonnet 5.6",
+      "family": "Claude",
+      "title": "Pelican on the coast road",
+      "addedOn": "2026-12-25",
+      "tool": "Claude Code",
+      "effort": "Max",
+      "durationSeconds": 342,
+      "path": "html/Claude-Sonnet-5.6-Max.html",
+      "image": "img/works/Claude-Sonnet-5.6-Max.webp"
     }
   ]
 }
