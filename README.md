@@ -33,10 +33,10 @@ Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型�
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
+- **2026-12-26** · 鹈鹕世界 · 鹈鹕邮差 · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html)
 - **2026-12-25** · 鹈鹕骑行 3D · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.6-Max.html)
 - **2026-12-24** · 鹈鹕骑行 3D · [Gemini 4 Helium · Extra High · Antigravity](https://niaonao.github.io/pelecanus/html/Gemini-4-Helium-Extra-High-Antigravity.html)、[GPT-6.3-Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/html/GPT-6.3-Astra-Ultra-Codex-Community.html)
 - **2026-12-24** · 鹈鹕世界 · 鹈鹕邮差 · [Gemini 4 Carbon · High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html)、[Gemini 4 Neon · Extra High · Antigravity](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html)、[DeepSeek V4.1 Flash 1214 · High · Workbuddy](https://niaonao.github.io/pelecanus/world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html)
-- **2026-12-15** · 鹈鹕世界 · 鹈鹕邮差 · [GPT-6.3 Astra · Ultra · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
 <!-- /CATALOG:LATEST -->
 
 [查看全部作品与源码](./WORKS.md)

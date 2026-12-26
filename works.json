@@ -500,6 +500,25 @@
       "durationSeconds": 342,
       "path": "html/Claude-Sonnet-5.6-Max.html",
       "image": "img/works/Claude-Sonnet-5.6-Max.webp"
+    },
+    {
+      "id": "pelican-postman-claude-sonnet-5-6-max-claudecode",
+      "challenge": "pelican-postman",
+      "title": "鹈鹕邮差",
+      "model": "Claude Sonnet 5.6",
+      "family": "Claude",
+      "tool": "Claude Code",
+      "effort": "Max",
+      "durationSeconds": 427,
+      "testedOn": "2026-12-26",
+      "addedOn": "2026-12-26",
+      "prompt": "en",
+      "path": "world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html",
+      "image": "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-ride.jpg",
+      "stills": [
+        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode.jpg",
+        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-wide.jpg"
+      ]
     }
   ]
 }
