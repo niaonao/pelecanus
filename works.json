@@ -519,6 +519,17 @@
         "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode.jpg",
         "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-wide.jpg"
       ]
+    },
+    {
+      "id": "community-discussion-22",
+      "challenge": "pelican-postman",
+      "model": "GPT-6.3",
+      "family": "GPT",
+      "title": "鹈鹕邮差 · Pelican Post",
+      "addedOn": "2026-12-28",
+      "prompt": "en",
+      "path": "world/pelican-postman/html/GPT-6.3-Community-22.html",
+      "image": "world/pelican-postman/img/GPT-6.3-Community-22.jpg"
     }
   ]
 }
