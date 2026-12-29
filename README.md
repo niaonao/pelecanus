@@ -33,7 +33,7 @@ Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型�
 ## 最近上新
 
 <!-- CATALOG:LATEST -->
-- **2026-12-28** · 鹈鹕世界 · 鹈鹕邮差 · Pelican Post · [GPT-6.3](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html)
+- **2026-12-28** · 鹈鹕世界 · 鹈鹕邮差 · Pelican Post · [GPT-6.3 Astra · Persistent · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html)
 - **2026-12-26** · 鹈鹕世界 · 鹈鹕邮差 · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html)
 - **2026-12-25** · 鹈鹕骑行 3D · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.6-Max.html)
 <!-- /CATALOG:LATEST -->

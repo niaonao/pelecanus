@@ -26,10 +26,11 @@
       "addedOn": "2026-12-15",
       "prompt": "en",
       "path": "world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html",
-      "image": "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.jpg",
+      "image": "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-1.jpg",
       "stills": [
-        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-ride.jpg",
-        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-late.jpg"
+        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-2.jpg",
+        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-3.jpg",
+        "world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-4.jpg"
       ]
     },
     {
@@ -445,11 +446,16 @@
       "tool": "Antigravity",
       "effort": "High",
       "path": "world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html",
-      "image": "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity.jpg",
+      "image": "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity-hero-1.jpg",
       "challenge": "pelican-postman",
       "prompt": "en",
       "durationSeconds": 2160,
-      "durationQualifier": "approximate"
+      "durationQualifier": "approximate",
+      "stills": [
+        "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity-hero-2.jpg",
+        "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity-hero-3.jpg",
+        "world/pelican-postman/img/Gemini-4-Carbon-High-Antigravity-hero-4.jpg"
+      ]
     },
     {
       "id": "community-discussion-16",
@@ -464,11 +470,16 @@
       "tool": "Antigravity",
       "effort": "Extra High",
       "path": "world/pelican-postman/html/Gemini-4-Neon-Extra-High-Antigravity.html",
-      "image": "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity.jpg",
+      "image": "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity-hero-1.jpg",
       "challenge": "pelican-postman",
       "prompt": "en",
       "durationSeconds": 1680,
-      "durationQualifier": "approximate"
+      "durationQualifier": "approximate",
+      "stills": [
+        "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity-hero-2.jpg",
+        "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity-hero-3.jpg",
+        "world/pelican-postman/img/Gemini-4-Neon-Extra-High-Antigravity-hero-4.jpg"
+      ]
     },
     {
       "id": "community-discussion-17",
@@ -483,11 +494,16 @@
       "tool": "Workbuddy",
       "effort": "High",
       "path": "world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html",
-      "image": "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy.jpg",
+      "image": "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy-hero-1.jpg",
       "challenge": "pelican-postman",
       "prompt": "en",
       "durationSeconds": 1680,
-      "durationQualifier": "approximate"
+      "durationQualifier": "approximate",
+      "stills": [
+        "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy-hero-2.jpg",
+        "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy-hero-3.jpg",
+        "world/pelican-postman/img/DeepSeek-V4.1-Flash-1214-High-Workbuddy-hero-4.jpg"
+      ]
     },
     {
       "id": "claude-sonnet-5-6",
@@ -514,22 +530,35 @@
       "addedOn": "2026-12-26",
       "prompt": "en",
       "path": "world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html",
-      "image": "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-ride.jpg",
+      "image": "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-hero-1.jpg",
       "stills": [
-        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode.jpg",
-        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-wide.jpg"
+        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-hero-2.jpg",
+        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-hero-3.jpg",
+        "world/pelican-postman/img/Claude-Sonnet-5.6-Max-ClaudeCode-hero-4.jpg"
       ]
     },
     {
       "id": "community-discussion-22",
       "challenge": "pelican-postman",
-      "model": "GPT-6.3",
+      "model": "GPT-6.3 Astra",
       "family": "GPT",
       "title": "鹈鹕邮差 · Pelican Post",
       "addedOn": "2026-12-28",
       "prompt": "en",
       "path": "world/pelican-postman/html/GPT-6.3-Community-22.html",
-      "image": "world/pelican-postman/img/GPT-6.3-Community-22.jpg"
+      "image": "world/pelican-postman/img/GPT-6.3-Community-22-hero-1.jpg",
+      "effort": "Persistent",
+      "durationSeconds": 10800,
+      "submission": {
+        "author": "feng-piok",
+        "discussion": 22
+      },
+      "stills": [
+        "world/pelican-postman/img/GPT-6.3-Community-22-hero-2.jpg",
+        "world/pelican-postman/img/GPT-6.3-Community-22-hero-3.jpg",
+        "world/pelican-postman/img/GPT-6.3-Community-22-hero-4.jpg"
+      ],
+      "tool": "Codex"
     }
   ]
 }

@@ -212,14 +212,17 @@ def world_card(work):
     href = quote(work["path"].removeprefix(prefix))
     images = [quote(image.removeprefix(prefix)) for image in work.get("stills", [])]
     if work.get("image"):
-        images.insert(1, quote(work["image"].removeprefix(prefix)))
+        images.insert(0, quote(work["image"].removeprefix(prefix)))
     cover = f'<img src="{images[0]}" alt="" width="1440" height="810">' if images else preview(work)
     thumbs = ""
     if len(images) > 1:
-        buttons = [
-            f'<button type="button" aria-pressed="{str(i == 1).lower()}" aria-label="{i} / {len(images)}"><img src="{src}" alt=""></button>'
-            for i, src in enumerate(images, 1)
-        ]
+        shot_names = ["The Pelican Postman", "The Long Street at Sea", "A Giant Shadow in the Deep", "The Grand Migration of Countless Whales"]
+        buttons = []
+        for i, src in enumerate(images, 1):
+            label = shot_names[i - 1] if len(images) == 4 else f"{i} / {len(images)}"
+            buttons.append(
+                f'<button type="button" aria-pressed="{str(i == 1).lower()}" aria-label="{label}" title="{label}"><img src="{src}" alt=""></button>'
+            )
         thumbs = '<div class="stills js-only">' + "".join(buttons) + "</div>"
     info = " · ".join(filter(None, [work.get("effort"), work.get("tool"), work["prompt"].upper()]))
     metadata = "<br>".join(filter(None, [escape(info), duration_html(work)]))

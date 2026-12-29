@@ -10,7 +10,7 @@ Codex 执行耗时按作品生成和续跑各轮的计时相加，合计后四�
 
 | 题目 | 模型与设置 | 执行耗时 | 投测日期 | 提示词 | 作品 |
 | --- | --- | --- | --- | --- | --- |
-| 鹈鹕邮差 · Pelican Post | GPT-6.3 | — | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html) · [HTML](./world/pelican-postman/html/GPT-6.3-Community-22.html) |
+| 鹈鹕邮差 · Pelican Post | GPT-6.3 Astra · Persistent · Codex | 3 小时 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html) · [HTML](./world/pelican-postman/html/GPT-6.3-Community-22.html) |
 | 鹈鹕邮差 | Claude Sonnet 5.6 · Max · Claude Code | 7 分 7 秒 | 2026-12-26 | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html) · [HTML](./world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html) |
 | 鹈鹕邮差 | DeepSeek V4.1 Flash 1214 · High · Workbuddy | 约 28 分 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html) · [HTML](./world/pelican-postman/html/DeepSeek-V4.1-Flash-1214-High-Workbuddy.html) |
 | 鹈鹕邮差 | Gemini 4 Carbon · High · Antigravity | 约 36 分 | — | [EN](./world/pelican-postman/prompt.en.md) | [体验](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html) · [HTML](./world/pelican-postman/html/Gemini-4-Carbon-High-Antigravity.html) |
