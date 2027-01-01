@@ -1,60 +1,52 @@
-# Pelecanus
-
-## 关于项目
-
-Pelecanus 是一个 AI 创意项目和交互式 3D 画廊。不同的大模型从同一个提示词出发，用 Three.js 创作“一只正在骑自行车的鹈鹕”。打开作品，可以比较各个场景的视觉风格、运动节奏和交互方式。
-
-目前画廊以「鹈鹕骑行 3D」为主，持续收录新作品。新系列「鹈鹕世界」从《鹈鹕邮差》起步，让观众在故事中随时接过车把。
-
-[完整作品与源码索引](./WORKS.md) · [提示词](#提示词) · [参考与演示](#参考与演示)
-
-## 鹈鹕骑行 3D
-
-[浏览骑行画廊](https://niaonao.github.io/pelecanus/#gallery) · [并排对照](https://niaonao.github.io/pelecanus/#worlds)
-
-### 精选作品
+<p align="center">
+  <a href="https://niaonao.github.io/pelecanus/"><img src="./assets/pelican.svg" width="76" alt="Pelecanus"></a>
+</p>
+<h1 align="center">Pelecanus</h1>
+<p align="center">
+  让不同的 AI 模型用 Three.js 做一只骑自行车的鹈鹕。在线试骑，并排对照，查看源码。
+</p>
+<p align="center">
+  <a href="https://niaonao.github.io/pelecanus/"><strong>打开交互画廊</strong></a> ·
+  <a href="./WORKS.md">作品与源码</a> ·
+  <a href="#提示词">提示词</a> ·
+  <a href="#参与项目">参与项目</a> ·
+  <a href="./README.en.md">English</a>
+</p>
 
 <!-- CATALOG:FEATURED -->
-**Claude Opus 5.5 · Pelican on a Bicycle**
+| [鹈鹕骑行 3D · 36](https://niaonao.github.io/pelecanus/#gallery) | [鹈鹕邮差 · 6](https://niaonao.github.io/pelecanus/world/pelican-postman/) |
+| :---: | :---: |
+| [<img src="./img/works/Claude-Opus-5.5.webp" alt="鹈鹕骑行 3D" width="480">](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html) | [<img src="./world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-ride.jpg" alt="鹈鹕邮差" width="480">](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) |
+| [Claude Opus 5.5](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html) · [源码](./html/Claude-Opus-5.5-ClaudeCode.html) · [GIF](./img/opus5.5.gif) | [GPT-6.3 Astra](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) · [源码](./world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html) · [GIF](./world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.gif) |
 
-鹈鹕沿着秋日公路骑行。[打开交互作品](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html)
-
-[![Claude Opus 5.5 的 3D 场景实录](./img/opus5.5.gif)](https://niaonao.github.io/pelecanus/html/Claude-Opus-5.5-ClaudeCode.html)
+<p align="center"><a href="https://niaonao.github.io/pelecanus/?compare=gpt-6-astra,glm-5-3#worlds"><strong>打开示例对照 →</strong></a> · <a href="./WORKS.md">共 42 件作品</a> · <a href="./LICENSE">Apache 2.0</a></p>
 <!-- /CATALOG:FEATURED -->
 
-## 鹈鹕世界
+## 从哪儿开始
 
-### 鹈鹕邮差
+- **看动作**　选两件骑行作品加入对照，点击「运行两个场景」。盯住一只蹼足看一整圈，它有没有离开踏板？再看车轮转速能不能跟上路面。
+- **玩故事**　《鹈鹕邮差》里，海港建在迁徙的巨鲸背上。邮差晚到了几秒，收件人住的整条街都游走了。在上方 GPT-6.3 Astra 版本中，用方向键接管，按 `E` 交回自动驾驶，按 `R` 重来。
+- **读代码**　点作品卡片的「源码」查看完整 HTML，或在[作品索引](./WORKS.md)查找模型、工具、推理档位和耗时。每件作品保留一次生成结果，设置和续跑次数可能不同，耗时口径见索引。
 
-一只鹈鹕，骑着自行车，去给海上的一条街送信。[浏览邮差画廊](https://niaonao.github.io/pelecanus/world/pelican-postman/)
-
-[![GPT-6.3 Astra Ultra 的《鹈鹕邮差》实录，邮差骑过街道，在吊桥前停下](./world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.gif)](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html)
-
-## 最近上新
+## 最近收录
 
 <!-- CATALOG:LATEST -->
-- **2026-12-28** · 鹈鹕世界 · 鹈鹕邮差 · Pelican Post · [GPT-6.3 Astra · Persistent · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html)
-- **2026-12-26** · 鹈鹕世界 · 鹈鹕邮差 · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html)
+- **2026-12-28** · 鹈鹕邮差 · Pelican Post · [GPT-6.3 Astra · Persistent · Codex](https://niaonao.github.io/pelecanus/world/pelican-postman/html/GPT-6.3-Community-22.html)
+- **2026-12-26** · 鹈鹕邮差 · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/world/pelican-postman/html/Claude-Sonnet-5.6-Max-ClaudeCode.html)
 - **2026-12-25** · 鹈鹕骑行 3D · [Claude Sonnet 5.6 · Max · Claude Code](https://niaonao.github.io/pelecanus/html/Claude-Sonnet-5.6-Max.html)
 <!-- /CATALOG:LATEST -->
 
-[查看全部作品与源码](./WORKS.md)
+## 本地运行
 
-## 模型实测投稿
+画廊是静态网页，无需构建。下载仓库后可以直接打开 [index.html](./index.html)，也可以用 Python 启动本地服务。
 
-[浏览模型实测投稿](https://github.com/niaonao/pelecanus/discussions/categories/%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF) · [提交实测作品](https://github.com/niaonao/pelecanus/discussions/new?category=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF)
+```bash
+git clone --depth 1 https://github.com/niaonao/pelecanus.git
+cd pelecanus
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-使用对应题目的提示词生成作品。登录 GitHub 后，上传可运行的 HTML，注明题目、提示词语言、模型版本。运行工具、思考档位、耗时和续跑情况有记录就填写。欢迎附上改变故事走向的操作和截图。
-
-## 测评趣图
-
-[看精选趣图](https://niaonao.github.io/pelecanus/#moments) · [浏览社区分享](https://github.com/niaonao/pelecanus/discussions/categories/%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF) · [提交测评趣图](https://github.com/niaonao/pelecanus/discussions/new?category=%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF)
-
-登录 GitHub 后，上传截图、GIF 或短录屏，并用一句话描述。有原作品链接也欢迎附上。需要特定视角或操作时，请附上复现步骤。发帖后可以在「浏览社区分享」里看到，维护者会挑选部分帖子收录到首页。收录时添加封面、标题、模型、标签、原作品链接和 Discussions 原帖链接，读者可以回到原帖回复。
-
-## 本地体验
-
-下载或克隆仓库，用现代浏览器打开 [index.html](./index.html)。部分作品通过 CDN 加载 Three.js，需要联网。
+访问 [127.0.0.1:8000](http://127.0.0.1:8000/)。实时场景需要浏览器支持 WebGL，部分作品会从 CDN 加载 Three.js。默认显示静态封面，可点击「试玩」或开启「自动预览」。
 
 ## 提示词
 
@@ -93,6 +85,23 @@ The final output is a complete HTML file that can run directly in modern browser
 ### 鹈鹕世界 · 鹈鹕邮差
 
 [中文提示词](./world/pelican-postman/prompt.zh.md) · [英文提示词](./world/pelican-postman/prompt.en.md)
+
+## 参与项目
+
+**提交实测作品**　使用对应题目的原提示词生成作品，在 [GitHub Discussions 投稿](https://github.com/niaonao/pelecanus/discussions/new?category=模型实测投稿)时上传可运行的 HTML，注明题目、提示词语言和模型版本。欢迎附上工具、推理档位、耗时和续跑记录。[浏览已有投稿](https://github.com/niaonao/pelecanus/discussions/categories/模型实测投稿)
+
+**分享有趣的瞬间**　[提交截图、GIF 或短录屏](https://github.com/niaonao/pelecanus/discussions/new?category=测评趣图投稿)，用一句话描述发现，尽量附上原作品和复现步骤。入选[首页趣图](https://niaonao.github.io/pelecanus/#moments)会链接到[社区原帖](https://github.com/niaonao/pelecanus/discussions/categories/测评趣图投稿)。
+
+### 维护作品目录
+
+骑行作品和封面分别放在 [html/](./html/) 和 [img/works/](./img/works/)，邮差作品放在 [world/pelican-postman/](./world/pelican-postman/)。参照相邻条目更新 [works.json](./works.json)，再用 Python 3.10+ 生成并校验目录。
+
+```bash
+python scripts/build-catalog.py
+python scripts/build-catalog.py --check
+```
+
+脚本会更新两份 README、两处画廊的 `CATALOG` 区块和整个 [WORKS.md](./WORKS.md)。直接修改生成区块的内容会在下次生成时被覆盖。
 
 ## 参考与演示
 

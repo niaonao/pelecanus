@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take the handlebars in The Pelican Postman or compare AI models on the original 3D cycling challenge.">
-  <meta name="theme-color" content="#faf9f5">
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Explore how AI models build a pelican on a bicycle in Three.js. Play the scenes, compare two rides, and inspect the prompts and source.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Pelecanus — AI × Three.js Gallery">
+  <meta property="og:description" content="Ride through AI-generated Three.js worlds. Compare the same prompt across models and explore the source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://niaonao.github.io/pelecanus/">
+  <meta property="og:image" content="https://niaonao.github.io/pelecanus/world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-ride.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/pelican.svg">
   <link rel="canonical" href="https://niaonao.github.io/pelecanus/">
   <link rel="stylesheet" href="./assets/gallery.css">
   <script defer src="./assets/gallery.js"></script>
-  <title>Pelecanus — Pelican World &amp; 3D Cycling</title>
+  <title>Pelecanus — AI × Three.js Gallery</title>
 </head>
 <body>
   <a class="skip-link" href="#main" data-zh="跳转至正文">Skip to content</a>
@@ -17,68 +23,79 @@
     <div class="masthead-inner container">
       <a class="brand" href="#top"><span aria-hidden="true"></span>Pelecanus</a>
       <nav class="nav" aria-label="Exhibition" data-zh-label="展览">
-        <a href="#gallery" data-zh="作品">Works</a>
+        <a href="#gallery" data-zh="画廊">Gallery</a>
         <a href="#worlds" data-zh="对照">Compare</a>
-        <a href="#moments" data-zh="测评趣图">Fun finds</a>
+        <a href="world/pelican-postman/index.html" data-zh="鹈鹕邮差">Postman</a>
+        <a href="#moments" data-zh="社区">Community</a>
         <a href="#concept" data-zh="提示词">Prompt</a>
-        <button class="preview-toggle js-only" id="preview-toggle" type="button">Pause 3D</button>
       </nav>
       <div class="header-actions">
         <button class="language js-only" id="language-toggle" type="button" aria-label="切换到中文">中文</button>
-        <a class="repo" href="https://github.com/niaonao/pelecanus">GitHub ↗</a>
+        <a class="repo" href="https://github.com/niaonao/pelecanus">GitHub</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero container" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Pelecanus</h1>
-        <p class="hero-statement"><span data-zh="鹈鹕世界">Pelican World</span> <em data-zh="鹈鹕邮差">The Pelican Postman</em></p>
-        <p class="hero-description" data-zh="一只鹈鹕，骑着自行车，去给海上的一条街送信。">A pelican sets out by bicycle to deliver a letter to a street at sea.</p>
-        <div class="hero-actions">
-          <a class="primary" href="world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html" data-zh="去送信 →">Ride with the postman →</a>
-          <a class="text-link" href="world/pelican-postman/index.html" data-zh="邮差画廊 →">Postman gallery →</a>
-        </div>
-        <a class="text-link" href="#gallery" data-zh="骑行 3D 画廊 ↓">3D cycling gallery ↓</a>
-      </div>
-      <figure class="featured">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- CATALOG:POSTMAN -->
+      <figure class="featured spotlight">
         <div class="preview-stage">
-          <a class="featured-cover" href="world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra · The Pelican Postman">
-            <img src="world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex.jpg" alt="" width="1440" height="810" fetchpriority="high">
+          <a class="featured-cover" href="world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra · Ultra · Codex — The Pelican Postman">
+            <img src="world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-ride.jpg" alt="" width="1440" height="810" fetchpriority="high">
+            <img src="world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-2.jpg" alt="" width="1440" height="810" loading="lazy" hidden>
+            <img src="world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-3.jpg" alt="" width="1440" height="810" loading="lazy" hidden>
+            <img src="world/pelican-postman/img/GPT-6.3-Astra-Ultra-Codex-hero-4.jpg" alt="" width="1440" height="810" loading="lazy" hidden>
           </a>
         </div>
-        <figcaption class="featured-caption">
-          <div>
-            <!-- CATALOG:WORLD_META -->
-            <p class="label">EN · Ultra · Codex · <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="45 分 57 秒">45 m 57 s</span></span></p>
-            <p class="featured-title">GPT-6.3 Astra</p>
-            <!-- /CATALOG:WORLD_META -->
-            <p class="featured-note" data-zh="方向键接管，E 交还，R 重来。">Arrow keys to ride, E for autopilot, R to restart.</p>
+        <figcaption class="container spotlight-content">
+          <div class="spotlight-copy">
+            <p class="eyebrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m-9-5 9 5 9-5"/></svg>
+              <span data-zh="精选场景">Featured scene</span>
+              <span class="spotlight-model">GPT-6.3 Astra</span>
+            </p>
+            <h1 id="hero-title" data-zh="鹈鹕邮差">The Pelican Postman</h1>
+            <p class="synopsis" data-zh="海港建在迁徙的巨鲸背上。邮差晚到了几秒，收件人住的整条街都游走了。">A harbor built on migrating whales. A postman just seconds late. An entire street that’s already swum away.</p>
           </div>
-          <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+          <div class="spotlight-actions">
+            <button class="preview-interact js-only" type="button" data-zh="进入场景">Play scene</button>
+            <a class="secondary series-link" href="world/pelican-postman/index.html">
+              <span data-zh="邮差画廊">Postman gallery</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a class="expand" href="world/pelican-postman/html/GPT-6.3-Astra-Ultra-Codex.html" target="_blank" rel="noopener" aria-label="Open full scene" data-zh-label="打开完整场景">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6m-4 10H4v-6m0 6 6-6"/></svg>
+            </a>
+          </div>
+          <div class="shot-controls js-only" role="group" aria-label="Scene stills" data-zh-label="场景剧照">
+            <span class="shot-index" aria-live="polite">01</span>
+            <span class="shot-progress" aria-hidden="true"></span>
+            <span>04</span>
+            <button type="button" aria-label="Previous still" data-zh-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+            <button type="button" aria-label="Next still" data-zh-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+          </div>
         </figcaption>
       </figure>
+      <!-- /CATALOG:POSTMAN -->
     </section>
 
     <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-head" id="catalog-head">
-          <h2 id="gallery-title" tabindex="-1" data-zh="鹈鹕骑行 3D">Pelican Cycling 3D</h2>
-          <!-- CATALOG:TOTAL -->
-        <p id="results-status" class="label" role="status">36 works</p>
-          <!-- /CATALOG:TOTAL -->
+          <div>
+            <h2 id="gallery-title" tabindex="-1" data-zh="骑行画廊">Cycling gallery</h2>
+            <p class="gallery-intro" data-zh="同一条提示词，看看不同模型如何用 Three.js 让鹈鹕骑车。">One Three.js prompt. See how different AI models put a pelican on a bicycle.</p>
+          </div>
+          <a class="secondary compare-link" href="#worlds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+            <span data-zh="并排对照">Compare</span>
+          </a>
         </div>
-        <p>
-          <a class="text-link" href="https://github.com/niaonao/pelecanus/discussions/categories/%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF" data-zh="模型实测投稿">Model test submissions</a>
-          <span aria-hidden="true"> · </span>
-          <a class="text-link" href="https://github.com/niaonao/pelecanus/discussions/new?category=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B%E6%8A%95%E7%A8%BF" data-zh="提交实测作品 ↗">Submit a test work ↗</a>
-        </p>
-        <p data-zh="使用项目原提示词生成作品，上传可运行的 HTML，附上模型版本和已知的生成设置。">Use the original project prompt, upload a runnable HTML file, and include the model version and any known generation settings.</p>
         <div class="filter-bar js-only" role="search" aria-label="Filter the works" data-zh-label="筛选作品">
           <label class="field search-field">
             <span class="label" data-zh="搜索">Search</span>
-            <input id="work-search" type="search" autocomplete="off" placeholder="Model, scene, or tool" data-zh-placeholder="模型、场景或工具">
+            <input id="work-search" type="search" autocomplete="off" placeholder="Search scenes" data-zh-placeholder="搜索模型、作品或工具">
           </label>
           <label class="field">
             <span class="label" data-zh="模型家族">Model family</span>
@@ -107,6 +124,12 @@
               <option value="name" data-zh="模型名称 A–Z">Model name A–Z</option>
             </select>
           </label>
+          <div class="filter-summary">
+            <!-- CATALOG:TOTAL -->
+            <p id="results-status" class="label" role="status">36 works</p>
+            <!-- /CATALOG:TOTAL -->
+            <button class="preview-toggle" id="preview-toggle" type="button" role="switch" aria-checked="false" data-zh="自动预览">Auto previews</button>
+          </div>
         </div>
         <div class="no-results js-only" id="empty-results" hidden>
           <p data-zh="没有找到符合条件的作品。">No works match your search.</p>
@@ -120,10 +143,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Claude Code</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="5 分 42 秒">5 m 42 s</span></span> <time datetime="2026-12-25">2026-12-25</time></p>
-              <h3><a class="work-model" href="html/Claude-Sonnet-5.6-Max.html">Claude Sonnet 5.6</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Claude-Sonnet-5.6-Max.html">Claude Sonnet 5.6</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Claude-Sonnet-5.6-Max.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican on the coast road</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Claude-Sonnet-5.6-Max.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -135,10 +161,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Extra High · Antigravity</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="22 分 25 秒">22 m 25 s</span></span> <time datetime="2026-12-24">2026-12-24</time></p>
-              <h3><a class="work-model" href="html/Gemini-4-Helium-Extra-High-Antigravity.html">Gemini 4 Helium</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-4-Helium-Extra-High-Antigravity.html">Gemini 4 Helium</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-4-Helium-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Coast — Procedural 3D Pelican on a Bicycle</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-4-Helium-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -150,11 +179,14 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Ultra · Codex</span> <time datetime="2026-12-24">2026-12-24</time></p>
-              <h3><a class="work-model" href="html/GPT-6.3-Astra-Ultra-Codex-Community.html">GPT-6.3-Astra</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.3-Astra-Ultra-Codex-Community.html">GPT-6.3-Astra</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.3-Astra-Ultra-Codex-Community.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Ride</p>
               <p class="work-credit"><span data-zh="投稿作者">Submitted by</span> <a href="https://github.com/niaonao/pelecanus/discussions/14" target="_blank" rel="noopener">@weibo6631352</a></p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.3-Astra-Ultra-Codex-Community.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -166,10 +198,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Codex</span> <time datetime="2026-12-14">2026-12-14</time></p>
-              <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-1214-Max-Codex.html">DeepSeek V4.1 Flash 1214</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-1214-Max-Codex.html">DeepSeek V4.1 Flash 1214</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/DeepSeek-V4.1-Flash-1214-Max-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕海岸骑行社 · Pelican Cycling Club</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/DeepSeek-V4.1-Flash-1214-Max-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -181,10 +216,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Ultra · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="24 分 39 秒">24 m 39 s</span></span> <time datetime="2026-12-12">2026-12-12</time></p>
-              <h3><a class="work-model" href="html/GPT-6.3-Astra-Ultra-Codex.html">GPT-6.3-Astra</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.3-Astra-Ultra-Codex.html">GPT-6.3-Astra</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.3-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Bay · A Seaside Ride</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.3-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -196,11 +234,14 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="25 分 41 秒">25 m 41 s</span></span> <time datetime="2026-12-12">2026-12-12</time></p>
-              <h3><a class="work-model" href="html/GPT-6.3-Astra-Max-Codex.html">GPT-6.3-Astra</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.3-Astra-Max-Codex.html">GPT-6.3-Astra</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.3-Astra-Max-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Ride</p>
               <p class="work-credit"><span data-zh="投稿作者">Submitted by</span> <a href="https://github.com/niaonao/pelecanus/discussions/9" target="_blank" rel="noopener">@Sakura1618</a></p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.3-Astra-Max-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -212,11 +253,14 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Qoder</span> <time datetime="2026-12-10">2026-12-10</time></p>
-              <h3><a class="work-model" href="html/MiniMax-M4-Qoder.html">MiniMax M4</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/MiniMax-M4-Qoder.html">MiniMax M4</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/MiniMax-M4-Qoder.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑自行车 · Three.js</p>
               <p class="work-credit"><span data-zh="投稿作者">Submitted by</span> <a href="https://github.com/niaonao/pelecanus/discussions/4" target="_blank" rel="noopener">@mufeng-git</a></p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/MiniMax-M4-Qoder.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -228,11 +272,14 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-12-10">2026-12-10</time></p>
-              <h3><a class="work-model" href="html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html">Qwen4-35B-A3B · GSQ-RCO-IQ3_S</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html">Qwen4-35B-A3B · GSQ-RCO-IQ3_S</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑自行车 · Three.js 程序化 3D</p>
               <p class="work-credit"><span data-zh="投稿作者">Submitted by</span> <a href="https://github.com/niaonao/pelecanus/discussions/5" target="_blank" rel="noopener">@jamorzzz</a></p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Qwen4-35B-A3B-GSQ-RCO-IQ3-S.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -244,10 +291,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="14 分 4 秒">14 m 4 s</span></span> <time datetime="2026-12-07">2026-12-07</time></p>
-              <h3><a class="work-model" href="html/MiniMax-M3-Codex.html">MiniMax M3</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/MiniMax-M3-Codex.html">MiniMax M3</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/MiniMax-M3-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑车记 · Pelican Pedal</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/MiniMax-M3-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -259,10 +309,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="≥ 2 小时 30 分 49 秒">≥ 2 h 30 m 49 s</span></span> <time datetime="2026-12-07">2026-12-07</time></p>
-              <h3><a class="work-model" href="html/MiniMax-M4-Max-Codex.html">MiniMax M4</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/MiniMax-M4-Max-Codex.html">MiniMax M4</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/MiniMax-M4-Max-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑行记 · Pelican on a Bicycle</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/MiniMax-M4-Max-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -274,10 +327,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>High · Antigravity</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="31 分 18 秒">31 m 18 s</span></span> <time datetime="2026-11-30">2026-11-30</time></p>
-              <h3><a class="work-model" href="html/Gemini-4-Carbon-High-Antigravity.html">Gemini 4 Carbon</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-4-Carbon-High-Antigravity.html">Gemini 4 Carbon</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-4-Carbon-High-Antigravity.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Coastal Cruiser — Procedural 3D Pelican on a Bicycle</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-4-Carbon-High-Antigravity.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -289,10 +345,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Extra High · Antigravity</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="17 分 22 秒">17 m 22 s</span></span> <time datetime="2026-11-30">2026-11-30</time></p>
-              <h3><a class="work-model" href="html/Gemini-4-Hydrogen-Extra-High-Antigravity.html">Gemini 4 Hydrogen</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-4-Hydrogen-Extra-High-Antigravity.html">Gemini 4 Hydrogen</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-4-Hydrogen-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican on a Bicycle — Procedural 3D Coastal Ride</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-4-Hydrogen-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -304,10 +363,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Extra High · Antigravity</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="10 分 59 秒">10 m 59 s</span></span> <time datetime="2026-11-30">2026-11-30</time></p>
-              <h3><a class="work-model" href="html/Gemini-4-Neon-Extra-High-Antigravity.html">Gemini 4 Neon</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-4-Neon-Extra-High-Antigravity.html">Gemini 4 Neon</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-4-Neon-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Coastal Pelican Cruiser — Procedural 3D Three.js Scene</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-4-Neon-Extra-High-Antigravity.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -319,10 +381,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Ultra · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="23 分 33 秒">23 m 33 s</span></span> <time datetime="2026-11-18">2026-11-18</time></p>
-              <h3><a class="work-model" href="html/GPT-6.2-Astra-Ultra-Codex.html">GPT-6.2-Astra</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.2-Astra-Ultra-Codex.html">GPT-6.2-Astra</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.2-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Midnight Pelican • Kinetic Atlas</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.2-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -334,10 +399,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Ultra · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="18 分 11 秒">18 m 11 s</span></span> <time datetime="2026-11-18">2026-11-18</time></p>
-              <h3><a class="work-model" href="html/GPT-6.2-Sol-Ultra-Codex.html">GPT-6.2-Sol</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.2-Sol-Ultra-Codex.html">GPT-6.2-Sol</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.2-Sol-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican en vélo — The Coastal Ride</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.2-Sol-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -349,10 +417,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>ClaudeCode</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="3 分 44 秒">3 m 44 s</span></span> <time datetime="2026-11-11">2026-11-11</time></p>
-              <h3><a class="work-model" href="html/Claude-Fable-5.2-ClaudeCode.html">Claude Fable 5.2</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Claude-Fable-5.2-ClaudeCode.html">Claude Fable 5.2</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Claude-Fable-5.2-ClaudeCode.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican à vélo — a procedural Three.js scene</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Claude-Fable-5.2-ClaudeCode.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -364,10 +435,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Claude Code</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="15 分 18 秒">15 m 18 s</span></span> <time datetime="2026-11-02">2026-11-02</time></p>
-              <h3><a class="work-model" href="html/Claude-Opus-5.5-ClaudeCode.html">Claude Opus 5.5</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Claude-Opus-5.5-ClaudeCode.html">Claude Opus 5.5</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Claude-Opus-5.5-ClaudeCode.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican on a Bicycle</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Claude-Opus-5.5-ClaudeCode.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -379,10 +453,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <time datetime="2026-10-24">2026-10-24</time></p>
-              <h3><a class="work-model" href="html/Kimi-K3.1-Pro-Codex.html">Kimi K3.1 Pro</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Kimi-K3.1-Pro-Codex.html">Kimi K3.1 Pro</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Kimi-K3.1-Pro-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕的海岸骑行 · Pelican Coast</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Kimi-K3.1-Pro-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -394,10 +471,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-10-22">2026-10-22</time></p>
-              <h3><a class="work-model" href="html/Muse-Wonder.html">Muse Wonder</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Muse-Wonder.html">Muse Wonder</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Muse-Wonder.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑行 · Pelican Ride — Three.js 程序化 3D 场景</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Muse-Wonder.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -409,10 +489,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="14 分 29 秒">14 m 29 s</span></span> <time datetime="2026-10-17">2026-10-17</time></p>
-              <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-1017-Max-Codex.html">DeepSeek V4.1 Flash 1017</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-1017-Max-Codex.html">DeepSeek V4.1 Flash 1017</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/DeepSeek-V4.1-Flash-1017-Max-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Cruise — A Coastal Ride</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/DeepSeek-V4.1-Flash-1017-Max-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -424,10 +507,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="19 分 8 秒">19 m 8 s</span></span> <time datetime="2026-10-15">2026-10-15</time></p>
-              <h3><a class="work-model" href="html/GPT-6.1-Sol-Codex.html">GPT-6.1 Sol</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6.1-Sol-Codex.html">GPT-6.1 Sol</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6.1-Sol-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">顺风而行 · The Pelican Club</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6.1-Sol-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -439,10 +525,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-10-15">2026-10-15</time></p>
-              <h3><a class="work-model" href="html/Hy4-Preview.html">Hy4 Preview</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Hy4-Preview.html">Hy4 Preview</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Hy4-Preview.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">程序化生成：鹈鹕骑自行车</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Hy4-Preview.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -454,10 +543,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-10-15">2026-10-15</time></p>
-              <h3><a class="work-model" href="html/Space-Bunny-Alpha.html">Space Bunny Alpha</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Space-Bunny-Alpha.html">Space Bunny Alpha</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Space-Bunny-Alpha.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕单车 · Pelican Express</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Space-Bunny-Alpha.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -469,10 +561,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-10-15">2026-10-15</time></p>
-              <h3><a class="work-model" href="html/Step-5-Preview.html">Step 5 Preview</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Step-5-Preview.html">Step 5 Preview</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Step-5-Preview.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">骑自行车的鹈鹕 · Pelican on a Bicycle · Three.js</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Step-5-Preview.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -484,10 +579,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Claude Code</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="约 16 分">≈ 16 m</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Claude-Sonnet-5-ClaudeCode.html">Claude Sonnet 5</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Claude-Sonnet-5-ClaudeCode.html">Claude Sonnet 5</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Claude-Sonnet-5-ClaudeCode.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑行记 · 一场海边的悠然骑行</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Claude-Sonnet-5-ClaudeCode.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -499,10 +597,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Max · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="2 分 12 秒">2 m 12 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-Max-Codex.html">DeepSeek V4.1 Flash</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/DeepSeek-V4.1-Flash-Max-Codex.html">DeepSeek V4.1 Flash</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/DeepSeek-V4.1-Flash-Max-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑自行车 · Pelican Cycling</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/DeepSeek-V4.1-Flash-Max-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -514,10 +615,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="1 分 53 秒">1 m 53 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Gemini-3.1-Pro-Preview.html">Gemini 3.1 Pro Preview</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-3.1-Pro-Preview.html">Gemini 3.1 Pro Preview</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-3.1-Pro-Preview.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">3D 鹈鹕骑自行车</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-3.1-Pro-Preview.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -529,10 +633,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Gemini-3.6-Flash.html">Gemini 3.6 Flash</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-3.6-Flash.html">Gemini 3.6 Flash</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-3.6-Flash.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">3D 鹈鹕骑自行车 — Three.js</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-3.6-Flash.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -544,10 +651,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="57.5 秒">57.5 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Gemini-3.8-Flash.html">Gemini 3.8 Flash</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Gemini-3.8-Flash.html">Gemini 3.8 Flash</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Gemini-3.8-Flash.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">3D 鹈鹕骑行奇遇记 — Three.js</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Gemini-3.8-Flash.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -559,10 +669,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/GLM-5.3.html">GLM 5.3</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GLM-5.3.html">GLM 5.3</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GLM-5.3.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">落日骑行 · 一只鹈鹕的黄金时刻</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GLM-5.3.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -574,10 +687,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="约 1 分">≈ 1 m</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/GLM-5.3-Flash.html">GLM 5.3 Flash</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GLM-5.3-Flash.html">GLM 5.3 Flash</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GLM-5.3-Flash.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">海岸骑行 · 鹈鹕先生</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GLM-5.3-Flash.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -589,10 +705,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="39 秒">39 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/GPT-5.6-Luna-Codex.html">GPT-5.6 Luna</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-5.6-Luna-Codex.html">GPT-5.6 Luna</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-5.6-Luna-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Three.js · Pelican Riding a Bicycle</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-5.6-Luna-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -604,10 +723,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="17 分 16 秒">17 m 16 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/GPT-5.6-Sol-Codex.html">GPT-5.6 Sol</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-5.6-Sol-Codex.html">GPT-5.6 Sol</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-5.6-Sol-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Cycle Club · Three.js</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-5.6-Sol-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -619,10 +741,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Ultra · Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="21 分 14 秒">21 m 14 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/GPT-6-Astra-Ultra-Codex.html">GPT-6 Astra</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/GPT-6-Astra-Ultra-Codex.html">GPT-6 Astra</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/GPT-6-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">Pelican Coast — 慢一点，也很好</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/GPT-6-Astra-Ultra-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -634,10 +759,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span>Codex</span> <span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="约 18 分">≈ 18 m</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Kimi-K3-Codex.html">Kimi K3</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Kimi-K3-Codex.html">Kimi K3</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Kimi-K3-Codex.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕环海骑行 · Pelican Seaside Ride</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Kimi-K3-Codex.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -649,10 +777,13 @@
             </div>
             <div class="work-info">
               <p class="work-meta"><span><span data-zh="耗时">Time</span> <span class="work-duration" data-zh="14 分 30 秒">14 m 30 s</span></span> <time datetime="2026-09-11">2026-09-11</time></p>
-              <h3><a class="work-model" href="html/Qwen-3.8-Max.html">Qwen 3.8 Max</a></h3>
+              <div class="work-heading">
+                <h3><a class="work-model" href="html/Qwen-3.8-Max.html">Qwen 3.8 Max</a></h3>
+                <a class="text-link source" href="https://github.com/niaonao/pelecanus/blob/main/html/Qwen-3.8-Max.html" target="_blank" rel="noopener" data-zh="源码">Source</a>
+              </div>
               <p class="work-title">鹈鹕骑自行车 · Three.js</p>
               <div class="work-actions">
-                <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+                <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
                 <a class="text-link work-open" href="html/Qwen-3.8-Max.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
                 <button class="add-work js-only" type="button" aria-pressed="false" data-zh="加入对照">Add to compare</button>
               </div>
@@ -665,6 +796,14 @@
           <span class="label" id="page-status"></span>
           <button class="secondary" id="next-page" type="button" data-zh="下一页 →">Next →</button>
         </nav>
+        <div class="contribute">
+          <div>
+            <h3 data-zh="也让你的模型试试">Try it with your model</h3>
+            <p data-zh="用原提示词生成 HTML，附上模型版本、提示词语言和已知的运行设置。">Share the HTML, model version, prompt language and settings from your run.</p>
+          </div>
+          <a class="text-link" href="https://github.com/niaonao/pelecanus/discussions/categories/模型实测投稿" data-zh="浏览投稿 ↗">Browse submissions ↗</a>
+          <a class="secondary" href="https://github.com/niaonao/pelecanus/discussions/new?category=模型实测投稿" data-zh="提交作品 ↗">Submit a work ↗</a>
+        </div>
         <aside class="compare-tray js-only" aria-label="Works selected for comparison" data-zh-label="已选对照作品" hidden>
           <div>
             <p class="tray-title" id="tray-status" role="status"></p>
@@ -684,8 +823,18 @@
           <h2 id="worlds-title" tabindex="-1" data-zh="并排对照">Side by side</h2>
           <a class="text-link" href="#gallery" data-zh="返回作品 ↑">Back to works ↑</a>
         </div>
+        <div class="compare-pickers js-only">
+          <label class="field">
+            <span class="label" data-zh="作品 A">Scene A</span>
+            <select id="compare-first"><option value="" disabled data-zh="选择第一件作品">Choose the first ride</option></select>
+          </label>
+          <label class="field">
+            <span class="label" data-zh="作品 B">Scene B</span>
+            <select id="compare-second"><option value="" disabled data-zh="选择第二件作品">Choose the second ride</option></select>
+          </label>
+        </div>
         <div id="compare-empty">
-          <p class="js-only" data-zh="从作品目录选择两件作品，在这里实时对照场景、踩踏动作与交互。">Choose two works from the gallery to compare their scenes, pedaling, and controls live.</p>
+          <p class="js-only" data-zh="选两件作品，看看蹼足如何跟随踏板，车轮转速能否跟上路面。">Pick two rides to compare foot placement, pedal motion and wheel speed.</p>
           <noscript><p>Comparison requires JavaScript. Open any work individually from the gallery.</p></noscript>
           <!-- CATALOG:EXAMPLE -->
           <a id="example-comparison" class="text-link js-only" href="?compare=gpt-6-astra,glm-5-3#worlds" data-zh="查看示例对照 →">View an example →</a>
@@ -728,11 +877,12 @@
         <div class="section-head">
           <h2 id="moments-title" data-zh="测评趣图">Fun finds</h2>
         </div>
-        <p class="moment-guide" data-zh="登录 GitHub 后，上传截图、GIF 或短录屏，用一句话说说你发现了什么。有原作品链接也欢迎附上。如果需要切换视角或执行特定操作，请一并写上。发布后可在社区分享里看到，维护者会挑选部分帖子展示在本页，并附上原帖链接。">Sign in to GitHub, upload a screenshot, GIF, or short clip, and describe what you found in one sentence. Link the original work if available. Include any steps needed to see it. Published posts appear in community shares. Maintainers feature selected posts here with a link back to the original discussion.</p>
+        <p class="moment-guide" data-zh="遇到有趣的瞬间？在 GitHub 分享截图、动图或短视频，附上作品链接和复现方法。我们会挑选部分投稿在这里展出。">Caught an unexpected moment? Share a screenshot, GIF or clip on GitHub with the scene link and how to reproduce it. We feature selected posts here.</p>
         <div class="moment-actions">
           <a class="primary" href="https://github.com/niaonao/pelecanus/discussions/new?category=%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF" data-zh="提交测评趣图 ↗">Submit a find ↗</a>
           <a class="text-link" href="https://github.com/niaonao/pelecanus/discussions/categories/%E6%B5%8B%E8%AF%84%E8%B6%A3%E5%9B%BE%E6%8A%95%E7%A8%BF" data-zh="浏览社区分享 ↗">Browse community posts ↗</a>
         </div>
+        <div class="moment-grid">
         <article class="moment-card" id="pelican-cycling-animation" aria-labelledby="pelican-cycling-animation-title">
           <a class="moment-image" href="./img/moments/pelican-cycling-animation.gif">
             <img src="./img/moments/pelican-cycling-animation.gif" width="480" height="274" loading="lazy"
@@ -756,6 +906,7 @@
             <a class="text-link" href="./html/MiniMax-M4-Max-Codex.html" data-zh="看原作品 →">View original work →</a>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
@@ -766,6 +917,7 @@
           <p data-zh="每件作品保留一次模型输出。场景的风格、动作和交互由访客自行观察与比较。">Each work preserves one model output. Explore the scenes to compare their visual style, motion, and interactions.</p>
           <details class="prompt-details">
             <summary data-zh="查看提示词（中英双语）">Read the prompt in Chinese and English</summary>
+            <div class="prompt-bar">中文<button class="copy-prompt js-only" type="button" data-zh="复制提示词">Copy prompt</button></div>
             <pre lang="zh-CN">使用 Three.js 创建一个精致、可交互的 3D 网页场景：一只鹈鹕正在骑自行车。
 
 鹈鹕、自行车、环境、动画、灯光、摄像机和交互均通过程序实现。鹈鹕需要真实地骑自行车，并具有协调的腿部、脚踏、车轮和身体运动。
@@ -773,6 +925,7 @@
 不要使用 SVG、2D Canvas、外部 3D 模型或预渲染动画。
 
 最终输出一个可以直接在现代浏览器中运行的完整 HTML 文件。</pre>
+            <div class="prompt-bar">English<button class="copy-prompt js-only" type="button" data-zh="复制提示词">Copy prompt</button></div>
             <pre lang="en">Create a sophisticated, interactive 3D web scene using Three.js: a pelican riding a bicycle.
 
 The pelican, bicycle, environment, animation, lighting, camera, and interactions are all implemented procedurally. The pelican needs to realistically ride a bicycle with coordinated leg, pedal, wheel, and body movements.
@@ -795,7 +948,7 @@ The final output is a complete HTML file that can run directly in modern browser
               <p class="featured-note" data-zh="鹈鹕沿着秋日公路骑行。">A pelican pedals along an autumn road.</p>
             </div>
             <div class="featured-actions">
-              <button class="preview-interact js-only" type="button" data-zh="在此交互">Interact here</button>
+              <button class="preview-interact js-only" type="button" data-zh="试玩">Play here</button>
               <a class="text-link" href="html/Claude-Opus-5.5-ClaudeCode.html" target="_blank" rel="noopener" data-zh="完整场景 ↗">Full scene ↗</a>
             </div>
           </figcaption>
@@ -808,7 +961,7 @@ The final output is a complete HTML file that can run directly in modern browser
   <footer class="section">
     <div class="container footer">
       <a class="brand" href="#top"><span aria-hidden="true"></span>Pelecanus</a>
-      <a class="text-link" href="https://github.com/niaonao/pelecanus/blob/main/WORKS.md" data-zh="GitHub 作品索引 ↗">Works index on GitHub ↗</a>
+      <a class="text-link" href="https://github.com/niaonao/pelecanus/blob/main/WORKS.md" data-zh="GitHub 作品索引 ↗">Works index on GitHub</a>
     </div>
   </footer>
 </body>

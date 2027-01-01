@@ -12,6 +12,7 @@
   const comparePair = get("compare-pair");
   const compareGrid = get("compare-grid");
   const comparePlayback = get("play-comparison");
+  const pickers = [get("compare-first"), get("compare-second")];
   const example = get("example-comparison");
   const previewToggle = get("preview-toggle");
   const narrowScreen = matchMedia("(max-width: 640px)");
@@ -22,37 +23,36 @@
 
   const copy = {
     en: {
-      title: "Pelecanus — Pelican World & 3D Cycling",
-      description: "Take the handlebars in The Pelican Postman or compare AI models on the original 3D cycling challenge.",
+      title: "Pelecanus — AI × Three.js Gallery",
+      description: "Explore how AI models build a pelican on a bicycle in Three.js. Play the scenes, compare two rides, and inspect the prompts and source.",
       results: (start, end, count) => count ? start + "–" + end + " of " + count + " works" : "0 works",
       page: (current, pages) => "Page " + current + " of " + pages,
       selection: count => count + " / 2 selected",
-      add: "Add to compare", remove: "Remove ✓",
+      add: "+ Compare", remove: "✓ Selected",
       run: "Run both scenes", stop: "Stop both scenes",
-      playPreviews: "Play 3D", pausePreviews: "Pause 3D",
-      playPreviewLabel: "Play automatic 3D previews", pausePreviewLabel: "Pause automatic 3D previews",
-      interact: "Interact here", exitInteraction: "Exit interaction",
+      promptCopied: "Copied", promptSelected: "Selected · copy manually",
+      interact: "Play here", play: "Play scene", exitInteraction: "Stop",
       loading: "Loading 3D…", unavailable: "Live preview unavailable",
       unknown: "Unrecorded", copied: "Link copied", copyHint: "Select and copy the link below."
     },
     zh: {
-      title: "Pelecanus — 鹈鹕世界与鹈鹕骑行 3D",
+      title: "Pelecanus — AI × Three.js 交互画廊",
       description: "在《鹈鹕邮差》中接过车把，改变故事走向。回到鹈鹕骑行 3D 画廊，对照不同模型的作品。",
       results: (start, end, count) => count ? "第 " + start + "–" + end + " 件，共 " + count + " 件" : "0 件作品",
       page: (current, pages) => "第 " + current + " / " + pages + " 页",
       selection: count => "已选 " + count + " / 2 件",
-      add: "加入对照", remove: "移出对照 ✓",
+      add: "+ 加入对照", remove: "✓ 已选择",
       run: "运行两个场景", stop: "停止运行",
-      playPreviews: "播放 3D", pausePreviews: "暂停 3D",
-      playPreviewLabel: "开启自动 3D 预览", pausePreviewLabel: "暂停自动 3D 预览",
-      interact: "在此交互", exitInteraction: "退出交互",
+      promptCopied: "已复制", promptSelected: "已选中，请手动复制",
+      interact: "试玩", play: "进入场景", exitInteraction: "退出试玩",
       loading: "正在加载 3D…", unavailable: "实时预览加载失败",
       unknown: "未记录", copied: "链接已复制", copyHint: "请选择并复制下方链接。"
     }
   };
 
   function normalize(value) {
-    return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    // Keep model versions such as 5.5 together as a single search term.
+    return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}.]+/gu, " ").trim();
   }
 
   const works = Array.from(workGrid.children, card => {
@@ -79,7 +79,7 @@
   let selected = fromUrl(new URL(location.href));
   let page = 1;
   let language = "en";
-  let autoplay = !reducedMotion.matches;
+  let autoplay = false;
   let interactive = null;
   let comparisonVisible = false;
   let comparisonOverride = null;
@@ -99,6 +99,24 @@
     const preview = createPreview(stage, cover.getAttribute("href"), cover.getAttribute("aria-label"));
     return { ...preview, cover, button, ratio: 0 };
   });
+  const spotlight = document.querySelector(".spotlight");
+  const shots = spotlight.querySelectorAll(".featured-cover img");
+  const controls = spotlight.querySelector(".shot-controls");
+  let shotIndex = 0;
+
+  function showStill(index) {
+    shotIndex = (index + shots.length) % shots.length;
+    shots.forEach((shot, i) => { shot.hidden = i !== shotIndex; });
+    controls.querySelector(".shot-index").textContent = String(shotIndex + 1).padStart(2, "0");
+    controls.style.setProperty("--progress", (shotIndex + 1) / shots.length);
+  }
+
+  controls.hidden = shots.length < 2;
+  controls.querySelectorAll("button").forEach((button, i) => {
+    button.addEventListener("click", () => showStill(shotIndex + (i ? 1 : -1)));
+  });
+  showStill(0);
+
   const previewByStage = new Map(previews.map(preview => [preview.stage, preview]));
   const viewportObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -139,11 +157,13 @@
     };
 
     frame.addEventListener("load", () => {
+      if (frame !== preview.frame) return;
       const scene = frame.contentDocument;
       function show() {
         preview.cancelLoading();
         preview.stage.classList.add("scene-ready");
         syncPreviews();
+        if (interactive === preview && document.activeElement === preview.button) frame.focus();
       }
 
       // Local file frames may have opaque origins. Their load event is still available.
@@ -191,22 +211,22 @@
     const wanted = new Set(interactive ? [interactive] : []);
     for (const preview of previews) {
       if (wanted.size >= limit) break;
-      if (preview.ratio >= .35 && !preview.failed && !preview.stage.closest("[hidden]")) wanted.add(preview);
+      if (!spotlight.contains(preview.stage) && preview.ratio >= .35 && !preview.failed && !preview.stage.closest("[hidden]")) wanted.add(preview);
     }
     for (const preview of previews) {
       if (!wanted.has(preview)) stopPreview(preview);
     }
 
     const words = copy[language];
-    previewToggle.textContent = autoplay ? words.pausePreviews : words.playPreviews;
-    previewToggle.setAttribute("aria-label", autoplay ? words.pausePreviewLabel : words.playPreviewLabel);
+    previewToggle.setAttribute("aria-checked", String(autoplay));
     comparePlayback.textContent = playing ? words.stop : words.run;
     for (const preview of comparisonPreviews) updatePreview(preview, playing, playing);
     for (const preview of previews) {
       const active = interactive === preview;
       updatePreview(preview, wanted.has(preview), active);
       preview.button.toggleAttribute("data-active", active);
-      preview.button.textContent = active ? words.exitInteraction : words.interact;
+      const play = spotlight.contains(preview.stage) ? words.play : words.interact;
+      preview.button.textContent = active ? words.exitInteraction : play;
       preview.cover.setAttribute("aria-label", preview.button.textContent + " · " + preview.title);
     }
   }
@@ -281,6 +301,13 @@
 
   function updateSelectionControls() {
     const words = copy[language];
+    pickers.forEach((picker, index) => {
+      picker.value = selected[index] || "";
+      picker.disabled = index === 1 && !selected.length;
+      for (const option of picker.options) {
+        option.disabled = !option.value || option.value === selected[1 - index];
+      }
+    });
     for (const { id, button, label } of works) {
       const active = selected.includes(id);
       button.textContent = active ? words.remove : words.add;
@@ -402,6 +429,18 @@
     });
   }
 
+  const choices = [...works].sort((a, b) => byModel.compare(a.label, b.label));
+  pickers.forEach((picker, index) => {
+    for (const work of choices) {
+      picker.add(new Option(work.label + " — " + work.title, work.id));
+    }
+    picker.addEventListener("change", () => {
+      const ids = [...selected];
+      ids[index] = picker.value;
+      setSelection(ids);
+    });
+  });
+
   workGrid.addEventListener("click", event => {
     const button = event.target.closest(".add-work");
     if (!button) return;
@@ -434,7 +473,7 @@
     syncPreviews();
   });
   reducedMotion.addEventListener("change", event => {
-    autoplay = !event.matches;
+    if (event.matches) autoplay = false;
     syncPreviews();
   });
   document.addEventListener("visibilitychange", syncPreviews);
@@ -448,6 +487,24 @@
       event.preventDefault();
       toggleInteraction(preview);
       preview.button.focus({ preventScroll: true });
+    });
+  }
+
+  for (const button of document.querySelectorAll(".copy-prompt")) {
+    let reset;
+    button.addEventListener("click", async () => {
+      const prompt = button.parentElement.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        button.textContent = copy[language].promptCopied;
+      } catch {
+        window.getSelection().selectAllChildren(prompt);
+        button.textContent = copy[language].promptSelected;
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        button.textContent = language === "zh" ? button.dataset.zh : english.get(button).textContent;
+      }, 2200);
     });
   }
 
